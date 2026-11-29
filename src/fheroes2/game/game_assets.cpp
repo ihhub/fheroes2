@@ -5321,7 +5321,7 @@ namespace
         }
         case ICN::OBJNSNOW: {
             if ( _icnVsSprite[id].size() == 211 ) {
-                _icnVsSprite[id].resize( 215 );
+                _icnVsSprite[id].resize( 219 );
 
                 _icnVsSprite[id][211] = Assets::getImage( ICN::OBJNMULT, 66 );
                 _icnVsSprite[id][212] = Assets::getImage( ICN::OBJNMULT, 67 );
@@ -5335,6 +5335,11 @@ namespace
 
                 fheroes2::h2d::readImage( "witch_doctor_hut_snow_bottom_part.image", temp );
                 Blit( temp, _icnVsSprite[id][214] );
+
+                fheroes2::h2d::readImage( "mercenary_camp_snow_-2.image", _icnVsSprite[id][215] );
+                fheroes2::h2d::readImage( "mercenary_camp_snow_-1.image", _icnVsSprite[id][216] );
+                fheroes2::h2d::readImage( "mercenary_camp_snow_0.image", _icnVsSprite[id][217] );
+                fheroes2::h2d::readImage( "mercenary_camp_snow_+1.image", _icnVsSprite[id][218] );
             }
             break;
         }
