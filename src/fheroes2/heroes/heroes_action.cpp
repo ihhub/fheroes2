@@ -3841,7 +3841,7 @@ namespace
 
         const fheroes2::Text header( MP2::StringObject( objectType ), fheroes2::FontType::normalYellow() );
         std::string message = _(
-            "The Maelstrom yawns before you, its dark waters plunging into the unknown depths.You could dive to the bottom and scout what lies beneath. You cannot see what waits below, but a cold sense of foreboding warns you that the depths are not empty.\nDo you wish to descend through it and scout what lies beneath?" );
+            "The Maelstrom yawns before you, its dark waters plunging into the unknown depths. You could dive to the bottom and scout what lies beneath. You cannot see what waits below, but a cold sense of foreboding warns you that the depths are not empty.\nDo you wish to descend through it and scout what lies beneath?" );
         const fheroes2::Text introductionMessage( std::move( message ), fheroes2::FontType::normalWhite() );
 
         if ( fheroes2::showMessage( header, introductionMessage, Dialog::YES | Dialog::NO ) == Dialog::NO ) {
