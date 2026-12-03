@@ -3742,6 +3742,7 @@ namespace
             Dialog::OK, elementUI );
     }
 
+    // This function returns the direction to the object tiles from the given tile index.
     int getObjectDirecton( const int32_t tileIndex, const MP2::MapObjectType objectType )
     {
         int32_t directions = 0;
@@ -3790,6 +3791,16 @@ namespace
     {
         DEBUG_LOG( DBG_GAME, DBG_INFO, hero.GetName() )
 
+        const fheroes2::Text header( MP2::StringObject( objectType ), fheroes2::FontType::normalYellow() );
+        std::string message = _(
+            "The Maelstrom yawns before you, its dark waters plunging into the unknown depths. You could dive to the bottom and scout what lies beneath. You cannot see what waits below, but a cold sense of foreboding warns you that the depths are not empty.\nDo you wish to descend through it and scout what lies beneath?" );
+        const fheroes2::Text introductionMessage( std::move( message ), fheroes2::FontType::normalWhite() );
+
+        if ( fheroes2::showMessage( header, introductionMessage, Dialog::YES | Dialog::NO ) == Dialog::NO ) {
+            return;
+        }
+
+        // The boat sprite movement speed in pixels by one animation frame. Used to move boat to the center of the object.
         fheroes2::Point movementVector;
         const int centerDirection = getObjectDirecton( dstIndex, objectType );
 
@@ -3821,8 +3832,10 @@ namespace
         constexpr int32_t animationFrames = 6;
         uint8_t frame = 0;
 
+        // The animation for moving the boat to the center of the Maelstrom object.
         while ( frame < animationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                hero.SetOffset( { movementVector.x * animationFrames, movementVector.y * animationFrames } );
                 break;
             }
 
@@ -3838,58 +3851,6 @@ namespace
                 display.render( interface.getGameArea().GetROI() );
             }
         }
-
-        const fheroes2::Text header( MP2::StringObject( objectType ), fheroes2::FontType::normalYellow() );
-        std::string message = _(
-            "The Maelstrom yawns before you, its dark waters plunging into the unknown depths. You could dive to the bottom and scout what lies beneath. You cannot see what waits below, but a cold sense of foreboding warns you that the depths are not empty.\nDo you wish to descend through it and scout what lies beneath?" );
-        const fheroes2::Text introductionMessage( std::move( message ), fheroes2::FontType::normalWhite() );
-
-        if ( fheroes2::showMessage( header, introductionMessage, Dialog::YES | Dialog::NO ) == Dialog::NO ) {
-            AudioManager::PlaySound( M82::KILLFADE );
-            hero.ShowPath( false );
-            hero.FadeOut( Game::HumanHeroAnimSpeedMultiplier() );
-
-            // Find a "teleportation" point on a water that can be reached from this point.
-            // TODO: store the function parameters in map data.
-            const int32_t newPos = world.findPassableRandomWaterTileIndex( hero, 2, 10 );
-            if ( Maps::isValidAbsIndex( newPos ) ) {
-                const fheroes2::Point prevPos = hero.GetCenter();
-
-                hero.Scout( newPos );
-                hero.Move2Dest( newPos );
-                hero.GetPath().Reset();
-
-                interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
-                interface.redraw( Interface::REDRAW_RADAR );
-
-                interface.getGameArea().SetCenter( hero.GetCenter() );
-
-                interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
-                interface.setRedraw( Interface::REDRAW_GAMEAREA | Interface::REDRAW_RADAR );
-            }
-
-            hero.SetOffset( { 0, 0 } );
-            AudioManager::PlaySound( M82::KILLFADE );
-            hero.FadeIn( Game::HumanHeroAnimSpeedMultiplier() );
-            hero.ShowPath( true );
-
-            return;
-        }
-
-        Army army( tile );
-
-        const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
-
-        // Hero' spell points and army could have changed. Update heroes icons and status area.
-        Interface::AdventureMap::Get().renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
-
-        if ( !res.isAttackerWin() ) {
-            BattleLose( hero, res, true );
-
-            return;
-        }
-
-        hero.IncreaseExperience( res.getAttackerExperience() );
 
         AudioManager::PlaySound( M82::KILLFADE );
         hero.ShowPath( false );
@@ -3915,9 +3876,25 @@ namespace
             }
         }
 
+        // Start the battle.
+        Army army( tile );
+        const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
+
         Maps::removeObjectFromMapByUID( dstIndex, maelstromUid );
 
-        // TODO: Move to a specified map point on the water.
+        // Hero' spell points and army could have changed. Update heroes icons and status area.
+        Interface::AdventureMap::Get().renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
+
+        if ( !res.isAttackerWin() ) {
+            BattleLose( hero, res, true );
+
+            // Restore the hero's sprite offset form the center of tile.
+            hero.SetOffset( { 0, 0 } );
+
+            return;
+        }
+
+        hero.IncreaseExperience( res.getAttackerExperience() );
 
         // Give a reward for the battle.
         const Troop troop( Monster::GIANT, Rand::Get( 3, 6 ) );
@@ -3940,6 +3917,25 @@ namespace
                 hero.GetArmy().JoinTroop( troop );
                 Interface::AdventureMap::Get().setRedraw( Interface::REDRAW_STATUS );
             }
+        }
+
+        // Find a "teleportation" point on a water that can be reached from this point and move there.
+        // TODO: store the function parameters in map data.
+        const int32_t newPos = world.findPassableRandomWaterTileIndex( hero, 2, 10 );
+        if ( Maps::isValidAbsIndex( newPos ) ) {
+            const fheroes2::Point prevPos = hero.GetCenter();
+
+            hero.Scout( newPos );
+            hero.Move2Dest( newPos );
+            hero.GetPath().Reset();
+
+            interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
+            interface.redraw( Interface::REDRAW_RADAR );
+
+            interface.getGameArea().SetCenter( hero.GetCenter() );
+
+            interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
+            interface.setRedraw( Interface::REDRAW_GAMEAREA | Interface::REDRAW_RADAR );
         }
 
         hero.SetOffset( { 0, 0 } );
