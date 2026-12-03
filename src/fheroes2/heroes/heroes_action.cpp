@@ -3800,6 +3800,8 @@ namespace
             return;
         }
 
+        // TODO: the animation of the boat must be as the boat is moved by a player, not dragged into the center of the object.
+
         // The boat sprite movement speed in pixels by one animation frame. Used to move boat to the center of the object.
         fheroes2::Point movementVector;
         const int centerDirection = getObjectDirecton( dstIndex, objectType );
