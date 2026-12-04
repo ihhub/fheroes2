@@ -24,6 +24,7 @@
 #include <cassert>
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <utility>
@@ -46,6 +47,7 @@
 #include "tools.h"
 #include "translations.h"
 #include "ui_map_interface.h"
+#include "ui_text.h"
 #include "world.h"
 
 namespace

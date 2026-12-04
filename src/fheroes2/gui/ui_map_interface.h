@@ -23,7 +23,11 @@
 #include <string>
 
 #include "math_base.h"
-#include "ui_text.h"
+
+namespace fheroes2
+{
+    class TextBase;
+}
 
 namespace Interface
 {
