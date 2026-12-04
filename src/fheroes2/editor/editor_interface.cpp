@@ -2553,8 +2553,7 @@ namespace Interface
                     auto & originalRadius = _mapFormat.valueMetadata[object.id].count;
                     int32_t radius = originalRadius;
 
-                    if ( Dialog::SelectCount( _( "Set Maelstrom Radius:" ), 0, 30, radius, 1 )
-                         && ( radius != originalRadius ) ) {
+                    if ( Dialog::SelectCount( _( "Set Maelstrom Radius:" ), 0, 30, radius, 1 ) && ( radius != originalRadius ) ) {
                         fheroes2::ActionCreator action( _historyManager, _mapFormat, fheroes2::ActionCreator::ActionType::VALUE_METADATA );
                         originalRadius = radius;
                         action.commit();
