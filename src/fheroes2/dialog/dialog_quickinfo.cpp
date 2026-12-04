@@ -595,7 +595,7 @@ namespace
                     return { { MP2::StringObject( objectType ), std::nullopt } };
                 }
 
-                return { { MP2::StringObject( MP2::OBJ_SIGN ) + std::string("\n\n"), std::nullopt }, { sign->message.text, sign->message.language } };
+                return { { MP2::StringObject( MP2::OBJ_SIGN ) + std::string( "\n\n" ), std::nullopt }, { sign->message.text, sign->message.language } };
             }
 
             return { { MP2::StringObject( objectType ), std::nullopt } };
