@@ -541,8 +541,12 @@ namespace fheroes2
             return;
         }
 
-        while ( !_text.empty() && ( height( maxWidth ) > maxHeight ) ) {
+        while ( !_text.empty() ) {
             _text.pop_back();
+
+            if ( height( maxWidth ) <= maxHeight ) {
+                break;
+            }
         }
 
         // We need to add truncation symbol.
@@ -1323,7 +1327,7 @@ namespace fheroes2
             return;
         }
 
-        while ( !_texts.empty() && ( height( maxWidth ) > maxHeight ) ) {
+        while ( !_texts.empty() ) {
             while ( !_texts.back().empty() ) {
                 _texts.pop_back();
             }
@@ -1333,6 +1337,10 @@ namespace fheroes2
             }
 
             _texts.back()._text.pop_back();
+
+            if ( height( maxWidth ) <= maxHeight ) {
+                break;
+            }
         }
 
         if ( _texts.empty() ) {
