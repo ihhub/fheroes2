@@ -1240,7 +1240,7 @@ namespace
         }
     }
 
-    void ActionToSign( const Heroes & hero, const int32_t tileIndex )
+    void ActionToSign( Heroes & hero, const int32_t tileIndex )
     {
         DEBUG_LOG( DBG_GAME, DBG_INFO, hero.GetName() << " approached sign at index " << tileIndex )
 #ifndef WITH_DEBUG
@@ -1248,6 +1248,9 @@ namespace
 #endif
 
         showSignMessage( tileIndex );
+
+        // Mark this object as visited so a player can see sign's text by right clicking on it.
+        hero.SetVisited( tileIndex, Visit::GLOBAL );
     }
 
     void ActionToMagicWell( Heroes & hero, int32_t dst_index )

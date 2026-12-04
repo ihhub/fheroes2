@@ -71,7 +71,7 @@
 
 namespace
 {
-    void outputInTextSupportMode( const Maps::Tile & tile, const std::string & info )
+    void outputInTextSupportMode( const Maps::Tile & tile, const std::vector<fheroes2::LocalizedString> & strings )
     {
         START_TEXT_SUPPORT_MODE
 
@@ -81,7 +81,9 @@ namespace
         const int y = tileIndex / mapWidth;
 
         COUT( "[" << x + 1 << ", " << y + 1 << "]" )
-        COUT( info )
+        for ( auto & string : strings ) {
+            COUT( string.text )
+        }
     }
 
     class RadarUpdater final
@@ -452,13 +454,13 @@ namespace
                                                   { imageBox.width(), imageBox.height() } );
     }
 
-    std::string getQuickInfoText( const Maps::Tile & tile )
+    std::vector<fheroes2::LocalizedString> getQuickInfoText( const Maps::Tile & tile )
     {
         const PlayerColor playerColor = Settings::Get().CurrentColor();
         const MP2::MapObjectType objectType = tile.getMainObjectType( false );
 
         if ( objectType == MP2::OBJ_ABANDONED_MINE || isCaptureObjectProtected( tile ) ) {
-            return showGuardiansInfo( tile, playerColor == getColorFromTile( tile ) );
+            return { { showGuardiansInfo( tile, playerColor == getColorFromTile( tile ) ), std::nullopt } };
         }
 
         Kingdom & kingdom = world.GetKingdom( playerColor );
@@ -470,13 +472,13 @@ namespace
                 kingdom.addMonsterUnderVisionSpell( tile.GetIndex() );
             }
 
-            return showMonsterInfo( tile, isVisibleFromCrystalBall || kingdom.isMonsterUnderVisionSpell( tile.GetIndex() ) );
+            return { { showMonsterInfo( tile, isVisibleFromCrystalBall || kingdom.isMonsterUnderVisionSpell( tile.GetIndex() ) ), std::nullopt } };
         }
 
         case MP2::OBJ_COAST:
         case MP2::OBJ_EVENT:
         case MP2::OBJ_NONE:
-            return showGroundInfo( tile );
+            return { { showGroundInfo( tile ), std::nullopt } };
 
         case MP2::OBJ_ARTESIAN_SPRING:
         case MP2::OBJ_DAEMON_CAVE:
@@ -492,20 +494,20 @@ namespace
         case MP2::OBJ_WAGON:
         case MP2::OBJ_WATER_WHEEL:
         case MP2::OBJ_WINDMILL:
-            return showObjectVisitInfo( objectType, kingdom.isVisited( tile ) );
+            return { { showObjectVisitInfo( objectType, kingdom.isVisited( tile ) ), std::nullopt } };
 
         case MP2::OBJ_MAGELLANS_MAPS:
-            return showObjectVisitInfo( objectType, kingdom.isVisited( objectType ) );
+            return { { showObjectVisitInfo( objectType, kingdom.isVisited( objectType ) ), std::nullopt } };
 
         case MP2::OBJ_RESOURCE: {
             const Funds funds = getFundsFromTile( tile );
             assert( funds.GetValidItemsCount() == 1 );
 
-            return Resource::String( funds.getFirstValidResource().first );
+            return { { Resource::String( funds.getFirstValidResource().first ), std::nullopt } };
         }
 
         case MP2::OBJ_MINE:
-            return showMineInfo( tile, playerColor == getColorFromTile( tile ) );
+            return { { showMineInfo( tile, playerColor == getColorFromTile( tile ) ), std::nullopt } };
 
         case MP2::OBJ_ALCHEMIST_LAB:
         case MP2::OBJ_SAWMILL: {
@@ -517,7 +519,7 @@ namespace
                 // TODO: we should use the value from funds.
                 objectInfo.append( getMineIncomeString( funds.getFirstValidResource().first ) );
             }
-            return objectInfo;
+            return { { objectInfo, std::nullopt } };
         }
 
         // join army
@@ -544,7 +546,7 @@ namespace
         case MP2::OBJ_FIRE_ALTAR:
         case MP2::OBJ_TROLL_BRIDGE:
         case MP2::OBJ_WATER_ALTAR:
-            return showDwellingInfo( tile, kingdom.isVisited( tile ) );
+            return { { showDwellingInfo( tile, kingdom.isVisited( tile ) ), std::nullopt } };
 
         case MP2::OBJ_FORT:
         case MP2::OBJ_GAZEBO:
@@ -552,7 +554,7 @@ namespace
         case MP2::OBJ_STANDING_STONES:
         case MP2::OBJ_WITCH_DOCTORS_HUT:
         case MP2::OBJ_XANADU:
-            return showLocalVisitTileInfo( tile );
+            return { { showLocalVisitTileInfo( tile ), std::nullopt } };
 
         case MP2::OBJ_ARENA:
         case MP2::OBJ_BLACK_CAT:
@@ -567,30 +569,44 @@ namespace
         case MP2::OBJ_STABLES:
         case MP2::OBJ_TEMPLE:
         case MP2::OBJ_WATERING_HOLE:
-            return showLocalVisitObjectInfo( objectType );
+            return { { showLocalVisitObjectInfo( objectType ), std::nullopt } };
 
         case MP2::OBJ_SHRINE_FIRST_CIRCLE:
         case MP2::OBJ_SHRINE_SECOND_CIRCLE:
         case MP2::OBJ_SHRINE_THIRD_CIRCLE:
-            return showShrineInfo( tile, kingdom.isVisited( tile ) );
+            return { { showShrineInfo( tile, kingdom.isVisited( tile ) ), std::nullopt } };
 
         case MP2::OBJ_WITCHS_HUT:
-            return showWitchHutInfo( tile, kingdom.isVisited( tile ) );
+            return { { showWitchHutInfo( tile, kingdom.isVisited( tile ) ), std::nullopt } };
 
         case MP2::OBJ_BARRIER:
-            return showBarrierInfo( tile, kingdom );
+            return { { showBarrierInfo( tile, kingdom ), std::nullopt } };
 
         case MP2::OBJ_TRAVELLER_TENT:
-            return showTentInfo( tile, kingdom );
+            return { { showTentInfo( tile, kingdom ), std::nullopt } };
 
         case MP2::OBJ_TREE_OF_KNOWLEDGE:
-            return showTreeOfKnowledgeInfo( tile, kingdom.isVisited( tile ) );
+            return { { showTreeOfKnowledgeInfo( tile, kingdom.isVisited( tile ) ), std::nullopt } };
+        case MP2::OBJ_SIGN: {
+            if ( kingdom.isVisited( tile ) ) {
+                const MapSign * sign = dynamic_cast<MapSign *>( world.GetMapObject( tile.GetIndex() ) );
+                if ( sign == nullptr ) {
+                    assert( sign != nullptr );
+                    return { { MP2::StringObject( objectType ), std::nullopt } };
+                }
+
+                return { { MP2::StringObject( MP2::OBJ_SIGN ) + std::string("\n\n"), std::nullopt }, { sign->message.text, sign->message.language } };
+            }
+
+            return { { MP2::StringObject( objectType ), std::nullopt } };
+        }
+
         // These objects do not have extra text for quick info.
         case MP2::OBJ_ARTIFACT:
         case MP2::OBJ_BARREL:
         case MP2::OBJ_CAMPFIRE:
         default:
-            return MP2::StringObject( objectType );
+            return { { MP2::StringObject( objectType ), std::nullopt } };
         }
     }
 
@@ -913,27 +929,32 @@ namespace
 
 void Dialog::QuickInfo( const Maps::Tile & tile )
 {
-    std::string infoString;
+    std::vector<fheroes2::LocalizedString> strings;
 
     const PlayerColor playerColor = Settings::Get().CurrentColor();
 
     if ( ( playerColor != PlayerColor::NONE ) && tile.isFog( playerColor ) ) {
-        infoString = _( "Uncharted Territory" );
+        strings = { { _( "Uncharted Territory" ), std::nullopt } };
     }
     else {
         const int32_t mainTileIndex = Maps::Tile::getIndexOfMainTile( tile );
 
         if ( mainTileIndex != -1 ) {
-            infoString = getQuickInfoText( world.getTile( mainTileIndex ) );
+            strings = getQuickInfoText( world.getTile( mainTileIndex ) );
         }
         else {
-            infoString = getQuickInfoText( tile );
+            strings = getQuickInfoText( tile );
         }
     }
 
-    outputInTextSupportMode( tile, infoString );
+    outputInTextSupportMode( tile, strings );
 
-    Interface::displayStandardPopupWindow( std::move( infoString ), Interface::AdventureMap::Get().getGameArea().GetROI() );
+    fheroes2::MultiFontText text;
+    for ( auto && [string, language] : strings ) {
+        text.add( fheroes2::Text{ std::move( string ), fheroes2::FontType::smallWhite(), language } );
+    }
+
+    Interface::displayStandardPopupWindow( text, Interface::AdventureMap::Get().getGameArea().GetROI() );
 }
 
 void Dialog::QuickInfo( const Castle & castle )
