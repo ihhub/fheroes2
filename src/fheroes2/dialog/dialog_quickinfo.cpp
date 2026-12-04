@@ -81,7 +81,7 @@ namespace
         const int y = tileIndex / mapWidth;
 
         COUT( "[" << x + 1 << ", " << y + 1 << "]" )
-        for ( auto & string : strings ) {
+        for ( const auto & string : strings ) {
             COUT( string.text )
         }
     }
