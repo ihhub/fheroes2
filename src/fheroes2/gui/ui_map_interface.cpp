@@ -76,7 +76,7 @@ namespace
             return;
         }
 
-        if ( qwiktownCoverage < qwikheroCoverage  && qwiktownCoverage < 1 ) {
+        if ( qwiktownCoverage < qwikheroCoverage && qwiktownCoverage < 1 ) {
             icnId = ICN::QWIKTOWN;
             area = qwiktownRoi;
             return;
@@ -124,6 +124,7 @@ namespace Interface
         fheroes2::Text textUi{ std::move( text ), fheroes2::FontType::smallWhite() };
         displayStandardPopupWindow( textUi, interfaceArea );
     }
+
     void displayStandardPopupWindow( fheroes2::TextBase & text, const fheroes2::Rect & interfaceArea )
     {
         const CursorRestorer cursorRestorer( false );
@@ -143,7 +144,6 @@ namespace Interface
         fheroes2::Blit( windowImage, display, windowRoi.x, windowRoi.y );
 
         const fheroes2::Rect textRoi{ windowRoi.x + roi.x, windowRoi.y + roi.y, roi.width, roi.height };
-        
         text.draw( textRoi.x, textRoi.y + ( textRoi.height - text.height( textRoi.width ) ) / 2, textRoi.width, display );
 
         display.render( restorer.rect() );
