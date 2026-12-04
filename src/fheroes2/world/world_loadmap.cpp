@@ -1158,7 +1158,7 @@ bool World::loadResurrectionMap( const std::string & filename )
                     // Set random monsters of level 6.
                     const std::vector<int> monsters{ Monster::GIANT, Monster::PHOENIX, Monster::CYCLOPS };
                     tileData[1] = static_cast<uint32_t>( Rand::Get( monsters ) );
-                    tileData[2] = static_cast<uint32_t>( Rand::Get( 1, 3 ) );
+                    tileData[2] = Rand::Get( 1, 3 );
                 }
             }
             else if ( object.group == Maps::ObjectGroup::ADVENTURE_ARTIFACTS ) {
