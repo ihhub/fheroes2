@@ -110,6 +110,47 @@ namespace
             assert( 0 );
             break;
         }
+        case MP2::OBJ_MAELSTROM: {
+            for ( const auto & info : Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_WATER ) ) {
+                assert( !info.groundLevelParts.empty() );
+
+                if ( info.objectType != type ) {
+                    continue;
+                }
+
+                // Maelstrom object has 4 action parts so we need to check all of them.
+                bool objectFound{ false };
+                for ( const auto & part : info.groundLevelParts ) {
+                    if ( part.objectType != type ) {
+                        continue;
+                    }
+
+                    if ( isEqual( part, tile.getMainObjectPart() ) ) {
+                        objectFound = true;
+                        break;
+                    }
+                }
+
+                if ( !objectFound ) {
+                    continue;
+                }
+
+                const auto iter = mapFormat.valueMetadata.find( tile.getMainObjectPart()._uid );
+                if ( iter != mapFormat.valueMetadata.end() && iter->second.count > 0 ) {
+                    std::string message = _( "editor|%{object}\nRadius %{radius}" );
+                    StringReplace( message, "%{object}", MP2::StringObject( MP2::OBJ_MAELSTROM ) );
+                    StringReplace( message, "%{radius}", iter->second.count );
+
+                    return message;
+                }
+
+                return MP2::StringObject( MP2::OBJ_MAELSTROM );
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
         case MP2::OBJ_ARTIFACT: {
             for ( const auto & info : Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_ARTIFACTS ) ) {
                 assert( !info.groundLevelParts.empty() );
