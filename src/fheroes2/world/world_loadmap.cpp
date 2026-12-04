@@ -760,7 +760,7 @@ bool World::loadResurrectionMap( const std::string & filename )
     const auto & monsterObjects = Maps::getObjectsByGroup( Maps::ObjectGroup::MONSTERS );
 
 #if defined( WITH_DEBUG )
-    std::set<uint32_t> resourceMetadataUIDs;
+    std::set<uint32_t> valueMetadataUIDs;
     std::set<uint32_t> castleMetadataUIDs;
     std::set<uint32_t> heroMetadataUIDs;
     std::set<uint32_t> sphinxMetadataUIDs;
@@ -1147,6 +1147,19 @@ bool World::loadResurrectionMap( const std::string & filename )
 
                     map_objects.add( std::move( signObject ) );
                 }
+                else if ( waterObjects[object.index].objectType == MP2::OBJ_MAELSTROM ) {
+#if defined( WITH_DEBUG )
+                    valueMetadataUIDs.emplace( object.id );
+#endif
+                    std::array<uint32_t, 3> & tileData = vec_tiles[static_cast<int32_t>( tileId )].metadata();
+
+                    tileData[0] = map.valueMetadata[object.id].count;
+
+                    // Set random monsters of level 6.
+                    const std::vector<int> monsters{ Monster::GIANT, Monster::PHOENIX, Monster::CYCLOPS };
+                    tileData[1] = static_cast<uint32_t>( Rand::Get( monsters ) );
+                    tileData[2] = static_cast<uint32_t>( Rand::Get( 1, 3 ) );
+                }
             }
             else if ( object.group == Maps::ObjectGroup::ADVENTURE_ARTIFACTS ) {
 #if defined( WITH_DEBUG )
@@ -1218,16 +1231,16 @@ bool World::loadResurrectionMap( const std::string & filename )
                 assert( object.index < treasuresObjects.size() );
                 const auto & objectInfo = treasuresObjects[object.index];
 
-                if ( objectInfo.objectType == MP2::OBJ_RESOURCE && map.resourceMetadata.find( object.id ) != map.resourceMetadata.end() ) {
+                if ( objectInfo.objectType == MP2::OBJ_RESOURCE && map.valueMetadata.find( object.id ) != map.valueMetadata.end() ) {
                     // Some maps might be corrupted or broken due to issues in the older versions of the Editor.
 #if defined( WITH_DEBUG )
-                    resourceMetadataUIDs.emplace( object.id );
+                    valueMetadataUIDs.emplace( object.id );
 #endif
 
                     std::array<uint32_t, 3> & tileData = vec_tiles[static_cast<int32_t>( tileId )].metadata();
 
                     tileData[0] = objectInfo.metadata[0];
-                    tileData[1] = map.resourceMetadata[object.id].count;
+                    tileData[1] = map.valueMetadata[object.id].count;
                 }
             }
             else if ( object.group == Maps::ObjectGroup::ADVENTURE_POWER_UPS ) {
@@ -1283,7 +1296,7 @@ bool World::loadResurrectionMap( const std::string & filename )
     }
 
 #if defined( WITH_DEBUG )
-    assert( resourceMetadataUIDs.size() == map.resourceMetadata.size() );
+    assert( valueMetadataUIDs.size() == map.valueMetadata.size() );
     assert( castleMetadataUIDs.size() == map.castleMetadata.size() );
     assert( heroMetadataUIDs.size() == map.heroMetadata.size() );
     assert( sphinxMetadataUIDs.size() == map.sphinxMetadata.size() );
@@ -1293,8 +1306,8 @@ bool World::loadResurrectionMap( const std::string & filename )
     assert( monsterMetadataUIDs.size() == map.monsterMetadata.size() );
     assert( artifactMetadataUIDs.size() == map.artifactMetadata.size() );
 
-    for ( const uint32_t uid : resourceMetadataUIDs ) {
-        assert( map.resourceMetadata.find( uid ) != map.resourceMetadata.end() );
+    for ( const uint32_t uid : valueMetadataUIDs ) {
+        assert( map.valueMetadata.find( uid ) != map.valueMetadata.end() );
     }
 
     for ( const uint32_t uid : castleMetadataUIDs ) {

@@ -93,8 +93,8 @@ namespace
                 assert( !info.groundLevelParts.empty() );
 
                 if ( info.objectType == type && isEqual( info.groundLevelParts.front(), tile.getMainObjectPart() ) ) {
-                    const auto iter = mapFormat.resourceMetadata.find( tile.getMainObjectPart()._uid );
-                    if ( iter != mapFormat.resourceMetadata.end() && iter->second.count > 0 ) {
+                    const auto iter = mapFormat.valueMetadata.find( tile.getMainObjectPart()._uid );
+                    if ( iter != mapFormat.valueMetadata.end() && iter->second.count > 0 ) {
                         std::string message = _( "editor|%{count} %{resource}" );
                         StringReplace( message, "%{count}", iter->second.count );
                         StringReplace( message, "%{resource}", Resource::String( static_cast<int32_t>( info.metadata[0] ) ) );

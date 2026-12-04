@@ -628,7 +628,7 @@ namespace
                 }
                 else if ( objectIter->group == Maps::ObjectGroup::ADVENTURE_TREASURES ) {
                     if ( objectType == MP2::OBJ_RESOURCE ) {
-                        mapFormat.resourceMetadata.erase( objectIter->id );
+                        mapFormat.valueMetadata.erase( objectIter->id );
                     }
 
                     objectIter = mapTile.objects.erase( objectIter );
@@ -1164,7 +1164,7 @@ namespace
             return;
         }
 
-        copyMetadataIfAvailable( originalObjectUID, newObjectUID, mapFormat.resourceMetadata );
+        copyMetadataIfAvailable( originalObjectUID, newObjectUID, mapFormat.valueMetadata );
     }
 
     template <typename T>
@@ -1227,7 +1227,7 @@ namespace
             preseveMetadata( objectUID, mapFormat.capturableObjectsMetadata, capturableObjectsMetadata );
             preseveMetadata( objectUID, mapFormat.monsterMetadata, monsterMetadata );
             preseveMetadata( objectUID, mapFormat.artifactMetadata, artifactMetadata );
-            preseveMetadata( objectUID, mapFormat.resourceMetadata, resourceMetadata );
+            preseveMetadata( objectUID, mapFormat.valueMetadata, valueMetadata );
 
             for ( const auto & [language, originalInfo] : mapFormat.translationInfo ) {
                 MovableTranslationFormat info;
@@ -1248,7 +1248,7 @@ namespace
             restoreMetadata( objectUID, mapFormat.capturableObjectsMetadata, capturableObjectsMetadata );
             restoreMetadata( objectUID, mapFormat.monsterMetadata, monsterMetadata );
             restoreMetadata( objectUID, mapFormat.artifactMetadata, artifactMetadata );
-            restoreMetadata( objectUID, mapFormat.resourceMetadata, resourceMetadata );
+            restoreMetadata( objectUID, mapFormat.valueMetadata, valueMetadata );
 
             for ( auto & [language, originalInfo] : mapFormat.translationInfo ) {
                 translationInfo[language].restore( originalInfo, objectUID );
@@ -1264,7 +1264,7 @@ namespace
         std::unique_ptr<Maps::Map_Format::CapturableObjectMetadata> capturableObjectsMetadata;
         std::unique_ptr<Maps::Map_Format::MonsterMetadata> monsterMetadata;
         std::unique_ptr<Maps::Map_Format::ArtifactMetadata> artifactMetadata;
-        std::unique_ptr<Maps::Map_Format::ResourceMetadata> resourceMetadata;
+        std::unique_ptr<Maps::Map_Format::ValueMetadata> valueMetadata;
 
         std::map<fheroes2::SupportedLanguage, MovableTranslationFormat> translationInfo;
     };
@@ -2328,10 +2328,10 @@ namespace Interface
                     }
                 }
                 else if ( objectInfo.objectType == MP2::OBJ_RESOURCE ) {
-                    auto resourceMetadata = _mapFormat.resourceMetadata.find( object.id );
-                    if ( resourceMetadata == _mapFormat.resourceMetadata.end() ) {
+                    auto valueMetadata = _mapFormat.valueMetadata.find( object.id );
+                    if ( valueMetadata == _mapFormat.valueMetadata.end() ) {
                         // This could be a corrupted or older format map. Add missing metadata into it. This action should be outside action manager scope.
-                        const auto [iter, isInserted] = _mapFormat.resourceMetadata.try_emplace( object.id, Maps::Map_Format::ResourceMetadata{ 0 } );
+                        const auto [iter, isInserted] = _mapFormat.valueMetadata.try_emplace( object.id, Maps::Map_Format::ValueMetadata{ 0 } );
 
                         if ( !isInserted ) {
                             // How could this happen? Memory allocation issues?
@@ -2339,10 +2339,10 @@ namespace Interface
                             return;
                         }
 
-                        resourceMetadata = iter;
+                        valueMetadata = iter;
                     }
 
-                    int32_t resourceCount = resourceMetadata->second.count;
+                    int32_t resourceCount = valueMetadata->second.count;
 
                     const int32_t resourceType = static_cast<int32_t>( objectInfo.metadata[0] );
 
@@ -2352,9 +2352,9 @@ namespace Interface
                     StringReplace( str, "%{resource-type}", Resource::String( resourceType ) );
 
                     // We cannot support more than 6 digits in the dialog due to its UI element size.
-                    if ( Dialog::SelectCount( std::move( str ), 0, 999999, resourceCount, 1, &resourceUI ) && resourceMetadata->second.count != resourceCount ) {
-                        fheroes2::ActionCreator action( _historyManager, _mapFormat, fheroes2::ActionCreator::ActionType::RESOURCE_METADATA );
-                        resourceMetadata->second.count = resourceCount;
+                    if ( Dialog::SelectCount( std::move( str ), 0, 999999, resourceCount, 1, &resourceUI ) && valueMetadata->second.count != resourceCount ) {
+                        fheroes2::ActionCreator action( _historyManager, _mapFormat, fheroes2::ActionCreator::ActionType::VALUE_METADATA );
+                        valueMetadata->second.count = resourceCount;
                         action.commit();
                     }
                 }
@@ -2546,6 +2546,19 @@ namespace Interface
                     StringReplace( str, "%{count}", getObeliskCount( _mapFormat ) );
 
                     fheroes2::showStandardTextMessage( MP2::StringObject( objectType ), std::move( str ), Dialog::OK );
+                }
+                else if ( objectType == MP2::OBJ_MAELSTROM ) {
+                    assert( _mapFormat.valueMetadata.find( object.id ) != _mapFormat.valueMetadata.end() );
+
+                    auto & originalRadius = _mapFormat.valueMetadata[object.id].count;
+                    int32_t radius = originalRadius;
+
+                    if ( Dialog::SelectCount( _( "Set Maelstrom Radius:" ), 0, 30, radius, 1 )
+                         && ( radius != originalRadius ) ) {
+                        fheroes2::ActionCreator action( _historyManager, _mapFormat, fheroes2::ActionCreator::ActionType::VALUE_METADATA );
+                        originalRadius = radius;
+                        action.commit();
+                    }
                 }
                 else if ( Maps::isCapturableObject( objectType ) ) {
                     if ( Color::Count( _mapFormat.availablePlayerColors ) == 0 ) {
@@ -2963,10 +2976,10 @@ namespace Interface
             assert( insertedObject.group == groupType && insertedObject.index == static_cast<uint32_t>( objectType ) );
 
             if ( const auto & objectInfo = Maps::getObjectInfo( groupType, objectType ); objectInfo.objectType == MP2::OBJ_RESOURCE ) {
-                assert( _mapFormat.resourceMetadata.find( insertedObject.id ) == _mapFormat.resourceMetadata.end() );
+                assert( _mapFormat.valueMetadata.find( insertedObject.id ) == _mapFormat.valueMetadata.end() );
 
                 // Zero resource value means the default value for the resource that is generated when starting the map.
-                _mapFormat.resourceMetadata[insertedObject.id].count = 0;
+                _mapFormat.valueMetadata[insertedObject.id].count = 0;
             }
         }
         else {
@@ -3479,7 +3492,7 @@ namespace Interface
         [[maybe_unused]] size_t objectsReplaced = 0;
 
         // This logic is based on an assumption that only one action object can exist on one tile.
-        if ( replaceKey( _mapFormat.resourceMetadata, object.id, newObjectUID ) ) {
+        if ( replaceKey( _mapFormat.valueMetadata, object.id, newObjectUID ) ) {
             ++objectsReplaced;
         }
 
