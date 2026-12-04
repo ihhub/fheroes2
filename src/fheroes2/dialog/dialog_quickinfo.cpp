@@ -159,7 +159,6 @@ namespace
         std::string objectInfo = Maps::GetMineName( resourceType );
 
         if ( isOwned ) {
-            // TODO: we should use the value from funds.
             objectInfo.append( getMineIncomeString( resourceType ) );
         }
 
@@ -516,7 +515,6 @@ namespace
                 const Funds funds = getDailyIncomeObjectResources( tile );
                 assert( funds.GetValidItemsCount() == 1 );
 
-                // TODO: we should use the value from funds.
                 objectInfo.append( getMineIncomeString( funds.getFirstValidResource().first ) );
             }
             return { { objectInfo, std::nullopt } };
