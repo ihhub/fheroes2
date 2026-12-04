@@ -96,7 +96,6 @@ namespace
         text.fitToArea( qwiktownRoi.width, qwiktownRoi.height );
         icnId = ICN::QWIKTOWN;
         area = qwiktownRoi;
-        return;
     }
 }
 
