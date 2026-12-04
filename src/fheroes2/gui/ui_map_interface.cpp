@@ -34,6 +34,72 @@
 #include "ui_constants.h"
 #include "ui_text.h"
 
+namespace
+{
+    constexpr fheroes2::Rect qwikinfoRoi{ 22, 10, 126, 62 };
+    constexpr fheroes2::Rect qwikheroRoi{ 23, 10, 158, 156 };
+    constexpr fheroes2::Rect qwiktownRoi{ 23, 10, 190, 152 };
+
+    double getTextCoverage( const fheroes2::TextBase & text, const fheroes2::Rect & area )
+    {
+        const int32_t width{ text.width( area.width ) };
+        const int32_t height{ text.height( area.width ) };
+
+        const double widthRatio{ static_cast<double>( width ) / area.width };
+        const double heightRatio{ static_cast<double>( height ) / area.height };
+
+        if ( widthRatio < 1 && heightRatio < 1 ) {
+            return widthRatio * heightRatio;
+        }
+
+        const double maxRatio{ std::max<double>( widthRatio, heightRatio ) };
+
+        return maxRatio * maxRatio;
+    }
+
+    void getWindowSettings( fheroes2::TextBase & text, int & icnId, fheroes2::Rect & area )
+    {
+        // For most cases the standard window is more than enough.
+        const double qwikinfoCoverage = getTextCoverage( text, qwikinfoRoi );
+        if ( qwikinfoCoverage < 1 ) {
+            icnId = ICN::QWIKINFO;
+            area = qwikinfoRoi;
+            return;
+        }
+
+        const double qwikheroCoverage = getTextCoverage( text, qwikheroRoi );
+        const double qwiktownCoverage = getTextCoverage( text, qwiktownRoi );
+
+        if ( qwikheroCoverage < qwiktownCoverage && qwikheroCoverage < 1 ) {
+            icnId = ICN::QWIKHERO;
+            area = qwikheroRoi;
+            return;
+        }
+
+        if ( qwiktownCoverage < qwikheroCoverage  && qwiktownCoverage < 1 ) {
+            icnId = ICN::QWIKTOWN;
+            area = qwiktownRoi;
+            return;
+        }
+
+        // It looks like the text is too big. Find the best area that has the most text length.
+        const int32_t qwikheroHeight = text.height( qwikheroRoi.width );
+        const int32_t qwiktownHeight = text.height( qwiktownRoi.width );
+
+        if ( qwikheroHeight <= qwiktownHeight ) {
+            text.fitToArea( qwikheroRoi.width, qwikheroRoi.height );
+            icnId = ICN::QWIKHERO;
+            area = qwikheroRoi;
+            return;
+        }
+
+        text.fitToArea( qwiktownRoi.width, qwiktownRoi.height );
+        icnId = ICN::QWIKTOWN;
+        area = qwiktownRoi;
+        return;
+    }
+}
+
 namespace Interface
 {
     fheroes2::Rect getPopupWindowPosition( const fheroes2::Point & mousePos, const fheroes2::Rect & interfaceArea, const fheroes2::Size & windowSize )
@@ -55,9 +121,19 @@ namespace Interface
 
     void displayStandardPopupWindow( std::string text, const fheroes2::Rect & interfaceArea )
     {
+        fheroes2::Text textUi{ std::move( text ), fheroes2::FontType::smallWhite() };
+        displayStandardPopupWindow( textUi, interfaceArea );
+    }
+    void displayStandardPopupWindow( fheroes2::TextBase & text, const fheroes2::Rect & interfaceArea )
+    {
         const CursorRestorer cursorRestorer( false );
 
-        const fheroes2::Sprite & windowImage = Assets::getImage( ICN::QWIKINFO, 0 );
+        int icnId{ 0 };
+        fheroes2::Rect roi;
+
+        getWindowSettings( text, icnId, roi );
+
+        const fheroes2::Sprite & windowImage = Assets::getImage( icnId, 0 );
 
         LocalEvent & le = LocalEvent::Get();
         const fheroes2::Rect windowRoi = Interface::getPopupWindowPosition( le.getMouseCursorPos(), interfaceArea, { windowImage.width(), windowImage.height() } );
@@ -66,9 +142,9 @@ namespace Interface
         fheroes2::ImageRestorer restorer( display, windowRoi.x, windowRoi.y, windowRoi.width, windowRoi.height );
         fheroes2::Blit( windowImage, display, windowRoi.x, windowRoi.y );
 
-        const int32_t objectTextBorderedWidth = windowRoi.width - 2 * fheroes2::borderWidthPx;
-        const fheroes2::Text textUi( std::move( text ), fheroes2::FontType::smallWhite() );
-        textUi.draw( windowRoi.x + 22, windowRoi.y - 6 + ( ( windowRoi.height - textUi.height( objectTextBorderedWidth ) ) / 2 ), objectTextBorderedWidth, display );
+        const fheroes2::Rect textRoi{ windowRoi.x + roi.x, windowRoi.y + roi.y, roi.width, roi.height };
+        
+        text.draw( textRoi.x, textRoi.y + ( textRoi.height - text.height( textRoi.width ) ) / 2, textRoi.width, display );
 
         display.render( restorer.rect() );
 

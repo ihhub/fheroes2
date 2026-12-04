@@ -23,10 +23,13 @@
 #include <string>
 
 #include "math_base.h"
+#include "ui_text.h"
 
 namespace Interface
 {
     fheroes2::Rect getPopupWindowPosition( const fheroes2::Point & mousePos, const fheroes2::Rect & interfaceArea, const fheroes2::Size & windowSize );
 
     void displayStandardPopupWindow( std::string text, const fheroes2::Rect & interfaceArea );
+
+    void displayStandardPopupWindow( fheroes2::TextBase & text, const fheroes2::Rect & interfaceArea );
 }
