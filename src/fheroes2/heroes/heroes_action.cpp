@@ -3803,6 +3803,8 @@ namespace
         // The boat sprite movement speed in pixels by one animation frame. Used to move boat to the center of the object.
         fheroes2::Point movementVector;
         const int centerDirection = getObjectDirecton( dstIndex, objectType );
+        // The main tile of the object (the bottom-left active tile) contains the object's metadata.
+        int32_t mainTileIndex = dstIndex;
 
         hero.setDirection( centerDirection );
 
@@ -3812,12 +3814,15 @@ namespace
             break;
         case Direction::BOTTOM_RIGHT:
             movementVector = { 4, 4 };
+            mainTileIndex = dstIndex + world.w();
             break;
         case Direction::BOTTOM_LEFT:
             movementVector = { -4, 4 };
+            mainTileIndex = dstIndex - 1 + world.w();
             break;
         case Direction::TOP_LEFT:
             movementVector = { -4, -4 };
+            mainTileIndex = dstIndex - 1;
             break;
         default:
             // This is not a valid direction for the Maelstrom.
@@ -3884,11 +3889,21 @@ namespace
             }
         }
 
-        // Start the battle.
+        // Get monsters army for the battle before removing the object.
         Army army( tile );
-        const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
+
+        // Get object metadata before removing the object.
+        const std::array<uint32_t, 3> & metadata = world.getTile( mainTileIndex ).metadata();
+        const auto teleportationMaxDistance = static_cast<uint16_t>( metadata[0] );
+        // Get reward info.
+        const auto monsterType = static_cast<int32_t>( metadata[1] );
+        const uint32_t monsterCount = metadata[2];
+        assert( monsterType > Monster::UNKNOWN && monsterType < Monster::RANDOM_MONSTER && monsterCount > 0 );
 
         Maps::removeObjectFromMapByUID( dstIndex, maelstromUid );
+
+        // Start the battle.
+        const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
 
         // Hero' spell points and army could have changed. Update heroes icons and status area.
         Interface::AdventureMap::Get().renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
@@ -3901,10 +3916,10 @@ namespace
 
         hero.IncreaseExperience( res.getAttackerExperience() );
 
-        // Give a reward for the battle.
-        const Troop troop( Monster::GIANT, Rand::Get( 3, 6 ) );
+        // Give an extra reward for the battle.
+        const Troop troop( monsterType, monsterCount );
         const Artifact artifact( Artifact::TRUE_COMPASS_MOBILITY );
-        const uint32_t experienceValue = 500 * Rand::Get( 3, 6 );
+        const uint32_t experienceValue = 500 * monsterCount;
         std::vector<const fheroes2::DialogElement *> selectionElements;
 
         const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ) );
@@ -3973,8 +3988,8 @@ namespace
         }
 
         // Find a "teleportation" point on a water that can be reached from this point and move there.
-        // TODO: store the function parameters in map data.
-        const int32_t newPos = world.findPassableRandomWaterTileIndex( hero, 2, 10 );
+        const int32_t newPos = world.findPassableRandomWaterTileIndex( hero, 2, teleportationMaxDistance == 0 ? 30 : teleportationMaxDistance );
+
         if ( Maps::isValidAbsIndex( newPos ) ) {
             const fheroes2::Point prevPos = hero.GetCenter();
 

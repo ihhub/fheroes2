@@ -1634,6 +1634,10 @@ bool World::updateTileMetadata( Maps::Tile & tile, const MP2::MapObjectType obje
         break;
     }
 
+    case MP2::OBJ_MAELSTROM:
+        // The Maelstrom metadata is set on map load and used directly in hero actions code. Metadata should not be reset here!
+        break;
+
     default:
         // Remove any metadata from other objects.
         resetObjectMetadata( tile );
