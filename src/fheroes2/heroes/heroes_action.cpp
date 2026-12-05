@@ -3903,25 +3903,73 @@ namespace
 
         // Give a reward for the battle.
         const Troop troop( Monster::GIANT, Rand::Get( 3, 6 ) );
-        bool recruit = false;
+        const Artifact artifact( Artifact::TRUE_COMPASS_MOBILITY );
+        const uint32_t experienceValue = 500 * Rand::Get( 3, 6 );
+        std::vector<const fheroes2::DialogElement *> selectionElements;
+
+        const fheroes2::ExperienceDialogElement experienceUi( experienceValue );
+        selectionElements.push_back( &experienceUi );
+        const size_t experiencePosition = 0;
+
+        std::unique_ptr<fheroes2::ArtifactDialogElement> artifactUi;
+        size_t artifactPosition = 0;
+        if ( !hero.IsFullBagArtifacts() ) {
+            artifactUi = std::make_unique<fheroes2::ArtifactDialogElement>( artifact );
+            artifactPosition = selectionElements.size();
+            selectionElements.push_back( artifactUi.get() );
+        }
+
+        std::unique_ptr<fheroes2::TroopDialogElement> monsterUi;
+        size_t monsterPosition = 0;
+        if ( hero.GetArmy().CanJoinTroop( troop ) ) {
+            monsterUi = std::make_unique<fheroes2::TroopDialogElement>( troop, troop.GetCount() );
+            monsterPosition = selectionElements.size();
+            selectionElements.push_back( monsterUi.get() );
+        }
+
+        size_t selected = 0;
+
         {
             const MusicalEffectPlayer musicalEffectPlayer;
             AudioManager::PlaySound( M82::EXPERNCE );
 
-            const fheroes2::MonsterDialogElement monsterUi( troop );
-            const fheroes2::Text body( _( "As your ship is carried through the depths, you notice a group of drowned Giants near the hull. Do you wish to rescue them?" ),
-                                       fheroes2::FontType::normalWhite() );
-            recruit = ( fheroes2::showMessage( header, body, Dialog::YES | Dialog::NO, { &monsterUi } ) == Dialog::YES );
-        }
+            std::string text = _(
+                "As your ship glides through the murky depths, you spot a group of drowned %{monsters} clinging to its hull. You pull them to safety, and in gratitude for their newfound freedom, they offer you %{artifact}.\n" );
+            StringReplace( text, "%{monsters}", troop.GetMultiName() );
+            StringReplace( text, "%{artifact}", artifact.GetName() );
 
-        if ( recruit ) {
-            if ( !hero.GetArmy().CanJoinTroop( troop ) ) {
-                fheroes2::showStandardTextMessage( troop.GetName(), _( "You are unable to recruit at this time, your ranks are full." ), Dialog::OK );
+            if ( monsterUi != nullptr ) {
+                if ( artifactUi != nullptr ) {
+                    text += _(
+                        "You may compel them to remain in your service, claim the artifact, or set them free without asking anything in return, earning %{value} experience instead." );
+                }
+                else {
+                    text += _(
+                        "You may compel them to remain in your service or set them free, asking nothing in return but gaining %{value} experience. Alas, you have no room for the artifact." );
+                }
+            }
+            else if ( artifactUi != nullptr ) {
+                text += _( "You may claim the artifact or set them free, asking nothing in return but gaining %{value} experience." );
             }
             else {
-                hero.GetArmy().JoinTroop( troop );
-                Interface::AdventureMap::Get().setRedraw( Interface::REDRAW_STATUS );
+                text += _( "You have no choice but to set them free, gaining %{value} experience for your kindness." );
             }
+
+            StringReplace( text, "%{value}", experienceValue );
+
+            const fheroes2::Text body( std::move( text ), fheroes2::FontType::normalWhite() );
+            selected = fheroes2::showSelectionMessage( header, body, selectionElements );
+        }
+
+        if ( selected == experiencePosition ) {
+            hero.IncreaseExperience( experienceValue );
+        }
+        else if ( artifactUi != nullptr && selected == artifactPosition ) {
+            hero.PickupArtifact( artifact );
+        }
+        else if ( monsterUi != nullptr && selected == monsterPosition ) {
+            hero.GetArmy().JoinTroop( troop );
+            Interface::AdventureMap::Get().setRedraw( Interface::REDRAW_STATUS );
         }
 
         // Find a "teleportation" point on a water that can be reached from this point and move there.
