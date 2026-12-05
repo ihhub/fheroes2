@@ -3800,24 +3800,24 @@ namespace
             return;
         }
 
-        // TODO: the animation of the boat must be as the boat is moved by a player, not dragged into the center of the object.
-
         // The boat sprite movement speed in pixels by one animation frame. Used to move boat to the center of the object.
         fheroes2::Point movementVector;
         const int centerDirection = getObjectDirecton( dstIndex, objectType );
 
+        hero.setDirection( centerDirection );
+
         switch ( centerDirection ) {
         case Direction::TOP_RIGHT:
-            movementVector = { 3, -3 };
+            movementVector = { 4, -4 };
             break;
         case Direction::BOTTOM_RIGHT:
-            movementVector = { 3, 3 };
+            movementVector = { 4, 4 };
             break;
         case Direction::BOTTOM_LEFT:
-            movementVector = { -3, 3 };
+            movementVector = { -4, 4 };
             break;
         case Direction::TOP_LEFT:
-            movementVector = { -3, -3 };
+            movementVector = { -4, -4 };
             break;
         default:
             // This is not a valid direction for the Maelstrom.
@@ -3831,8 +3831,13 @@ namespace
         Interface::AdventureMap & interface = Interface::AdventureMap::Get();
         Interface::GameArea & gameArea = interface.getGameArea();
 
-        constexpr int32_t animationFrames = 6;
+        constexpr int32_t animationFrames = 5;
         uint8_t frame = 0;
+
+        constexpr uint32_t waterMoveSoundsCount = 3;
+        const std::array<int, waterMoveSoundsCount> waterMoveSounds = { M82::WSND00, M82::WSND10, M82::WSND20 };
+        const uint32_t soundId = Rand::Get( 0, waterMoveSoundsCount - 1 );
+        AudioManager::PlaySoundAsync( waterMoveSounds[soundId] );
 
         // The animation for moving the boat to the center of the Maelstrom object.
         while ( frame < animationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
@@ -3842,7 +3847,7 @@ namespace
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) ) {
-                hero.SetOffset( { movementVector.x * frame, movementVector.y * frame } );
+                hero.SetSpriteIndex( hero.GetSpriteIndex() + 1 );
                 gameArea.ShiftCenter( movementVector );
 
                 ++frame;
@@ -3857,6 +3862,7 @@ namespace
         AudioManager::PlaySound( M82::KILLFADE );
         hero.ShowPath( false );
         hero.FadeOut( Game::HumanHeroAnimSpeedMultiplier() );
+        hero.resetHeroSprite();
 
         frame = 0;
         const uint32_t maelstromUid = Maps::getObjectUid( tile, objectType );
@@ -3889,9 +3895,6 @@ namespace
 
         if ( !res.isAttackerWin() ) {
             BattleLose( hero, res, true );
-
-            // Restore the hero's sprite offset form the center of tile.
-            hero.SetOffset( { 0, 0 } );
 
             return;
         }
@@ -3940,7 +3943,6 @@ namespace
             interface.setRedraw( Interface::REDRAW_GAMEAREA | Interface::REDRAW_RADAR );
         }
 
-        hero.SetOffset( { 0, 0 } );
         AudioManager::PlaySound( M82::KILLFADE );
         hero.FadeIn( Game::HumanHeroAnimSpeedMultiplier() );
         hero.ShowPath( true );
