@@ -148,7 +148,7 @@ namespace
         const CursorRestorer cursorRestorer( true, Cursor::POINTER );
         fheroes2::Display & display = fheroes2::Display::instance();
 
-        fheroes2::StandardWindow window( 500, 220, true, display );
+        fheroes2::StandardWindow window( 500, 265, true, display );
         const fheroes2::Rect activeArea( window.activeArea() );
 
         const Settings & conf = Settings::Get();
@@ -165,9 +165,16 @@ namespace
         text.fitToOneRow( titleTextRoi.width );
         text.drawInRoi( titleTextRoi.x, titleTextRoi.y + 3, titleTextRoi.width, display, titleTextRoi );
 
+        int32_t offsetY = titleBoxRoi.y + titleBoxRoi.height + 10;
+
+        text.set( conf.getCurrentMapInfo().name, fheroes2::FontType::normalWhite() );
+        text.fitToOneRow( activeArea.width );
+        text.draw( activeArea.x, offsetY, activeArea.width, display );
+
+        offsetY += 20;
+
         // Render players.
         const int32_t offsetX = activeArea.x + ( activeArea.width - playerCount * playerStepX + 18 ) / 2;
-        int32_t offsetY = titleBoxRoi.y + titleBoxRoi.height + 10;
 
         std::vector<fheroes2::Rect> playerRects( playerCount );
         PlayerColorsSet playerColorSet{ 0 };
@@ -202,14 +209,16 @@ namespace
 
         offsetY += 20;
 
-        std::string playthroughString = _n( "1 playthrough", "%{count} playthroughs", playthroughCount );
-        StringReplace( playthroughString, "%{count}", playthroughCount );
+        std::string playthroughCountString = _n( "1 playthrough", "%{count} playthroughs", playthroughCount );
+        StringReplace( playthroughCountString, "%{count}", playthroughCount );
 
-        text.set( std::move( playthroughString ), fheroes2::FontType::normalWhite() );
-        text.draw( activeArea.x, offsetY, activeArea.width, display );
+        std::string playthroughTimeLimitString = _( "Time limit: %{days} days (%{date})" );
+        StringReplace( playthroughTimeLimitString, "%{days}", playtest.getMaxDaysInPlaythrough() );
+        StringReplace( playthroughTimeLimitString, "%{date}", Game::getDateDescription( playtest.getMaxDaysInPlaythrough() ) );
+        
+        std::string playthroughReachedString = std::to_string( playthroughByTimeLimit ) + _( " playthrough(s) reached the specified time limit" );
 
-        offsetY += 20;
-        text.set( std::to_string( playthroughByTimeLimit ) + _( " playthrough(s) reached the specified time limit" ), fheroes2::FontType::normalWhite() );
+        text.set( playthroughCountString + "\n\n" + playthroughTimeLimitString + "\n\n" + playthroughReachedString, fheroes2::FontType::normalWhite() );
         text.draw( activeArea.x, offsetY, activeArea.width, display );
 
         fheroes2::Button buttonOk;
