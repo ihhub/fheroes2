@@ -3854,10 +3854,10 @@ void Heroes::Action( const int tileIndex )
         ActionToBoat( *this, tileIndex );
         break;
 
-    case MP2::OBJ_WINDMILL:
-    case MP2::OBJ_WATER_WHEEL:
-    case MP2::OBJ_MAGIC_GARDEN:
     case MP2::OBJ_LEAN_TO:
+    case MP2::OBJ_MAGIC_GARDEN:
+    case MP2::OBJ_WATER_WHEEL:
+    case MP2::OBJ_WINDMILL:
         ActionToObjectResource( *this, objectType, tileIndex );
         break;
 
@@ -3911,8 +3911,8 @@ void Heroes::Action( const int tileIndex )
         ActionToSign( *this, tileIndex );
         break;
 
-    case MP2::OBJ_FOUNTAIN:
     case MP2::OBJ_FAERIE_RING:
+    case MP2::OBJ_FOUNTAIN:
     case MP2::OBJ_IDOL:
         ActionToGoodLuckObject( *this, objectType, tileIndex );
         break;
@@ -3931,21 +3931,21 @@ void Heroes::Action( const int tileIndex )
 
     case MP2::OBJ_FORT:
     case MP2::OBJ_MERCENARY_CAMP:
-    case MP2::OBJ_WITCH_DOCTORS_HUT:
     case MP2::OBJ_STANDING_STONES:
+    case MP2::OBJ_WITCH_DOCTORS_HUT:
         ActionToPrimarySkillObject( *this, objectType, tileIndex );
         break;
 
+    case MP2::OBJ_BUOY:
     case MP2::OBJ_OASIS:
     case MP2::OBJ_TEMPLE:
     case MP2::OBJ_WATERING_HOLE:
-    case MP2::OBJ_BUOY:
         ActionToGoodMoraleObject( *this, objectType, tileIndex );
         break;
 
-    case MP2::OBJ_SHIPWRECK:
-    case MP2::OBJ_GRAVEYARD:
     case MP2::OBJ_DERELICT_SHIP:
+    case MP2::OBJ_GRAVEYARD:
+    case MP2::OBJ_SHIPWRECK:
         ActionToPoorMoraleObject( *this, objectType, tileIndex );
         break;
 
@@ -3973,9 +3973,9 @@ void Heroes::Action( const int tileIndex )
         break;
 
     case MP2::OBJ_ALCHEMIST_LAB:
+    case MP2::OBJ_LIGHTHOUSE:
     case MP2::OBJ_MINE:
     case MP2::OBJ_SAWMILL:
-    case MP2::OBJ_LIGHTHOUSE:
         ActionToCaptureObject( *this, objectType, tileIndex );
         break;
 
@@ -3983,27 +3983,27 @@ void Heroes::Action( const int tileIndex )
         ActionToAbandonedMine( *this, objectType, tileIndex );
         break;
 
-    case MP2::OBJ_WATCH_TOWER:
-    case MP2::OBJ_EXCAVATION:
-    case MP2::OBJ_CAVE:
-    case MP2::OBJ_TREE_HOUSE:
     case MP2::OBJ_ARCHER_HOUSE:
-    case MP2::OBJ_GOBLIN_HUT:
+    case MP2::OBJ_CAVE:
     case MP2::OBJ_DWARF_COTTAGE:
+    case MP2::OBJ_EXCAVATION:
+    case MP2::OBJ_GOBLIN_HUT:
     case MP2::OBJ_HALFLING_HOLE:
     case MP2::OBJ_PEASANT_HUT:
+    case MP2::OBJ_TREE_HOUSE:
+    case MP2::OBJ_WATCH_TOWER:
         ActionToDwellingJoinMonster( *this, objectType, tileIndex );
         break;
 
+    case MP2::OBJ_DESERT_TENT:
     case MP2::OBJ_RUINS:
     case MP2::OBJ_TREE_CITY:
     case MP2::OBJ_WAGON_CAMP:
-    case MP2::OBJ_DESERT_TENT:
         ActionToDwellingRecruitMonster( *this, objectType, tileIndex );
         break;
 
-    case MP2::OBJ_DRAGON_CITY:
     case MP2::OBJ_CITY_OF_DEAD:
+    case MP2::OBJ_DRAGON_CITY:
     case MP2::OBJ_TROLL_BRIDGE:
         ActionToDwellingBattleMonster( *this, objectType, tileIndex );
         break;
@@ -4016,8 +4016,8 @@ void Heroes::Action( const int tileIndex )
         ActionToXanadu( *this, objectType, tileIndex );
         break;
 
-    case MP2::OBJ_HILL_FORT:
     case MP2::OBJ_FREEMANS_FOUNDRY:
+    case MP2::OBJ_HILL_FORT:
         ActionToUpgradeArmyObject( *this, objectType, "" );
         break;
 
@@ -4042,11 +4042,12 @@ void Heroes::Action( const int tileIndex )
         break;
 
     // Price of Loyalty objects
-    case MP2::OBJ_WATER_ALTAR:
+    
     case MP2::OBJ_AIR_ALTAR:
-    case MP2::OBJ_FIRE_ALTAR:
-    case MP2::OBJ_EARTH_ALTAR:
     case MP2::OBJ_BARROW_MOUNDS:
+    case MP2::OBJ_EARTH_ALTAR:
+    case MP2::OBJ_FIRE_ALTAR:
+    case MP2::OBJ_WATER_ALTAR:
         ActionToDwellingRecruitMonster( *this, objectType, tileIndex );
         break;
 
