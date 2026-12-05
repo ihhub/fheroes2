@@ -4042,7 +4042,6 @@ void Heroes::Action( const int tileIndex )
         break;
 
     // Price of Loyalty objects
-    
     case MP2::OBJ_AIR_ALTAR:
     case MP2::OBJ_BARROW_MOUNDS:
     case MP2::OBJ_EARTH_ALTAR:
