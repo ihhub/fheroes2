@@ -3894,7 +3894,8 @@ namespace
 
         // Get object metadata before removing the object.
         const std::array<uint32_t, 3> & metadata = world.getTile( mainTileIndex ).metadata();
-        const auto teleportationMaxDistance = static_cast<uint16_t>( metadata[0] );
+        assert( metadata[0] < INT16_MAX );
+        const auto teleportationMaxDistance = static_cast<int16_t>( metadata[0] );
         // Get reward info.
         const auto monsterType = static_cast<int32_t>( metadata[1] );
         const uint32_t monsterCount = metadata[2];
@@ -3988,7 +3989,7 @@ namespace
         }
 
         // Find a "teleportation" point on a water that can be reached from this point and move there.
-        const int32_t newPos = world.findPassableRandomWaterTileIndex( hero, 2, teleportationMaxDistance == 0 ? 30 : teleportationMaxDistance );
+        const int32_t newPos = world.findPassableRandomWaterTileIndex( hero, 2, teleportationMaxDistance == 0 ? int16_t{ 30 } : teleportationMaxDistance );
 
         if ( Maps::isValidAbsIndex( newPos ) ) {
             const fheroes2::Point prevPos = hero.GetCenter();
