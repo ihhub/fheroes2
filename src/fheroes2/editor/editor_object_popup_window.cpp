@@ -43,6 +43,7 @@
 #include "maps_tiles.h"
 #include "monster.h"
 #include "mp2.h"
+#include "race.h"
 #include "resource.h"
 #include "tools.h"
 #include "translations.h"
