@@ -118,12 +118,6 @@ namespace Interface
         return { windowsPos.x, windowsPos.y, windowSize.width, windowSize.height };
     }
 
-    void displayStandardPopupWindow( std::string text, const fheroes2::Rect & interfaceArea )
-    {
-        fheroes2::Text textUi{ std::move( text ), fheroes2::FontType::smallWhite() };
-        displayStandardPopupWindow( textUi, interfaceArea );
-    }
-
     void displayStandardPopupWindow( fheroes2::TextBase & text, const fheroes2::Rect & interfaceArea )
     {
         const CursorRestorer cursorRestorer( false );

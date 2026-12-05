@@ -20,8 +20,6 @@
 
 #pragma once
 
-#include <string>
-
 #include "math_base.h"
 
 namespace fheroes2
@@ -32,8 +30,6 @@ namespace fheroes2
 namespace Interface
 {
     fheroes2::Rect getPopupWindowPosition( const fheroes2::Point & mousePos, const fheroes2::Rect & interfaceArea, const fheroes2::Size & windowSize );
-
-    void displayStandardPopupWindow( std::string text, const fheroes2::Rect & interfaceArea );
 
     void displayStandardPopupWindow( fheroes2::TextBase & text, const fheroes2::Rect & interfaceArea );
 }
