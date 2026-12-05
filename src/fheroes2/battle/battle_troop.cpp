@@ -740,7 +740,7 @@ uint32_t Battle::Unit::_resurrect( const uint32_t points, const bool onlyResurre
 
     if ( onlyResurrectWholeUnits ) {
         uint32_t const leftoverHp = _hitPoints % Monster::GetHitPoints();
-        if ( resurrect > 0 and leftoverHp > 0) {
+        if ( resurrect > 0 and leftoverHp > 0 ) {
             resurrect -= 1;
             SetCount( GetCount() - 1 );
             _hitPoints = _hitPoints - leftoverHp;
