@@ -3907,7 +3907,7 @@ namespace
         const uint32_t experienceValue = 500 * Rand::Get( 3, 6 );
         std::vector<const fheroes2::DialogElement *> selectionElements;
 
-        const fheroes2::ExperienceDialogElement experienceUi( experienceValue );
+        const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ) );
         selectionElements.push_back( &experienceUi );
         const size_t experiencePosition = 0;
 
