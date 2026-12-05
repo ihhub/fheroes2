@@ -1328,11 +1328,11 @@ namespace fheroes2
         }
 
         while ( !_texts.empty() ) {
-            while ( !_texts.back().empty() ) {
+            while ( _texts.back().empty() ) {
                 _texts.pop_back();
             }
 
-            if ( !_texts.empty() ) {
+            if ( _texts.empty() ) {
                 break;
             }
 
