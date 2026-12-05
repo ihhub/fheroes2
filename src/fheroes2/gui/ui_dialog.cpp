@@ -25,6 +25,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <utility>
@@ -335,6 +336,7 @@ namespace fheroes2
         int32_t currentRowHeight = 0;
 
         std::vector<Point> elementOffsets;
+        elementOffsets.reserve( elements.size() );
 
         for ( const DialogElement * element : elements ) {
             const size_t currentRowId = rowId[elementId];
