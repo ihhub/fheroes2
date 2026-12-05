@@ -28,6 +28,7 @@
 #include <ostream>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "army.h"
 #include "army_troop.h"
@@ -40,6 +41,7 @@
 #include "game.h"
 #include "game_assets.h"
 #include "game_interface.h"
+#include "game_string.h"
 #include "ground.h"
 #include "heroes.h"
 #include "heroes_base.h"
@@ -51,6 +53,7 @@
 #include "localevent.h"
 #include "logging.h"
 #include "maps.h"
+#include "maps_objects.h"
 #include "maps_tiles.h"
 #include "maps_tiles_helper.h"
 #include "math_base.h"
