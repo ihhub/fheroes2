@@ -314,7 +314,7 @@ namespace
                     std::string message = _( "editor|%{object}\n(%{color} player)" );
                     StringReplace( message, "%{color}", Color::String( color ) );
 
-                    if ( Race::IndexToRace( info.metadata[1] ) == Race::RAND ) {
+                    if ( Race::IndexToRace( static_cast<int32_t>( info.metadata[1] ) ) == Race::RAND ) {
                         StringReplace( message, "%{object}", _( "Random hero" ) );
                     }
                     else {
