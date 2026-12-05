@@ -304,6 +304,32 @@ namespace
             assert( 0 );
             break;
         }
+        case MP2::OBJ_HERO: {
+            for ( const auto & info : Maps::getObjectsByGroup( Maps::ObjectGroup::KINGDOM_HEROES ) ) {
+                assert( !info.groundLevelParts.empty() );
+
+                if ( info.objectType == type && isEqual( info.groundLevelParts.front(), tile.getMainObjectPart() ) ) {
+                    const PlayerColor color = static_cast<PlayerColor>( 1 << info.metadata[0] );
+
+                    std::string message = _( "editor|%{object}\n(%{color} player)" );
+                    StringReplace( message, "%{color}", Color::String( color ) );
+
+                    if ( Race::IndexToRace( info.metadata[1] ) == Race::RAND ) {
+                        StringReplace( message, "%{object}", _( "Random hero" ) );
+                    }
+                    else {
+                        StringReplace( message, "%{object}", MP2::StringObject( type ) );
+                    }
+
+                    return { { message, std::nullopt } };
+                }
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
+
         default:
             break;
         }
