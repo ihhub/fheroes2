@@ -168,6 +168,9 @@ namespace fheroes2
         // This method modifies the underlying text and ends it with '...' if it is longer than the provided width.
         virtual void fitToOneRow( const int32_t maxWidth ) = 0;
 
+        // This method modifies the underlying text and ends it with '...' if it is out of the specified area.
+        virtual void fitToArea( const int32_t maxWidth, const int32_t maxHeight ) = 0;
+
         // Returns full text. Multi-text class cannot return by reference hence returning by value.
         virtual std::string text() const = 0;
 
@@ -249,7 +252,7 @@ namespace fheroes2
 
         void fitToOneRow( const int32_t maxWidth ) override;
 
-        void fitToArea( const int32_t maxWidth, const int32_t maxHeight );
+        void fitToArea( const int32_t maxWidth, const int32_t maxHeight ) override;
 
         std::string text() const override
         {
@@ -371,6 +374,8 @@ namespace fheroes2
         }
 
         void fitToOneRow( const int32_t maxWidth ) override;
+
+        void fitToArea( const int32_t maxWidth, const int32_t maxHeight ) override;
 
         std::string text() const override;
 
