@@ -731,12 +731,21 @@ void Battle::Unit::PostKilledAction()
     DEBUG_LOG( DBG_BATTLE, DBG_TRACE, String() )
 }
 
-uint32_t Battle::Unit::_resurrect( const uint32_t points, const bool allowToExceedMaxCount, const bool isTemporary )
+uint32_t Battle::Unit::_resurrect( const uint32_t points, const bool onlyResurrectWholeUnits, const bool allowToExceedMaxCount, const bool isTemporary )
 {
     uint32_t resurrect = Monster::GetCountFromHitPoints( *this, _hitPoints + points ) - GetCount();
 
     SetCount( GetCount() + resurrect );
     _hitPoints += points;
+
+    if ( onlyResurrectWholeUnits ) {
+        uint32_t leftoverHp = _hitPoints % Monster::GetHitPoints();
+        if ( resurrect > 0 and leftoverHp > 0) {
+            resurrect -= 1;
+            SetCount( GetCount() - 1 );
+            _hitPoints = _hitPoints - leftoverHp;
+        }
+    }
 
     if ( allowToExceedMaxCount ) {
         _maxCount = std::max( _maxCount, GetCount() );
@@ -773,10 +782,10 @@ uint32_t Battle::Unit::ApplyDamage( Unit & enemy, const uint32_t dmg, uint32_t &
     uint32_t resurrected = 0;
 
     if ( enemy.isAbilityPresent( fheroes2::MonsterAbilityType::SOUL_EATER ) ) {
-        resurrected = enemy._resurrect( killed * enemy.Monster::GetHitPoints(), true, false );
+        resurrected = enemy._resurrect( killed * enemy.Monster::GetHitPoints(), false, true, false );
     }
     else if ( enemy.isAbilityPresent( fheroes2::MonsterAbilityType::HP_DRAIN ) ) {
-        resurrected = enemy._resurrect( killed * Monster::GetHitPoints(), false, false );
+        resurrected = enemy._resurrect( killed * Monster::GetHitPoints(), true, false, false );
     }
 
     if ( resurrected > 0 ) {
@@ -1450,7 +1459,7 @@ void Battle::Unit::_spellRestoreAction( const Spell & spell, const uint32_t spel
         }
 
         const uint32_t restore = fheroes2::getResurrectPoints( spell, spellPoints, applyingHero );
-        const uint32_t resurrect = _resurrect( restore, false, ( spell == Spell::RESURRECT ) );
+        const uint32_t resurrect = _resurrect( restore, false, false, ( spell == Spell::RESURRECT ) );
 
         // Put the unit back on the board
         SetPosition( GetPosition() );
