@@ -4887,6 +4887,10 @@ msgstr ""
 msgid "editor|%{count} %{resource}"
 msgstr "%{resource}: %{count}"
 
+#, fuzzy
+msgid "Random hero"
+msgstr "Случайный город"
+
 msgid "Animation"
 msgstr "Анимация"
 

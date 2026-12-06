@@ -5080,6 +5080,10 @@ msgid "editor|%{count} %{resource}"
 msgstr "Избери брой %{resource}:"
 
 #, fuzzy
+msgid "Random hero"
+msgstr "Случаен град"
+
+#, fuzzy
 msgid "Animation"
 msgstr "Анексирам"
 
