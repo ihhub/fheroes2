@@ -3,6 +3,9 @@
 This project uses portable object (PO) files to handle localization in various languages. The PO files are located in the `files/lang`
 subdirectory of the project source tree. The current instruction is designed for Linux, MacOS and Windows users.
 
+> **Before opening a translation pull request:** the limit is 400 total modified lines. The first pull request that adds translated
+> lines for a new language is limited to 30 total modified lines. See [Pull request restrictions](#pull-request-restrictions---please-read).
+
 ## Current Status
 
 ![Belarusian](https://img.shields.io/endpoint?url=https://ihhub.github.io/fheroes2/json/lang_be.json)
