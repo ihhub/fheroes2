@@ -5049,6 +5049,10 @@ msgid "editor|%{count} %{resource}"
 msgstr "Chọn số lượng %{resource}:"
 
 #, fuzzy
+msgid "Random hero"
+msgstr "Ngẫu nhiên Thị trấn"
+
+#, fuzzy
 msgid "Animation"
 msgstr "Thôn tính"
 

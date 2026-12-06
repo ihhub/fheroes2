@@ -5142,6 +5142,10 @@ msgid "editor|%{count} %{resource}"
 msgstr "Velg mengde %{resource}:"
 
 #, fuzzy
+msgid "Random hero"
+msgstr "Vilkårlig by"
+
+#, fuzzy
 msgid "Animation"
 msgstr "Underleggelse"
 
