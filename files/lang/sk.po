@@ -5045,6 +5045,10 @@ msgid "editor|%{count} %{resource}"
 msgstr "Zvoľ počet - %{resource}:"
 
 #, fuzzy
+msgid "Random hero"
+msgstr "Náhodné mesto"
+
+#, fuzzy
 msgid "Animation"
 msgstr "Anexia"
 
