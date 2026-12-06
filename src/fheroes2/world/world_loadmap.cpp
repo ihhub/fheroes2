@@ -1730,7 +1730,7 @@ void World::setUltimateArtifact( const bool isOriginalMap )
         }
 
         // If this assertion blows up then the map is corrupted.
-        // The Editor has the same Ultimate Artifact placement conditions as the game.
+        // The Original Editor limits the placement of the Ultimate Artifact (See ultimateArtifactOffset). The fheroes2 Editor does not have the same limits.
         assert( !pool.empty() );
 
         if ( !pool.empty() ) {
