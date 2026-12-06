@@ -83,8 +83,8 @@ namespace Maps::Map_Format
     OStreamBase & operator<<( OStreamBase & stream, const ArtifactMetadata & metadata );
     IStreamBase & operator>>( IStreamBase & stream, ArtifactMetadata & metadata );
 
-    OStreamBase & operator<<( OStreamBase & stream, const ResourceMetadata & metadata );
-    IStreamBase & operator>>( IStreamBase & stream, ResourceMetadata & metadata );
+    OStreamBase & operator<<( OStreamBase & stream, const ValueMetadata & metadata );
+    IStreamBase & operator>>( IStreamBase & stream, ValueMetadata & metadata );
 
     OStreamBase & operator<<( OStreamBase & stream, const TranslationSphinxMetadata & metadata );
     IStreamBase & operator>>( IStreamBase & stream, TranslationSphinxMetadata & metadata );
@@ -259,7 +259,7 @@ namespace
 
         map.monsterMetadata = {};
         map.artifactMetadata = {};
-        map.resourceMetadata = {};
+        map.valueMetadata = {};
 
         const auto & artifactObjects = Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_ARTIFACTS );
         const auto & treasuresObjects = Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_TREASURES );
@@ -294,7 +294,7 @@ namespace
                     const auto & objectInfo = treasuresObjects[object.index];
 
                     if ( objectInfo.objectType == MP2::OBJ_RESOURCE ) {
-                        map.resourceMetadata[object.id].count = standardMetadata[object.id].metadata[0];
+                        map.valueMetadata[object.id].count = standardMetadata[object.id].metadata[0];
                     }
                 }
             }
@@ -494,7 +494,7 @@ namespace
 
         compressed << map.additionalInfo << map.tiles << map.dailyEvents << map.rumors << map.castleMetadata << map.heroMetadata << map.sphinxMetadata << map.signMetadata
                    << map.adventureMapEventMetadata << map.selectionObjectMetadata << map.capturableObjectsMetadata << map.monsterMetadata << map.artifactMetadata
-                   << map.resourceMetadata << map.translationInfo;
+                   << map.valueMetadata << map.translationInfo;
 
         const std::vector<uint8_t> temp = Compression::zipData( compressed.data(), compressed.size(), false );
 
@@ -564,7 +564,7 @@ namespace
         convertFromV7ToV8( map );
 
         if ( map.version > 9 ) {
-            decompressed >> map.monsterMetadata >> map.artifactMetadata >> map.resourceMetadata;
+            decompressed >> map.monsterMetadata >> map.artifactMetadata >> map.valueMetadata;
         }
         else {
             convertFromV9ToV10( map, std::move( standardMetadata ) );
@@ -725,12 +725,12 @@ namespace Maps::Map_Format
         return stream >> metadata.radius >> metadata.captureCondition >> metadata.selected;
     }
 
-    OStreamBase & operator<<( OStreamBase & stream, const ResourceMetadata & metadata )
+    OStreamBase & operator<<( OStreamBase & stream, const ValueMetadata & metadata )
     {
         return stream << metadata.count;
     }
 
-    IStreamBase & operator>>( IStreamBase & stream, ResourceMetadata & metadata )
+    IStreamBase & operator>>( IStreamBase & stream, ValueMetadata & metadata )
     {
         return stream >> metadata.count;
     }

@@ -25,6 +25,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <utility>
@@ -248,6 +249,191 @@ namespace fheroes2
         }
 
         return result;
+    }
+
+    size_t showSelectionMessage( const TextBase & header, const TextBase & body, const std::vector<const DialogElement *> & elements )
+    {
+        assert( !elements.empty() );
+        outputInTextSupportMode( header, body, Dialog::OK );
+
+        const int32_t headerHeight = header.empty() ? 0 : header.height( fheroes2::boxAreaWidthPx ) + textOffsetY;
+
+        const int32_t bodyTextHeight = body.height( fheroes2::boxAreaWidthPx );
+        const int overallTextHeight = bodyTextHeight > 0 ? headerHeight + bodyTextHeight + textOffsetY : headerHeight;
+
+        std::vector<int32_t> rowElementIndex;
+        std::vector<size_t> rowId;
+        rowElementIndex.reserve( elements.size() );
+        rowId.reserve( elements.size() );
+
+        std::vector<int32_t> rowHeight;
+        std::vector<int32_t> rowMaxElementWidth;
+        std::vector<int32_t> rowElementCount;
+
+        int32_t elementHeight = 0;
+        size_t elementId = 0;
+        for ( const DialogElement * element : elements ) {
+            assert( element != nullptr );
+
+            const int32_t currentElementWidth = element->area().width;
+            if ( rowHeight.empty() ) {
+                rowElementIndex.emplace_back( 0 );
+                rowHeight.emplace_back( element->area().height );
+                rowId.emplace_back( elementId );
+                rowMaxElementWidth.emplace_back( currentElementWidth );
+                rowElementCount.emplace_back( 1 );
+
+                ++elementId;
+            }
+            else if ( ( std::max( rowMaxElementWidth.back(), currentElementWidth ) + elementOffsetX ) * ( rowElementCount.back() + 1 ) <= fheroes2::boxAreaWidthPx ) {
+                rowElementIndex.emplace_back( rowElementIndex.back() + 1 );
+                rowHeight.back() = std::max( rowHeight.back(), element->area().height );
+
+                // We cannot use back() to insert it into the same container as it will be resized upon insertion.
+                const size_t lastRoiId = rowId.back();
+                rowId.emplace_back( lastRoiId );
+
+                rowMaxElementWidth.back() = std::max( rowMaxElementWidth.back(), currentElementWidth );
+                ++rowElementCount.back();
+            }
+            else {
+                elementHeight += textOffsetY;
+                elementHeight += rowHeight.back();
+
+                rowElementIndex.emplace_back( 0 );
+                rowHeight.emplace_back( element->area().height );
+                rowId.emplace_back( elementId );
+                rowMaxElementWidth.emplace_back( currentElementWidth );
+                rowElementCount.emplace_back( 1 );
+
+                ++elementId;
+            }
+        }
+
+        if ( !rowHeight.empty() ) {
+            // UI elements are offset from the dialog body.
+            if ( bodyTextHeight > 0 ) {
+                elementHeight += textOffsetY;
+            }
+            elementHeight += textOffsetY;
+            elementHeight += rowHeight.back();
+        }
+
+        const Dialog::FrameBox box( overallTextHeight + elementHeight, true );
+        const Rect & pos = box.GetArea();
+
+        Display & display = Display::instance();
+        header.draw( pos.x, pos.y + textOffsetY, fheroes2::boxAreaWidthPx, display );
+        body.draw( pos.x, pos.y + textOffsetY + headerHeight, fheroes2::boxAreaWidthPx, display );
+
+        elementHeight = overallTextHeight + textOffsetY;
+        if ( bodyTextHeight > 0 ) {
+            elementHeight += textOffsetY;
+        }
+
+        elementId = 0;
+        size_t prevRowId = 0;
+        int32_t currentRowHeight = 0;
+
+        std::vector<Point> elementOffsets;
+        elementOffsets.reserve( elements.size() );
+
+        for ( const DialogElement * element : elements ) {
+            const size_t currentRowId = rowId[elementId];
+            if ( prevRowId != currentRowId ) {
+                prevRowId = currentRowId;
+
+                elementHeight += textOffsetY;
+                elementHeight += currentRowHeight;
+            }
+
+            currentRowHeight = rowHeight[currentRowId];
+            const int32_t currentRowElementIndex = rowElementIndex[elementId];
+            const int32_t currentRowElementCount = rowElementCount[currentRowId];
+            const int32_t currentRowMaxElementWidth = rowMaxElementWidth[currentRowId];
+
+            const int32_t emptyWidth = fheroes2::boxAreaWidthPx - currentRowElementCount * currentRowMaxElementWidth;
+            const int32_t offsetBetweenElements = emptyWidth / ( currentRowElementCount + 1 );
+
+            const int32_t widthOffset = offsetBetweenElements + currentRowElementIndex * ( currentRowMaxElementWidth + offsetBetweenElements );
+            elementOffsets.emplace_back( pos.x + widthOffset + ( currentRowMaxElementWidth - element->area().width ) / 2,
+                                         pos.y + elementHeight + ( currentRowHeight - element->area().height ) / 2 );
+
+            element->draw( display, elementOffsets.back() );
+
+            ++elementId;
+        }
+
+        ButtonGroup group( pos, Dialog::OK );
+
+        std::optional<size_t> result;
+
+        // The element selection mark.
+        fheroes2::MovableSprite selectionMark( Assets::getImage( ICN::TOWNWIND, 11 ) );
+        selectionMark.hide();
+
+        if ( elements.size() == 1 ) {
+            // Nothing to select - show the message with already selected element.
+            group.enable();
+            result = 0;
+        }
+        else {
+            group.disable();
+        }
+
+        group.draw();
+
+        display.render();
+
+        LocalEvent & le = LocalEvent::Get();
+
+        bool delayInEventHandling = true;
+
+        while ( le.HandleEvents( delayInEventHandling ) ) {
+            elementId = 0;
+            for ( const DialogElement * element : elements ) {
+                if ( elements.size() != 1 && le.MouseClickLeft( { elementOffsets[elementId], element->area() } ) ) {
+                    if ( !result.has_value() ) {
+                        selectionMark.show();
+                        group.enable();
+                        group.draw();
+                    }
+
+                    result = static_cast<int>( elementId );
+
+                    // Show the selection mark in the bottom-left corner.
+                    selectionMark.setPosition( elementOffsets[elementId].x + 6, elementOffsets[elementId].y + element->area().height - selectionMark.height() - 6 );
+
+                    display.render( pos );
+
+                    break;
+                }
+
+                element->processEvents( elementOffsets[elementId] );
+                ++elementId;
+            }
+
+            if ( result.has_value() && group.processEvents() == Dialog::OK ) {
+                break;
+            }
+
+            delayInEventHandling = true;
+            elementId = 0;
+            for ( const DialogElement * element : elements ) {
+                if ( element->update( display, elementOffsets[elementId] ) ) {
+                    delayInEventHandling = false;
+                }
+                ++elementId;
+            }
+
+            if ( !delayInEventHandling ) {
+                display.render( pos );
+            }
+        }
+
+        assert( result.has_value() );
+
+        return *result;
     }
 
     int32_t getDialogHeight( const TextBase & header, const TextBase & body, const int buttons, const std::vector<const DialogElement *> & elements )
