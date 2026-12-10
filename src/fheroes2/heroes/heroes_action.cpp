@@ -3860,7 +3860,7 @@ namespace
                 Game::updateAdventureMapAnimationIndex();
                 interface.redraw( Interface::REDRAW_GAMEAREA );
 
-                display.render( interface.getGameArea().GetROI() );
+                display.render( gameArea.GetROI() );
             }
         }
 
@@ -3885,7 +3885,7 @@ namespace
                 Game::updateAdventureMapAnimationIndex();
                 interface.redraw( Interface::REDRAW_GAMEAREA );
 
-                display.render( interface.getGameArea().GetROI() );
+                display.render( gameArea.GetROI() );
             }
         }
 
@@ -3907,7 +3907,7 @@ namespace
         const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
 
         // Hero' spell points and army could have changed. Update heroes icons and status area.
-        Interface::AdventureMap::Get().renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
+        interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
 
         if ( !res.isAttackerWin() ) {
             BattleLose( hero, res, true );
@@ -3985,7 +3985,7 @@ namespace
         }
         else if ( monsterUi != nullptr && selected == monsterPosition ) {
             hero.GetArmy().JoinTroop( troop );
-            Interface::AdventureMap::Get().setRedraw( Interface::REDRAW_STATUS );
+            interface.setRedraw( Interface::REDRAW_STATUS );
         }
 
         // Find a "teleportation" point on a water that can be reached from this point and move there.
@@ -4001,7 +4001,7 @@ namespace
             interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
             interface.redraw( Interface::REDRAW_RADAR );
 
-            interface.getGameArea().SetCenter( hero.GetCenter() );
+            gameArea.SetCenter( hero.GetCenter() );
 
             interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
             interface.setRedraw( Interface::REDRAW_GAMEAREA | Interface::REDRAW_RADAR );

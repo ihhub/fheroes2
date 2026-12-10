@@ -144,7 +144,7 @@ namespace
                     return message;
                 }
 
-                return MP2::StringObject( MP2::OBJ_MAELSTROM );
+                return MP2::StringObject( type );
             }
 
             // This is an invalid object!

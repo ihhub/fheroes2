@@ -612,13 +612,13 @@ bool MP2::isWaterActionObject( const MapObjectType objectType )
     case OBJ_FLOTSAM:
     // Heroes cannot be placed on water by the original editor, but they can board a boat
     case OBJ_HERO:
+    case OBJ_MAELSTROM:
     case OBJ_MAGELLANS_MAPS:
     case OBJ_MERMAID:
     case OBJ_SEA_CHEST:
     case OBJ_SHIPWRECK:
     case OBJ_SHIPWRECK_SURVIVOR:
     case OBJ_SIRENS:
-    case OBJ_MAELSTROM:
     case OBJ_WHIRLPOOL:
         return true;
 
@@ -832,6 +832,7 @@ int32_t MP2::getActionObjectDirection( const MapObjectType objectType )
     case OBJ_GENIE_LAMP:
     case OBJ_HERO:
     case OBJ_JAIL:
+    case OBJ_MAELSTROM:
     case OBJ_MONSTER:
     case OBJ_RANDOM_ARTIFACT:
     case OBJ_RANDOM_ARTIFACT_MAJOR:
@@ -851,7 +852,6 @@ int32_t MP2::getActionObjectDirection( const MapObjectType objectType )
     case OBJ_SHIPWRECK_SURVIVOR:
     case OBJ_SKELETON:
     case OBJ_TREASURE_CHEST:
-    case OBJ_MAELSTROM:
     case OBJ_WHIRLPOOL:
         return DIRECTION_ALL;
     case OBJ_ABANDONED_MINE:
