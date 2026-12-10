@@ -3830,7 +3830,7 @@ namespace
             break;
         }
 
-        const Maps::Tile & tile = world.getTile( dstIndex );
+        Maps::Tile & tile = world.getTile( dstIndex );
         fheroes2::Display & display = fheroes2::Display::instance();
         LocalEvent & le = LocalEvent::Get();
         Interface::AdventureMap & interface = Interface::AdventureMap::Get();
@@ -3904,7 +3904,12 @@ namespace
         Maps::removeObjectFromMapByUID( dstIndex, maelstromUid );
 
         // Start the battle.
+        //
+        // Even though we removed the object we have to indicate that this object is still present for the battle's background effects.
+        const MP2::MapObjectType tileMainType = tile.getMainObjectType( false );
+        tile.setMainObjectType( MP2::OBJ_MAELSTROM );
         const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
+        tile.setMainObjectType( tileMainType );
 
         // Hero' spell points and army could have changed. Update heroes icons and status area.
         interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
