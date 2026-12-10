@@ -202,6 +202,16 @@ namespace Maps::Map_Format
     struct SignMetadata
     {
         std::string message;
+
+        bool operator==( const SignMetadata & anotherMetadata ) const
+        {
+            return message == anotherMetadata.message;
+        }
+
+        bool operator!=( const SignMetadata & anotherMetadata ) const
+        {
+            return !( *this == anotherMetadata );
+        }
     };
 
     struct AdventureMapEventMetadata

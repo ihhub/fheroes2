@@ -24,6 +24,7 @@
 #include <cassert>
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <ostream>
 #include <string>
 #include <utility>
@@ -32,6 +33,7 @@
 #include "artifact.h"
 #include "color.h"
 #include "editor_interface.h"
+#include "game_string.h"
 #include "ground.h"
 #include "interface_gamearea.h"
 #include "logging.h"
@@ -41,10 +43,12 @@
 #include "maps_tiles.h"
 #include "monster.h"
 #include "mp2.h"
+#include "race.h"
 #include "resource.h"
 #include "tools.h"
 #include "translations.h"
 #include "ui_map_interface.h"
+#include "ui_text.h"
 #include "world.h"
 
 namespace
@@ -78,16 +82,36 @@ namespace
         return {};
     }
 
-    std::string getObjectInfoText( const Maps::Tile & tile, const Maps::Map_Format::MapFormat & mapFormat )
+    template <typename T>
+    std::vector<fheroes2::LocalizedString> getTextObjectInfo( const Maps::Tile & tile, const Maps::Map_Format::MapFormat & mapFormat, const MP2::MapObjectType type,
+                                                              const Maps::ObjectGroup group, const std::map<uint32_t, T> & metadata )
+    {
+        for ( const auto & info : Maps::getObjectsByGroup( group ) ) {
+            assert( !info.groundLevelParts.empty() );
+
+            if ( info.objectType == type && isEqual( info.groundLevelParts.front(), tile.getMainObjectPart() ) ) {
+                const auto iter = metadata.find( tile.getMainObjectPart()._uid );
+                if ( iter != metadata.end() && iter->second != T{} ) {
+                    return { { MP2::StringObject( type ) + std::string( "\n\n" ), std::nullopt }, { iter->second.message, mapFormat.mainLanguage } };
+                }
+
+                return { { MP2::StringObject( type ), std::nullopt } };
+            }
+        }
+
+        return {};
+    }
+
+    std::vector<fheroes2::LocalizedString> getObjectInfoText( const Maps::Tile & tile, const Maps::Map_Format::MapFormat & mapFormat )
     {
         const MP2::MapObjectType type = tile.getMainObjectType();
         switch ( type ) {
         case MP2::OBJ_NONE:
             if ( tile.isRoad() ) {
-                return _( "Road" );
+                return { { _( "Road" ), std::nullopt } };
             }
 
-            return Maps::Ground::String( tile.GetGround() );
+            return { { Maps::Ground::String( tile.GetGround() ), std::nullopt } };
         case MP2::OBJ_RESOURCE: {
             for ( const auto & info : Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_TREASURES ) ) {
                 assert( !info.groundLevelParts.empty() );
@@ -99,10 +123,10 @@ namespace
                         StringReplace( message, "%{count}", iter->second.count );
                         StringReplace( message, "%{resource}", Resource::String( static_cast<int32_t>( info.metadata[0] ) ) );
 
-                        return message;
+                        return { { message, std::nullopt } };
                     }
 
-                    return Resource::String( static_cast<int32_t>( info.metadata[0] ) );
+                    return { { Resource::String( static_cast<int32_t>( info.metadata[0] ) ), std::nullopt } };
                 }
             }
 
@@ -156,7 +180,7 @@ namespace
                 assert( !info.groundLevelParts.empty() );
 
                 if ( info.objectType == type && isEqual( info.groundLevelParts.front(), tile.getMainObjectPart() ) ) {
-                    return MP2::StringObject( MP2::OBJ_ARTIFACT ) + std::string( "\n" ) + Artifact( static_cast<int32_t>( info.metadata[0] ) ).GetName();
+                    return { { MP2::StringObject( type ) + std::string( "\n" ) + Artifact( static_cast<int32_t>( info.metadata[0] ) ).GetName(), std::nullopt } };
                 }
             }
 
@@ -182,10 +206,10 @@ namespace
                             StringReplace( message, "%{monster}", Monster( static_cast<int32_t>( info.metadata[0] ) ).GetMultiName() );
                         }
 
-                        return message;
+                        return { { message, std::nullopt } };
                     }
 
-                    return MP2::StringObject( MP2::OBJ_MONSTER ) + std::string( "\n" ) + Monster( static_cast<int32_t>( info.metadata[0] ) ).GetMultiName();
+                    return { { MP2::StringObject( type ) + std::string( "\n" ) + Monster( static_cast<int32_t>( info.metadata[0] ) ).GetMultiName(), std::nullopt } };
                 }
             }
 
@@ -206,10 +230,10 @@ namespace
                         StringReplace( message, "%{object}", Maps::GetMineName( static_cast<int32_t>( info.metadata[0] ) ) );
                         StringReplace( message, "%{color}", Color::String( iter->second.ownerColor ) );
 
-                        return message;
+                        return { { message, std::nullopt } };
                     }
 
-                    return Maps::GetMineName( static_cast<int32_t>( info.metadata[0] ) );
+                    return { { Maps::GetMineName( static_cast<int32_t>( info.metadata[0] ) ), std::nullopt } };
                 }
             }
 
@@ -221,7 +245,7 @@ namespace
         case MP2::OBJ_SAWMILL: {
             auto infoString = getCapturableObjectInfo( tile, mapFormat, type, Maps::ObjectGroup::ADVENTURE_MINES );
             if ( !infoString.empty() ) {
-                return infoString;
+                return { { infoString, std::nullopt } };
             }
 
             // This is an invalid object!
@@ -231,7 +255,7 @@ namespace
         case MP2::OBJ_LIGHTHOUSE: {
             auto infoString = getCapturableObjectInfo( tile, mapFormat, type, Maps::ObjectGroup::ADVENTURE_MISCELLANEOUS );
             if ( !infoString.empty() ) {
-                return infoString;
+                return { { infoString, std::nullopt } };
             }
 
             // This is an invalid object!
@@ -249,7 +273,7 @@ namespace
                     if ( object.objectType == type ) {
                         std::string str = _( "%{color} Barrier" );
                         StringReplace( str, "%{color}", fheroes2::getBarrierColorName( static_cast<int>( object.metadata[0] ) ) );
-                        return str;
+                        return { { str, std::nullopt } };
                     }
                 }
             }
@@ -267,18 +291,92 @@ namespace
                     if ( object.objectType == type ) {
                         std::string str = _( "%{color} Tent" );
                         StringReplace( str, "%{color}", fheroes2::getTentColorName( static_cast<int>( object.metadata[0] ) ) );
-                        return str;
+                        return { { str, std::nullopt } };
                     }
                 }
             }
 
             break;
         }
+        case MP2::OBJ_EVENT: {
+            auto texts = getTextObjectInfo( tile, mapFormat, type, Maps::ObjectGroup::ADVENTURE_MISCELLANEOUS, mapFormat.adventureMapEventMetadata );
+            if ( !texts.empty() ) {
+                return texts;
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
+        case MP2::OBJ_SIGN: {
+            auto texts = getTextObjectInfo( tile, mapFormat, type, Maps::ObjectGroup::ADVENTURE_MISCELLANEOUS, mapFormat.signMetadata );
+            if ( !texts.empty() ) {
+                return texts;
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
+        case MP2::OBJ_BOTTLE: {
+            auto texts = getTextObjectInfo( tile, mapFormat, type, Maps::ObjectGroup::ADVENTURE_WATER, mapFormat.signMetadata );
+            if ( !texts.empty() ) {
+                return texts;
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
+        case MP2::OBJ_SPHINX: {
+            for ( const auto & info : Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_MISCELLANEOUS ) ) {
+                assert( !info.groundLevelParts.empty() );
+
+                if ( info.objectType == type && isEqual( info.groundLevelParts.front(), tile.getMainObjectPart() ) ) {
+                    const auto iter = mapFormat.sphinxMetadata.find( tile.getMainObjectPart()._uid );
+                    if ( iter != mapFormat.sphinxMetadata.end() && iter->second != Maps::Map_Format::SphinxMetadata{} ) {
+                        return { { MP2::StringObject( type ) + std::string( "\n\n" ), std::nullopt }, { iter->second.riddle, mapFormat.mainLanguage } };
+                    }
+
+                    return { { MP2::StringObject( type ), std::nullopt } };
+                }
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
+        case MP2::OBJ_HERO: {
+            for ( const auto & info : Maps::getObjectsByGroup( Maps::ObjectGroup::KINGDOM_HEROES ) ) {
+                assert( !info.groundLevelParts.empty() );
+
+                if ( info.objectType == type && isEqual( info.groundLevelParts.front(), tile.getMainObjectPart() ) ) {
+                    const PlayerColor color = static_cast<PlayerColor>( 1 << info.metadata[0] );
+
+                    std::string message = _( "editor|%{object}\n(%{color} player)" );
+                    StringReplace( message, "%{color}", Color::String( color ) );
+
+                    if ( Race::IndexToRace( static_cast<int32_t>( info.metadata[1] ) ) == Race::RAND ) {
+                        StringReplace( message, "%{object}", _( "Random hero" ) );
+                    }
+                    else {
+                        StringReplace( message, "%{object}", MP2::StringObject( type ) );
+                    }
+
+                    return { { message, std::nullopt } };
+                }
+            }
+
+            // This is an invalid object!
+            assert( 0 );
+            break;
+        }
+
         default:
             break;
         }
 
-        return MP2::StringObject( type );
+        return { { MP2::StringObject( type ), std::nullopt } };
     }
 }
 
@@ -288,22 +386,30 @@ namespace Editor
     {
         DEBUG_LOG( DBG_DEVEL, DBG_INFO, '\n' << tile.String() )
 
-        std::string infoString;
+        std::vector<fheroes2::LocalizedString> strings;
         const int32_t mainTileIndex = Maps::Tile::getIndexOfMainTile( tile );
 
         if ( mainTileIndex != -1 ) {
-            infoString = getObjectInfoText( world.getTile( mainTileIndex ), mapFormat );
+            strings = getObjectInfoText( world.getTile( mainTileIndex ), mapFormat );
         }
         else {
-            infoString = getObjectInfoText( tile, mapFormat );
+            strings = getObjectInfoText( tile, mapFormat );
         }
 
-        infoString += "\n[";
-        infoString += std::to_string( tile.GetIndex() % world.w() );
-        infoString += "; ";
-        infoString += std::to_string( tile.GetIndex() / world.w() );
-        infoString += ']';
+        assert( !strings.empty() );
 
-        Interface::displayStandardPopupWindow( std::move( infoString ), Interface::EditorInterface::Get().getGameArea().GetROI() );
+        auto & lastString = strings.back().text;
+        lastString += "\n[";
+        lastString += std::to_string( tile.GetIndex() % world.w() );
+        lastString += "; ";
+        lastString += std::to_string( tile.GetIndex() / world.w() );
+        lastString += ']';
+
+        fheroes2::MultiFontText text;
+        for ( auto && [string, language] : strings ) {
+            text.add( fheroes2::Text{ std::move( string ), fheroes2::FontType::smallWhite(), language } );
+        }
+
+        Interface::displayStandardPopupWindow( text, Interface::EditorInterface::Get().getGameArea().GetROI() );
     }
 }
