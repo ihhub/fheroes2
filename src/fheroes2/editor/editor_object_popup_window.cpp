@@ -165,10 +165,10 @@ namespace
                     StringReplace( message, "%{object}", MP2::StringObject( MP2::OBJ_MAELSTROM ) );
                     StringReplace( message, "%{radius}", iter->second.count );
 
-                    return message;
+                    return { { message, std::nullopt } };
                 }
 
-                return MP2::StringObject( type );
+                return { { MP2::StringObject( type ), std::nullopt } };
             }
 
             // This is an invalid object!
