@@ -682,7 +682,7 @@ namespace
     {
     public:
         OceanObjectTypeSelection( const std::vector<Maps::ObjectInfo> & objectInfo, const fheroes2::Size & size, std::string title )
-            : ObjectTypeSelection( objectInfo, size, std::move( title ), 3 * 32 / 2, 3 * 32 + 10, 2 * 32 + 24 )
+            : ObjectTypeSelection( objectInfo, size, std::move( title ), 2 * 32, 4 * 32, 2 * 32 + 24 )
         {
             // Do nothing.
         }
