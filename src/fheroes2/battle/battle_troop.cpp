@@ -741,7 +741,7 @@ uint32_t Battle::Unit::_resurrectUncapped( const uint32_t points )
 
 uint32_t Battle::Unit::_resurrect( const uint32_t points )
 {
-    const uint32_t resurrect = _resurrectUncapped( points );
+    uint32_t resurrect = _resurrectUncapped( points );
 
     // Limit the number of monsters to their original number.
     if ( GetCount() > _maxCount ) {
@@ -765,7 +765,7 @@ uint32_t Battle::Unit::_resurrectTrue( const uint32_t points )
 
 uint32_t Battle::Unit::_hpDrain( const uint32_t points )
 {
-    const uint32_t resurrect = _resurrect( points );
+    uint32_t resurrect = _resurrect( points );
 
     const uint32_t leftoverHp = _hitPoints % Monster::GetHitPoints();
     if ( resurrect > 0 && leftoverHp > 0 ) {
