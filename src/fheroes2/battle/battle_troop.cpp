@@ -731,25 +731,63 @@ void Battle::Unit::PostKilledAction()
     DEBUG_LOG( DBG_BATTLE, DBG_TRACE, String() )
 }
 
-uint32_t Battle::Unit::_resurrect( const uint32_t points, const bool allowToExceedMaxCount, const bool isTemporary )
+uint32_t Battle::Unit::_resurrectUncapped( const uint32_t points )
 {
-    uint32_t resurrect = Monster::GetCountFromHitPoints( *this, _hitPoints + points ) - GetCount();
-
+    const uint32_t resurrect = Monster::GetCountFromHitPoints( *this, _hitPoints + points ) - GetCount();
     SetCount( GetCount() + resurrect );
     _hitPoints += points;
+    return resurrect;
+}
 
-    if ( allowToExceedMaxCount ) {
-        _maxCount = std::max( _maxCount, GetCount() );
-    }
-    else if ( GetCount() > _maxCount ) {
+uint32_t Battle::Unit::_resurrect( const uint32_t points )
+{
+    uint32_t resurrect = _resurrectUncapped( points );
+
+    // Limit the number of monsters to their original number.
+    if ( GetCount() > _maxCount ) {
         resurrect -= GetCount() - _maxCount;
         SetCount( _maxCount );
         _hitPoints = ArmyTroop::GetHitPoints();
     }
 
-    if ( !isTemporary ) {
-        _deadCount -= ( resurrect < _deadCount ? resurrect : _deadCount );
+    return resurrect;
+}
+
+uint32_t Battle::Unit::_resurrectTrue( const uint32_t points )
+{
+    const uint32_t resurrect = _resurrect( points );
+
+    // Makes resurrection permanent.
+    _deadCount -= std::min( resurrect, _deadCount );
+
+    return resurrect;
+}
+
+uint32_t Battle::Unit::_hpDrain( const uint32_t points )
+{
+    uint32_t resurrect = _resurrect( points );
+
+    const uint32_t leftoverHp = _hitPoints % Monster::GetHitPoints();
+    if ( resurrect > 0 && leftoverHp > 0 ) {
+        resurrect -= 1;
+        SetCount( GetCount() - 1 );
+        _hitPoints = _hitPoints - leftoverHp;
     }
+
+    // Makes resurrection permanent.
+    _deadCount -= std::min( resurrect, _deadCount );
+
+    return resurrect;
+}
+
+uint32_t Battle::Unit::_soulEater( const uint32_t points )
+{
+    const uint32_t resurrect = _resurrectUncapped( points );
+
+    _maxCount = std::max( _maxCount, GetCount() );
+
+    // Makes resurrection permanent.
+    _deadCount -= std::min( resurrect, _deadCount );
 
     return resurrect;
 }
@@ -773,10 +811,10 @@ uint32_t Battle::Unit::ApplyDamage( Unit & enemy, const uint32_t dmg, uint32_t &
     uint32_t resurrected = 0;
 
     if ( enemy.isAbilityPresent( fheroes2::MonsterAbilityType::SOUL_EATER ) ) {
-        resurrected = enemy._resurrect( killed * enemy.Monster::GetHitPoints(), true, false );
+        resurrected = enemy._soulEater( killed * enemy.Monster::GetHitPoints() );
     }
     else if ( enemy.isAbilityPresent( fheroes2::MonsterAbilityType::HP_DRAIN ) ) {
-        resurrected = enemy._resurrect( killed * Monster::GetHitPoints(), false, false );
+        resurrected = enemy._hpDrain( killed * Monster::GetHitPoints() );
     }
 
     if ( resurrected > 0 ) {
@@ -1450,7 +1488,7 @@ void Battle::Unit::_spellRestoreAction( const Spell & spell, const uint32_t spel
         }
 
         const uint32_t restore = fheroes2::getResurrectPoints( spell, spellPoints, applyingHero );
-        const uint32_t resurrect = _resurrect( restore, false, ( spell == Spell::RESURRECT ) );
+        const uint32_t resurrect = ( spell == Spell::RESURRECT ? _resurrect( restore ) : _resurrectTrue( restore ) );
 
         // Put the unit back on the board
         SetPosition( GetPosition() );
