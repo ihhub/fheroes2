@@ -755,7 +755,7 @@ uint32_t Battle::Unit::_resurrect( const uint32_t points )
 
 uint32_t Battle::Unit::_resurrectTrue( const uint32_t points )
 {
-    const uint32_t resurrect = _resurrect(points);
+    const uint32_t resurrect = _resurrect( points );
 
     // Makes resurrection permanent.
     _deadCount -= std::min( resurrect, _deadCount );
