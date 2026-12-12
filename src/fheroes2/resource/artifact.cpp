@@ -330,7 +330,7 @@ double Artifact::getArtifactValue() const
             break;
         case fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL:
         case fheroes2::ArtifactBonusType::ATTACK_SKILL:
-        case fheroes2::ArtifactBonusType::DEFENCE_SKILL:
+        case fheroes2::ArtifactBonusType::DEFENSE_SKILL:
         case fheroes2::ArtifactBonusType::SPELL_POWER_SKILL:
         case fheroes2::ArtifactBonusType::MORALE:
         case fheroes2::ArtifactBonusType::LUCK:

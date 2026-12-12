@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2022 - 2025                                             *
+ *   Copyright (C) 2022 - 2026                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -33,7 +33,7 @@ namespace fheroes2
         // These bonuses are cumulative meaning each copy of an artifact having it will add to the total value.
         KNOWLEDGE_SKILL,
         ATTACK_SKILL,
-        DEFENCE_SKILL,
+        DEFENSE_SKILL,
         SPELL_POWER_SKILL,
         GOLD_INCOME,
         WOOD_INCOME,
