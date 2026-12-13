@@ -205,7 +205,7 @@ namespace fheroes2
         std::vector<ArtifactBonus> bonuses;
         std::vector<ArtifactCurse> curses;
 
-        std::string getDescription( const int extraParameter ) const;
+        std::string getDescription( const int32_t value, const int32_t extraValue = 0 ) const;
     };
 
     const ArtifactData & getArtifactData( const int artifactId );

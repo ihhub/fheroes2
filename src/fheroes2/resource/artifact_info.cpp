@@ -581,7 +581,7 @@ namespace
                   {} },
                 // Resurrection artifacts.
                 { gettext_noop( "Maelstrom artifact" ),
-                  gettext_noop( "The %{name} gives the hero ability to cast %{spell} %{count} times with no spell cost." ),
+                  gettext_noop( "The %{name} gives the hero ability to cast %{spell} %{count} time(s) with no spell cost." ),
                   gettext_noop( "Insert a really good description of picking this artifact." ),
                   {},
                   {} },
@@ -960,7 +960,7 @@ namespace fheroes2
         return false;
     }
 
-    std::string ArtifactData::getDescription( const int extraParameter ) const
+    std::string ArtifactData::getDescription( const int32_t value, const int32_t extraValue ) const
     {
         std::string description( _( untranslatedBaseDescription ) );
 
@@ -969,12 +969,12 @@ namespace fheroes2
         std::vector<ArtifactBonus>::const_iterator foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_SPELL ) );
         if ( foundBonus != bonuses.end() ) {
             if ( foundBonus->value == Spell::NONE ) {
-                if ( extraParameter == Spell::NONE ) {
+                if ( value == Spell::NONE ) {
                     // This is a case when artifact description is viewed from list in Battle Only mode or in Editor.
                     StringReplace( description, "%{spell}", _( "spellBonus|selected by user" ) );
                 }
                 else {
-                    StringReplace( description, "%{spell}", Spell( extraParameter ).GetName() );
+                    StringReplace( description, "%{spell}", Spell( value ).GetName() );
                 }
             }
             else {
@@ -985,10 +985,8 @@ namespace fheroes2
             foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_FREE_SPELL ) );
             if ( foundBonus != bonuses.end() ) {
                 // Extra parameter is a dynamic in-game value and should be set during the gameplay.
-                const int32_t value = ( extraParameter > 0 ) ? extraParameter : foundBonus->value;
-
-                StringReplace( description, "%{spell}", Spell( value >> 8 ).GetName() );
-                StringReplace( description, "%{count}", value & 0xFF );
+                StringReplace( description, "%{spell}", Spell( ( value > 0 ) ? value : foundBonus->value ).GetName() );
+                StringReplace( description, "%{count}", ( extraValue > 0 ) ? extraValue : foundBonus->extraValue );
             }
             else if ( !bonuses.empty() ) {
                 StringReplace( description, "%{count}", bonuses.front().value );

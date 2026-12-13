@@ -261,7 +261,7 @@ public:
 
     std::string GetDescription() const
     {
-        return fheroes2::getArtifactData( id ).getDescription( extraInfo[0] );
+        return fheroes2::getArtifactData( id ).getDescription( extraInfo[0], extraInfo[1] );
     }
 
     static int32_t Rand( ArtLevel );
