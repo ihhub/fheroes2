@@ -3833,7 +3833,7 @@ namespace
             break;
         }
 
-        Maps::Tile & tile = world.getTile( dstIndex );
+        const Maps::Tile & tile = world.getTile( dstIndex );
         fheroes2::Display & display = fheroes2::Display::instance();
         LocalEvent & le = LocalEvent::Get();
         Interface::AdventureMap & interface = Interface::AdventureMap::Get();
