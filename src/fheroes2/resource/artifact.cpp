@@ -518,7 +518,8 @@ int32_t Artifact::Rand( ArtLevel lvl )
 Artifact Artifact::getArtifactFromMapSpriteIndex( const uint32_t index )
 {
     // Add 1 to all values to properly convert from the old map format.
-    if ( ( index < 162 ) || ( Settings::Get().isPriceOfLoyaltySupported() && index > 171 && index < Artifact::ARTIFACT_COUNT * 2 ) ) {
+    constexpr uint32_t lastArtifactSpriteIndex = Artifact::ARTIFACT_COUNT * 2 - 2;
+    if ( ( index < 162 ) || ( Settings::Get().isPriceOfLoyaltySupported() && index > 171 && index < lastArtifactSpriteIndex ) ) {
         return { static_cast<int32_t>( index - 1 ) / 2 + 1 };
     }
 
