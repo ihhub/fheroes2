@@ -24,12 +24,16 @@
 #include "spell_book.h"
 
 #include <algorithm>
+#include <cassert>
 #include <cstdint>
 #include <functional>
 #include <iterator>
 #include <set>
+#include <utility>
 #include <vector>
 
+#include "artifact.h"
+#include "artifact_info.h"
 #include "cursor.h"
 #include "dialog.h"
 #include "dialog_selectitems.h"
