@@ -4340,8 +4340,12 @@ namespace
                 // Add new Resurrection artifacts.
                 _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
 
-                _icnVsSprite[id][103] = _icnVsSprite[id][86];
-                fheroes2::ApplyPalette( _icnVsSprite[id][103], PAL::GetPalette( PAL::PaletteType::BLUISH ) );
+                fheroes2::Sprite temp;
+
+                fheroes2::h2d::readImage( "steaming-scroll-artifact.image", temp );
+
+                _icnVsSprite[id][103].resize( 32, 32 );
+                fheroes2::Resize( temp, _icnVsSprite[id][103] );
             }
 
             break;
@@ -4379,8 +4383,7 @@ namespace
                 // Add new Resurrection artifacts.
                 _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
 
-                _icnVsSprite[id][104] = _icnVsSprite[id][87];
-                fheroes2::ApplyPalette( _icnVsSprite[id][104], PAL::GetPalette( PAL::PaletteType::BLUISH ) );
+                fheroes2::h2d::readImage( "steaming-scroll-artifact.image", _icnVsSprite[id][104] );
             }
 
             break;
@@ -4449,6 +4452,12 @@ namespace
 
                 copyTransformLayer( _icnVsSprite[id][163], _icnVsSprite[id][164] );
                 _icnVsSprite[id][165] = _icnVsSprite[id][162];
+
+                // Add new Resurrection artifacts.
+                _icnVsSprite[id].resize( 208 );
+
+                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-shadow.image", _icnVsSprite[id][206] );
+                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-main.image", _icnVsSprite[id][207] );
             }
             break;
         case ICN::TWNSDW_5:

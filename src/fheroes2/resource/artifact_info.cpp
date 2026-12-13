@@ -580,7 +580,7 @@ namespace
                   {},
                   {} },
                 // Resurrection artifacts.
-                { gettext_noop( "Maelstrom artifact" ),
+                { gettext_noop( "Steaming Scroll" ),
                   gettext_noop( "The %{name} gives the hero ability to cast %{spell} %{count} time(s) with no spell cost." ),
                   gettext_noop( "Insert a really good description of picking this artifact." ),
                   {},
@@ -821,7 +821,7 @@ namespace
 
         // Resurrection artifacts.
         // Free Summon Water Elementals spell for 5 times.
-        artifactData[Artifact::MAESLTROM_ARTIFACT].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
+        artifactData[Artifact::STEAMING_SCROLL].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
 
         for ( const fheroes2::ArtifactData & artifact : artifactData ) {
             if ( artifact.bonuses.empty() && artifact.curses.empty() ) {

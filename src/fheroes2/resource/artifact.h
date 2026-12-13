@@ -187,7 +187,7 @@ public:
         SPADE_NECROMANCY,
 
         // Resurrection artifacts.
-        MAESLTROM_ARTIFACT,
+        STEAMING_SCROLL,
 
         // IMPORTANT! Put all new artifacts just above this line.
         ARTIFACT_COUNT

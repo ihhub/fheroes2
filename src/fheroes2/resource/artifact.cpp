@@ -274,7 +274,7 @@ int Artifact::Level() const
         return ( version == GameVersion::PRICE_OF_LOYALTY || version == GameVersion::RESURRECTION ) ? ART_LOYALTY | LoyaltyLevel() : ART_LOYALTY;
     }
 
-    case MAESLTROM_ARTIFACT: {
+    case STEAMING_SCROLL: {
         return ART_TYPE_RESURRECTION;
     }
 
