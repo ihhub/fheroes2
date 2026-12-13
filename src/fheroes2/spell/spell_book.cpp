@@ -111,7 +111,37 @@ namespace
             const int32_t maxTextWidth = 80;
             const int32_t rowCount = fheroes2::Text{ spellName, fheroes2::FontType::smallWhite() }.rows( maxTextWidth );
 
-            const fheroes2::Text text( spellName + ( rowCount == 1 ? '\n' : ' ' ) + '[' + std::to_string( spellCost ) + ']',
+            std::string description;
+
+            if ( spellCost == 0 ) {
+                // If spell cost is 0, it means that this spell is given by a limited time use artifact.
+                // We need to display the total number of uses for this artifact.
+                int32_t totalCount{ 0 };
+
+                const fheroes2::ArtifactBonus freeSpellBonus{ fheroes2::ArtifactBonusType::ADD_FREE_SPELL };
+
+                for ( const auto & artifact : hero.GetBagArtifacts() ) {
+                    if ( !artifact.isValid() ) {
+                        continue;
+                    }
+
+                    const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( artifact.GetID() ).bonuses;
+                    auto iter = std::find( bonuses.begin(), bonuses.end(), freeSpellBonus );
+                    if ( ( iter != bonuses.end() ) && ( artifact.getSpellId() == spell.GetID() ) ) {
+                        totalCount += artifact.getUsageCount();
+                    }
+                }
+
+                // If this assertion blows up then the logic either for artifacts or for spells is invalid.
+                assert( totalCount > 0 );
+
+                description = spellName + ( rowCount == 1 ? '\n' : ' ' ) + '[' + std::to_string( totalCount ) + " use(s)]";
+            }
+            else {
+                description = spellName + ( rowCount == 1 ? '\n' : ' ' ) + '[' + std::to_string( spellCost ) + ']';
+            }
+
+            const fheroes2::Text text( std::move( description ),
                                        isAvailable ? fheroes2::FontType::smallWhite() : fheroes2::FontType{ fheroes2::FontSize::SMALL, fheroes2::FontColor::GRAY } );
             text.draw( px + ox - 40, py + oy + 2, maxTextWidth, output );
 

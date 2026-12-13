@@ -613,6 +613,10 @@ void HeroBase::SpellCasted( const Spell & spell )
     const fheroes2::ArtifactBonus freeSpellBonus{ fheroes2::ArtifactBonusType::ADD_FREE_SPELL };
 
     for ( auto & artifact : GetBagArtifacts() ) {
+        if ( !artifact.isValid() ) {
+            continue;
+        }
+
         const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( artifact.GetID() ).bonuses;
         auto iter = std::find( bonuses.begin(), bonuses.end(), freeSpellBonus );
         if ( ( iter != bonuses.end() ) && ( artifact.getSpellId() == spell.GetID() ) ) {
