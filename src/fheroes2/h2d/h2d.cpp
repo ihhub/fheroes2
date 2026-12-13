@@ -214,6 +214,7 @@ namespace
         "sleeping_hero_icon_small_evil.image",
         "sorceress_castle_captain_quarter_left_side.image",
         "steaming-scroll-artifact.image",
+        "steaming-scroll-artifact-small.image",
         "steaming-scroll-adv-artifact-main.image",
         "steaming-scroll-adv-artifact-shadow.image",
         "swordsman_walking_frame_extra_part.image",

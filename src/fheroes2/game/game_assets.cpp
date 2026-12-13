@@ -4340,12 +4340,7 @@ namespace
                 // Add new Resurrection artifacts.
                 _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
 
-                fheroes2::Sprite temp;
-
-                fheroes2::h2d::readImage( "steaming-scroll-artifact.image", temp );
-
-                _icnVsSprite[id][103].resize( 32, 32 );
-                fheroes2::Resize( temp, _icnVsSprite[id][103] );
+                fheroes2::h2d::readImage( "steaming-scroll-artifact-small.image", _icnVsSprite[id][103] );
             }
 
             break;
