@@ -139,7 +139,10 @@ namespace
                 // If this assertion blows up then the logic either for artifacts or for spells is invalid.
                 assert( totalCount > 0 );
 
-                description = spellName + ( rowCount == 1 ? '\n' : ' ' ) + '[' + std::to_string( totalCount ) + " use(s)]";
+                std::string spellCastCount = _( "spellCast|%{count} use(s)" );
+                StringReplace( spellCastCount, "%{count}", totalCount );
+
+                description = spellName + ( rowCount == 1 ? '\n' : ' ' ) + '[' + std::move( spellCastCount ) + ']';
             }
             else {
                 description = spellName + ( rowCount == 1 ? '\n' : ' ' ) + '[' + std::to_string( spellCost ) + ']';
