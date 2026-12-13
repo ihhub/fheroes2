@@ -253,7 +253,7 @@ public:
     int32_t getSpellId() const;
 
     // Only for artifacts with a limited number of uses.
-    uint8_t getUsageCount() const;
+    int32_t getUsageCount() const;
 
     void decreaseUsageCount();
 

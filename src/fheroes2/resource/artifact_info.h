@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2022 - 2025                                             *
+ *   Copyright (C) 2022 - 2026                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -134,7 +134,7 @@ namespace fheroes2
             // Do nothing.
         }
 
-        ArtifactBonus( const ArtifactBonusType type_, const int16_t value_, const int32_t extraValue_ )
+        ArtifactBonus( const ArtifactBonusType type_, const int32_t value_, const int32_t extraValue_ )
             : type( type_ )
             , value( value_ )
             , extraValue( extraValue_ )

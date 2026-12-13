@@ -447,8 +447,9 @@ int32_t Artifact::getSpellId() const
             assert( spellId > Spell::NONE && spellId < Spell::SPELL_COUNT );
             return spellId;
         }
-        else if ( bonus.type == fheroes2::ArtifactBonusType::ADD_FREE_SPELL ) {
-            int32_t spellId = extraInfo[0];
+
+        if ( bonus.type == fheroes2::ArtifactBonusType::ADD_FREE_SPELL ) {
+            const int32_t spellId = extraInfo[0];
             assert( spellId > Spell::NONE && spellId < Spell::SPELL_COUNT );
             return spellId;
         }
@@ -457,7 +458,7 @@ int32_t Artifact::getSpellId() const
     return Spell::NONE;
 }
 
-uint8_t Artifact::getUsageCount() const
+int32_t Artifact::getUsageCount() const
 {
     const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( id ).bonuses;
     for ( const fheroes2::ArtifactBonus & bonus : bonuses ) {
