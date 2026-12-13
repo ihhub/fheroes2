@@ -3927,7 +3927,7 @@ namespace
 
         // Give an extra reward for the battle.
         const Troop troop( monsterType, monsterCount );
-        const Artifact artifact( Artifact::TRUE_COMPASS_MOBILITY );
+        const Artifact artifact( Artifact::STEAMING_SCROLL );
         const uint32_t experienceValue = 500 * monsterCount;
         std::vector<const fheroes2::DialogElement *> selectionElements;
 
