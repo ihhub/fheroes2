@@ -576,7 +576,7 @@ namespace fheroes2
         const uint32_t icnIndex = ( _artifact.GetID() == Artifact::EDITOR_ANY_ULTIMATE_ARTIFACT || _artifact.isValid() ) ? _artifact.IndexSprite64() : 0;
 
         const Sprite & artifact = Assets::getImage( ICN::ARTIFACT, icnIndex );
-        Blit( artifact, output, offset.x + 6, offset.y + 6 );
+        Copy( artifact, 0, 0, output, offset.x + 6, offset.y + 6, artifact.width(), artifact.height() );
     }
 
     void ArtifactDialogElement::processEvents( const Point & offset ) const
@@ -787,9 +787,16 @@ namespace fheroes2
         showStandardTextMessage( MoraleString( moraleType ), Morale::Description( moraleType ), buttons, { this } );
     }
 
-    ExperienceDialogElement::ExperienceDialogElement( const int32_t experience )
+    ExperienceDialogElement::ExperienceDialogElement( const int32_t experience, const bool drawFrameWithBackground /* = false */ )
         : _experience( experience )
+        , _drawFrameWithBackground( drawFrameWithBackground )
     {
+        if ( _drawFrameWithBackground ) {
+            const Sprite & frame = Assets::getImage( ICN::RESOURCE, 7 );
+            _area = { frame.width(), frame.height() };
+            return;
+        }
+
         const Sprite & icn = Assets::getImage( ICN::EXPMRL, 4 );
         if ( experience != 0 ) {
             const Text experienceText( std::to_string( _experience ), FontType::smallWhite() );
@@ -803,6 +810,31 @@ namespace fheroes2
     void ExperienceDialogElement::draw( Image & output, const Point & offset ) const
     {
         const Sprite & icn = Assets::getImage( ICN::EXPMRL, 4 );
+
+        if ( _drawFrameWithBackground ) {
+            const Sprite & frame = Assets::getImage( ICN::RESOURCE, 7 );
+            Copy( frame, 0, 0, output, offset.x, offset.y, frame.width(), frame.height() );
+            const fheroes2::Rect innerArea( offset.x + 6, offset.y + 6, frame.width() - 12, frame.height() - 12 );
+
+            // Make a background from options dialog image.
+            const Sprite & background = Assets::getImage( ICN::ESPANBKG, 0 );
+            Copy( background, 70, 48, output, innerArea.x, innerArea.y, 63, 63 );
+            Copy( background, 70, 219, output, innerArea.x, innerArea.y + innerArea.height - 1, 63, 1 );
+            Copy( background, 131, 158, output, innerArea.x + innerArea.width - 1, innerArea.y, 1, 63 );
+            Copy( background, 131, 158, output, innerArea.x + innerArea.width - 1, innerArea.y + innerArea.height - 1, 1, 1 );
+
+            if ( _experience != 0 ) {
+                // To have a place for text we lift the experience sprite 2 pixels up.
+                Blit( icn, 0, 2, output, innerArea.x + 1, innerArea.y, icn.width(), icn.height() - 2 );
+                const Text experienceText( std::to_string( _experience ), FontType::smallWhite() );
+                experienceText.drawInRoi( innerArea.x, innerArea.y + innerArea.height - 8, innerArea.width, output, innerArea );
+            }
+            else {
+                Blit( icn, 0, 0, output, innerArea.x + 1, innerArea.y, icn.width(), icn.height() );
+            }
+
+            return;
+        }
 
         if ( _experience != 0 ) {
             const Text experienceText( std::to_string( _experience ), FontType::smallWhite() );

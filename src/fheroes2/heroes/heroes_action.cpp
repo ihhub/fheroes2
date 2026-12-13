@@ -3927,7 +3927,7 @@ namespace
         const uint32_t experienceValue = 500 * monsterCount;
         std::vector<const fheroes2::DialogElement *> selectionElements;
 
-        const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ) );
+        const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
         selectionElements.push_back( &experienceUi );
         const size_t experiencePosition = 0;
 

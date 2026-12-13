@@ -225,7 +225,7 @@ namespace fheroes2
     class ExperienceDialogElement final : public DialogElement
     {
     public:
-        explicit ExperienceDialogElement( const int32_t experience );
+        explicit ExperienceDialogElement( const int32_t experience, const bool drawFrameWithBackground = false );
 
         ~ExperienceDialogElement() override = default;
 
@@ -237,6 +237,7 @@ namespace fheroes2
 
     private:
         const int32_t _experience;
+        const bool _drawFrameWithBackground = false;
     };
 
     class PrimarySkillDialogElement : public DialogElement
