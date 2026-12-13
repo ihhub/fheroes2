@@ -353,6 +353,8 @@ public:
     void sortFromWorstToBest();
 
     std::string String() const;
+
+    bool hasUsageLimitedArtifacts() const;
 };
 
 class ArtifactsBar : public Interface::ItemsActionBar<Artifact>

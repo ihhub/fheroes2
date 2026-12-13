@@ -1131,6 +1131,11 @@ std::string BagArtifacts::String() const
     return output;
 }
 
+bool BagArtifacts::hasUsageLimitedArtifacts() const
+{
+    return std::any_of( cbegin(), cend(), []( const Artifact & artifact ) { return artifact.getUsageCount() > 0; } );
+}
+
 uint32_t BagArtifacts::Count( const Artifact & art ) const
 {
     return static_cast<uint32_t>( std::count( begin(), end(), art ) ); // no way that we have more than 4 billion artifacts
