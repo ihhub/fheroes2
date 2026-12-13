@@ -3904,15 +3904,11 @@ namespace
         const uint32_t monsterCount = metadata[2];
         assert( monsterType > Monster::UNKNOWN && monsterType < Monster::RANDOM_MONSTER && monsterCount > 0 );
 
-        Maps::removeObjectFromMapByUID( dstIndex, maelstromUid );
-
-        // Start the battle.
-        //
-        // Even though we removed the object we have to indicate that this object is still present for the battle's background effects.
-        const MP2::MapObjectType tileMainType = tile.getMainObjectType( false );
-        tile.setMainObjectType( MP2::OBJ_MAELSTROM );
+        // Start the battle. The battle must be started at the Maelstrom object to enable extra battlefields's background effects.
         const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
-        tile.setMainObjectType( tileMainType );
+
+        // Only now we can remove the object from the map.
+        Maps::removeObjectFromMapByUID( dstIndex, maelstromUid );
 
         // Hero' spell points and army could have changed. Update heroes icons and status area.
         interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
