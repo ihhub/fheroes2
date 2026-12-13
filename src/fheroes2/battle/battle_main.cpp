@@ -389,7 +389,8 @@ Battle::Result Battle::Loader( Army & attackingArmy, Army & defendingArmy, const
         std::optional<BagArtifacts> attackerBagBackup;
         std::optional<BagArtifacts> defenderBagBackup;
         if ( isHumanBattle && !showBattle ) {
-            // This battle can be restarted. // The armies may have artifacts with limited usage count.
+            // This battle can be restarted.
+            // The armies may have artifacts with limited usage count.
             // Make a copy of the commander's bag and restore it on a battle restart.
             if ( attackingArmyCommander != nullptr && attackingArmyCommander->GetBagArtifacts().hasUsageLimitedArtifacts() ) {
                 attackerBagBackup = attackingArmyCommander->GetBagArtifacts();
