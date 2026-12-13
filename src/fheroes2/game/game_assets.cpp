@@ -4335,6 +4335,15 @@ namespace
                 // This fixes "Golden Bow" (#63) small artifact icon glowing yellow pixel
                 Copy( _icnVsSprite[id][63], 12, 17, _icnVsSprite[id][63], 16, 12, 1, 1 );
             }
+
+            if ( _icnVsSprite[id].size() == 103 ) {
+                // Add new Resurrection artifacts.
+                _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
+
+                _icnVsSprite[id][103] = _icnVsSprite[id][86];
+                fheroes2::ApplyPalette( _icnVsSprite[id][103], PAL::GetPalette( PAL::PaletteType::BLUISH ) );
+            }
+
             break;
         case ICN::ARTIFACT:
             if ( _icnVsSprite[id].size() > 99 ) {
@@ -4365,6 +4374,15 @@ namespace
                     replacePOLAssetWithSW( id, assetIndex );
                 }
             }
+
+            if ( _icnVsSprite[id].size() == 104 ) {
+                // Add new Resurrection artifacts.
+                _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
+
+                _icnVsSprite[id][104] = _icnVsSprite[id][87];
+                fheroes2::ApplyPalette( _icnVsSprite[id][104], PAL::GetPalette( PAL::PaletteType::BLUISH ) );
+            }
+
             break;
         case ICN::OBJNARTI:
             if ( _icnVsSprite[id].size() == 206 ) {

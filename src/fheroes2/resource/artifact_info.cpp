@@ -33,7 +33,7 @@
 
 namespace
 {
-    // This container was chosen intentionally to support future modding.
+    // This container type was chosen intentionally to support future modding.
     std::vector<fheroes2::ArtifactData> artifactData;
 
     void populateArtifactData()
@@ -579,6 +579,12 @@ namespace
                       "A dirty shovel has been thrust into a dirt mound nearby. Upon investigation, you discover it to be the enchanted shovel of the Gravediggers, long thought lost by mortals." ),
                   {},
                   {} },
+                // Resurrection artifacts.
+                { gettext_noop( "Maelstrom artifact" ),
+                  gettext_noop( "The %{name} gives the hero ability to cast %{spell} %{count} times with no spell cost." ),
+                  gettext_noop( "Insert a really good description of picking this artifact." ),
+                  {},
+                  {} },
             };
 
         assert( artifactData.size() == ( Artifact::ARTIFACT_COUNT ) );
@@ -813,6 +819,10 @@ namespace
 
         artifactData[Artifact::SPADE_NECROMANCY].bonuses.emplace_back( fheroes2::ArtifactBonusType::NECROMANCY_SKILL, 10 );
 
+        // Resurrection artifacts.
+        // Free Summon Water Elementals spell for 5 times.
+        artifactData[Artifact::MAESLTROM_ARTIFACT].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
+
         for ( const fheroes2::ArtifactData & artifact : artifactData ) {
             if ( artifact.bonuses.empty() && artifact.curses.empty() ) {
                 // Artifact info is not populated properly. An artifact with no effects cannot exist.
@@ -821,6 +831,10 @@ namespace
 
             for ( const fheroes2::ArtifactBonus & bonus : artifact.bonuses ) {
                 if ( bonus.value < 0 ) {
+                    assert( 0 );
+                }
+
+                if ( bonus.extraValue < 0 ) {
                     assert( 0 );
                 }
             }
@@ -967,16 +981,28 @@ namespace fheroes2
                 StringReplace( description, "%{spell}", Spell( foundBonus->value ).GetName() );
             }
         }
-        else if ( !bonuses.empty() ) {
-            StringReplace( description, "%{count}", bonuses.front().value );
-        }
-        else if ( !curses.empty() ) {
-            StringReplace( description, "%{count}", curses.front().value );
-        }
         else {
-            // An artifact that does nothing? Check your logic!
-            assert( 0 );
+            foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_FREE_SPELL ) );
+            if ( foundBonus != bonuses.end() ) {
+                // Extra parameter is a dynamic in-game value and should be set during the gameplay.
+                const int32_t value = ( extraParameter > 0 ) ? extraParameter : foundBonus->value;
+
+                StringReplace( description, "%{spell}", Spell( value >> 8 ).GetName() );
+                StringReplace( description, "%{count}", value & 0xFF );
+            }
+            else if ( !bonuses.empty() ) {
+                StringReplace( description, "%{count}", bonuses.front().value );
+            }
+            else if ( !curses.empty() ) {
+                StringReplace( description, "%{count}", curses.front().value );
+            }
+            else {
+                // An artifact that does nothing? Check your logic!
+                assert( 0 );
+            }
         }
+
+        
 
         return description;
     }

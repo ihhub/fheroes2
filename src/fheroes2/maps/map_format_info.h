@@ -32,6 +32,8 @@
 #include "color.h"
 #include "game_language.h"
 #include "map_object_info.h"
+
+// TODO: add separate reading and writing logic for Funds as the map format should be independent from the rest of the game.
 #include "resource.h"
 
 class IStreamBase;

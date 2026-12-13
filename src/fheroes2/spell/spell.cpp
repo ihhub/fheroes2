@@ -176,6 +176,17 @@ uint32_t Spell::spellPoints( const HeroBase * hero ) const
         return spells[id].spellPoints;
     }
 
+    const fheroes2::ArtifactBonus freeSpellBonus{ fheroes2::ArtifactBonusType::ADD_FREE_SPELL };
+
+    for ( const auto & artifact : hero->GetBagArtifacts() ) {
+        const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( artifact.GetID() ).bonuses;
+        auto iter = std::find( bonuses.begin(), bonuses.end(), freeSpellBonus );
+        if ( iter != bonuses.end() && artifact.getSpellId() == id ) {
+            // Free spells cost nothing.
+            return 0;
+        }
+    }
+
     fheroes2::ArtifactBonusType type = fheroes2::ArtifactBonusType::NONE;
     switch ( id ) {
     case BLESS:
