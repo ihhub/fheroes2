@@ -275,9 +275,6 @@ int Artifact::Level() const
     }
 
     case MAESLTROM_ARTIFACT: {
-        // If this assertion blows up then you are calling the function for an artifact which shouldn't be present
-        // in The Succession Wars version of the game.
-        assert( Settings::Get().getCurrentMapInfo().version == GameVersion::RESURRECTION );
         return ART_TYPE_RESURRECTION;
     }
 

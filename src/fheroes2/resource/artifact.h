@@ -274,7 +274,7 @@ private:
 
     int32_t id;
 
-    // This member is used for artifact with dynamic configuration like Spell Scroll.
+    // This member is used for artifacts with dynamic configuration like Spell Scroll.
     std::array<int32_t, 2> extraInfo{ 0 };
 };
 
