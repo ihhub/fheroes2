@@ -236,8 +236,8 @@ namespace fheroes2
         void showPopup( const int buttons ) const override;
 
     private:
-        const int32_t _experience;
-        const bool _drawFrameWithBackground = false;
+        const int32_t _experience{ 0 };
+        const bool _drawFrameWithBackground{ false };
     };
 
     class PrimarySkillDialogElement : public DialogElement
