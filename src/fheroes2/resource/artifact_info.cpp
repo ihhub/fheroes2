@@ -1002,8 +1002,6 @@ namespace fheroes2
             }
         }
 
-        
-
         return description;
     }
 
