@@ -518,13 +518,15 @@ int32_t Artifact::Rand( ArtLevel lvl )
 Artifact Artifact::getArtifactFromMapSpriteIndex( const uint32_t index )
 {
     // Add 1 to all values to properly convert from the old map format.
-    if ( ( index < 162 ) || ( Settings::Get().isPriceOfLoyaltySupported() && index > 171 && index < 206 ) ) {
+    if ( ( index < 162 ) || ( Settings::Get().isPriceOfLoyaltySupported() && index > 171 && index < Artifact::ARTIFACT_COUNT * 2 ) ) {
         return { static_cast<int32_t>( index - 1 ) / 2 + 1 };
     }
 
     // The original game does not have the Magic Book adventure map sprite. But it uses the ID that is taken for "Dummy" sprite.
     // The Resurrection map format allows to place a Magic Book and it has its own sprite that does not correlate with the original Magic Book artifact ID.
-    if ( Settings::Get().getCurrentMapInfo().version == GameVersion::RESURRECTION && index == 207 ) {
+    // Extra Magic Book sprite index is the next one after the last artifact.
+    constexpr size_t magicBookSpriteIndex = Artifact::ARTIFACT_COUNT * 2 - 1;
+    if ( Settings::Get().getCurrentMapInfo().version == GameVersion::RESURRECTION && index == magicBookSpriteIndex ) {
         return { MAGIC_BOOK };
     }
 

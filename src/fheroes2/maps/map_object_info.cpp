@@ -3842,8 +3842,8 @@ namespace
             addArtifactObject( artifactId, MP2::OBJ_ARTIFACT, artifactId * 2U - 1U );
         }
 
-        // Assign temporary sprites for the Magic Book.
-        addArtifactObject( Artifact::MAGIC_BOOK, MP2::OBJ_ARTIFACT, 207U );
+        // Assign temporary sprites for the Magic Book. These sprites are located at the end of artifact sprites array right after the last artifact.
+        addArtifactObject( Artifact::MAGIC_BOOK, MP2::OBJ_ARTIFACT, Artifact::ARTIFACT_COUNT * 2 - 1 );
 
         for ( uint32_t artifactId = Artifact::SPELL_SCROLL; artifactId < Artifact::ARTIFACT_COUNT; ++artifactId ) {
             addArtifactObject( artifactId, MP2::OBJ_ARTIFACT, artifactId * 2U - 1U );

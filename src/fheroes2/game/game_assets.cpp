@@ -4384,6 +4384,16 @@ namespace
             break;
         case ICN::OBJNARTI:
             if ( _icnVsSprite[id].size() == 206 ) {
+                // Ultimate Artifact object has 2 major flaws:
+                // - no shadow
+                // - some leftovers from Random Artifact object
+                //
+                // So, let's fix both of them.
+                ApplyPalette( _icnVsSprite[id][164], PAL::GetPalette( PAL::PaletteType::PURPLE ) );
+
+                copyTransformLayer( _icnVsSprite[id][163], _icnVsSprite[id][164] );
+                _icnVsSprite[id][165] = _icnVsSprite[id][162];
+
                 // These are the Price of Loyalty assets.
 
                 // Spell Scroll has an invalid offset by X axis.
@@ -4391,10 +4401,19 @@ namespace
                     _icnVsSprite[id][173].setPosition( 2, _icnVsSprite[id][173].y() );
                 }
 
-                // Make a map sprite for the Magic Book artifact.
-                _icnVsSprite[id].resize( 208 );
+                // Make a map sprite for the Magic Book artifact (indices 206 and 207) and Steaming Scroll (last two indices).
+                _icnVsSprite[id].resize( 210 );
 
-                // Magic book sprite shadow.
+                // Add new Resurrection artifacts.
+
+                // 206-207: Steaming Scroll artifact.
+                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-shadow.image", _icnVsSprite[id][206] );
+                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-main.image", _icnVsSprite[id][207] );
+
+                // Add extra Magic Book sprites for the adventure map in Editor.
+                // Warning: these extra Magic Book sprites must be the last two sprites in the vector.
+
+                // Magic Book sprite shadow.
                 fheroes2::Sprite shadow = _icnVsSprite[id][162];
                 FillTransform( shadow, 0, 0, 5, 1, 1U );
                 FillTransform( shadow, 0, 1, 2, 1, 1U );
@@ -4429,30 +4448,17 @@ namespace
 
                 const int32_t shadowOffset = ( 32 - body.width() ) / 2;
 
-                _icnVsSprite[id][206].resize( shadow.width() - shadowOffset, shadow.height() );
-                Copy( shadow, 0, 0, _icnVsSprite[id][206], 0, 0, shadow.width(), shadow.height() );
-                _icnVsSprite[id][206].setPosition( shadow.x() + shadowOffset, shadow.y() );
+                const size_t magicBookShadowIndex = _icnVsSprite[id].size() - 2;
+                const size_t magicBookSpriteIndex = _icnVsSprite[id].size() - 1;
 
-                _icnVsSprite[id][207].resize( 21 + shadowOffset, 32 );
-                _icnVsSprite[id][207].reset();
-                Copy( shadow, shadow.width() - shadowOffset, 0, _icnVsSprite[id][207], 0, shadow.y(), shadowOffset, shadow.height() );
-                Copy( body, 0, 0, _icnVsSprite[id][207], shadowOffset, 0, body.width(), body.height() );
+                _icnVsSprite[id][magicBookShadowIndex].resize( shadow.width() - shadowOffset, shadow.height() );
+                Copy( shadow, 0, 0, _icnVsSprite[id][magicBookShadowIndex], 0, 0, shadow.width(), shadow.height() );
+                _icnVsSprite[id][magicBookShadowIndex].setPosition( shadow.x() + shadowOffset, shadow.y() );
 
-                // Ultimate Artifact object has 2 major flaws:
-                // - no shadow
-                // - some leftovers from Random Artifact object
-                //
-                // So, let's fix both of them.
-                ApplyPalette( _icnVsSprite[id][164], PAL::GetPalette( PAL::PaletteType::PURPLE ) );
-
-                copyTransformLayer( _icnVsSprite[id][163], _icnVsSprite[id][164] );
-                _icnVsSprite[id][165] = _icnVsSprite[id][162];
-
-                // Add new Resurrection artifacts.
-                _icnVsSprite[id].resize( 208 );
-
-                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-shadow.image", _icnVsSprite[id][206] );
-                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-main.image", _icnVsSprite[id][207] );
+                _icnVsSprite[id][magicBookSpriteIndex].resize( 21 + shadowOffset, 32 );
+                _icnVsSprite[id][magicBookSpriteIndex].reset();
+                Copy( shadow, shadow.width() - shadowOffset, 0, _icnVsSprite[id][magicBookSpriteIndex], 0, shadow.y(), shadowOffset, shadow.height() );
+                Copy( body, 0, 0, _icnVsSprite[id][magicBookSpriteIndex], shadowOffset, 0, body.width(), body.height() );
             }
             break;
         case ICN::TWNSDW_5:
