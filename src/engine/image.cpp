@@ -730,13 +730,13 @@ namespace fheroes2
         if ( _x < 0 ) {
             const int32_t offset = -_x;
             _x = 0;
-            _width = _width < offset ? 0 : _width - offset;
+            _width = std::max( 0, _width - offset );
         }
 
         if ( _y < 0 ) {
             const int32_t offset = -_y;
             _y = 0;
-            _height = _height < offset ? 0 : _height - offset;
+            _height = std::max( 0, _height - offset );
         }
 
         if ( _x >= _image.width() || _y >= _image.height() ) {
@@ -900,7 +900,7 @@ namespace fheroes2
                     }
                     else if ( *transformOutX > 1 && *transformOutX < 6 ) {
                         // Out image transform layer already has shadow data. We add the shadow strength by subtract the 'transformTableId', limited to 2.
-                        *transformOutX = ( *transformOutX < 2 + transformTableId ) ? 2 : ( *transformOutX - transformTableId );
+                        *transformOutX = std::max( 2, *transformOutX - transformTableId );
                     }
                     else {
                         *transformOutX = transformTableId;
@@ -2930,8 +2930,8 @@ namespace fheroes2
         }
         out.resize( widthOut, heightOut );
 
-        const int32_t minWidth = widthIn < widthOut ? widthIn : widthOut;
-        const int32_t minHeight = heightIn < heightOut ? heightIn : heightOut;
+        const int32_t minWidth = std::min( widthIn, widthOut );
+        const int32_t minHeight = std::min( heightIn, heightOut );
 
         const int32_t cornerWidth = minWidth / 3;
         const int32_t cornerHeight = minHeight / 3;
