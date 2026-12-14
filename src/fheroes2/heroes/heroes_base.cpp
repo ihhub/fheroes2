@@ -223,136 +223,136 @@ bool HeroBase::hasArtifact( const Artifact & art ) const
     return _bagArtifacts.isPresentArtifact( art );
 }
 
-int HeroBase::GetAttackModificator( std::string * strs ) const
+int HeroBase::GetAttackModifier( std::string * strs ) const
 {
-    int result = 0;
+    int modifier = 0;
     if ( strs == nullptr ) {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::ATTACK_SKILL );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::ATTACK_SKILL );
     }
     else {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::ATTACK_SKILL, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::ATTACK_SKILL, *strs );
     }
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetAttackModificator( strs );
+        modifier += castle->GetAttackModifier( strs );
     }
 
-    return result;
+    return modifier;
 }
 
-int HeroBase::GetDefenseModificator( std::string * strs ) const
+int HeroBase::GetDefenseModifier( std::string * strs ) const
 {
-    int result = 0;
+    int modifier = 0;
     if ( strs == nullptr ) {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENCE_SKILL );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENCE_SKILL );
     }
     else {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENCE_SKILL, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENCE_SKILL, *strs );
     }
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetDefenseModificator( strs );
+        modifier += castle->GetDefenseModifier( strs );
     }
 
-    return result;
+    return modifier;
 }
 
-int HeroBase::GetPowerModificator( std::string * strs ) const
+int HeroBase::GetPowerModifier( std::string * strs ) const
 {
-    int result = 0;
+    int modifier = 0;
     if ( strs == nullptr ) {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL );
-        result -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::SPELL_POWER_SKILL );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL );
+        modifier -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::SPELL_POWER_SKILL );
     }
     else {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, *strs );
-        result -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::SPELL_POWER_SKILL, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, *strs );
+        modifier -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::SPELL_POWER_SKILL, *strs );
     }
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetPowerModificator( strs );
+        modifier += castle->GetPowerModifier( strs );
     }
 
-    return result;
+    return modifier;
 }
 
-int HeroBase::GetKnowledgeModificator( std::string * strs ) const
+int HeroBase::GetKnowledgeModifier( std::string * strs ) const
 {
-    int result = 0;
+    int modifier = 0;
     if ( strs == nullptr ) {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL );
     }
     else {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, *strs );
     }
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetKnowledgeModificator( strs );
+        modifier += castle->GetKnowledgeModifier( strs );
     }
 
-    return result;
+    return modifier;
 }
 
-int HeroBase::GetMoraleModificator( std::string * strs ) const
+int HeroBase::GetMoraleModifier( std::string * strs ) const
 {
-    int result = 0;
+    int modifier = 0;
 
-    // army modificator (including the castle modificator)
-    result += GetArmy().GetMoraleModificator( strs );
+    // army modifier (including the castle modifier)
+    modifier += GetArmy().GetMoraleModifier( strs );
 
     if ( strs == nullptr ) {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::MORALE );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::MORALE );
         if ( Modes( Heroes::SHIPMASTER ) ) {
-            result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_MORALE_BOOST );
+            modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_MORALE_BOOST );
         }
 
-        result -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::MORALE );
+        modifier -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::MORALE );
     }
     else {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::MORALE, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::MORALE, *strs );
         if ( Modes( Heroes::SHIPMASTER ) ) {
-            result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_MORALE_BOOST, *strs );
+            modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_MORALE_BOOST, *strs );
         }
 
-        result -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::MORALE, *strs );
+        modifier -= _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactCurseType::MORALE, *strs );
     }
 
-    return result;
+    return modifier;
 }
 
-int HeroBase::GetLuckModificator( std::string * strs ) const
+int HeroBase::GetLuckModifier( std::string * strs ) const
 {
-    int result = 0;
+    int modifier = 0;
 
-    // army modificator (including the castle modificator)
-    result += GetArmy().GetLuckModificator( strs );
+    // army modifier (including the castle modifier)
+    modifier += GetArmy().GetLuckModifier( strs );
 
     if ( strs == nullptr ) {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::LUCK );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::LUCK );
         if ( Modes( Heroes::SHIPMASTER ) ) {
-            result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_LUCK_BOOST );
+            modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_LUCK_BOOST );
         }
     }
     else {
-        result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::LUCK, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::LUCK, *strs );
         if ( Modes( Heroes::SHIPMASTER ) ) {
-            result += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_LUCK_BOOST, *strs );
+            modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::SEA_BATTLE_LUCK_BOOST, *strs );
         }
     }
 
-    return result;
+    return modifier;
 }
 
 double HeroBase::GetMagicStrategicValue( const double armyStrength ) const
