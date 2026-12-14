@@ -146,7 +146,7 @@ void PrimarySkillsBar::RedrawItem( int & skill, const fheroes2::Rect & pos, fher
 
         std::string skillValueText;
 
-        auto prepareEditModeText = [this, &dstsf, &pos, &skill]( int baseValue, const int modificatorValue ) {
+        auto prepareEditModeText = [this, &dstsf, &pos, &skill]( int baseValue, const int modifierValue ) {
             if ( _isDefault ) {
                 // In editor the negative value means that this skill does not use custom value.
                 baseValue = Heroes::getHeroDefaultSkillValue( skill, _hero->GetRace() );
@@ -158,26 +158,26 @@ void PrimarySkillsBar::RedrawItem( int & skill, const fheroes2::Rect & pos, fher
                 defaultText.drawInRoi( pos.x, pos.y + ( pos.height - defaultText.height() * defaultText.rows( pos.width ) ) / 2 + 2, pos.width, dstsf, pos );
             }
 
-            std::string skillText = "%{withModificators} (%{base})";
+            std::string skillText = "%{withModifiers} (%{base})";
             StringReplace( skillText, "%{base}", baseValue );
-            StringReplace( skillText, "%{withModificators}", baseValue + modificatorValue );
+            StringReplace( skillText, "%{withModifiers}", baseValue + modifierValue );
 
             return skillText;
         };
 
         switch ( skill ) {
         case Skill::Primary::ATTACK:
-            skillValueText = _isEditMode ? prepareEditModeText( _hero->getAttackBaseValue(), _hero->GetAttackModificator() ) : std::to_string( _hero->GetAttack() );
+            skillValueText = _isEditMode ? prepareEditModeText( _hero->getAttackBaseValue(), _hero->GetAttackModifier() ) : std::to_string( _hero->GetAttack() );
             break;
         case Skill::Primary::DEFENSE:
-            skillValueText = _isEditMode ? prepareEditModeText( _hero->getDefenseBaseValue(), _hero->GetDefenseModificator() ) : std::to_string( _hero->GetDefense() );
+            skillValueText = _isEditMode ? prepareEditModeText( _hero->getDefenseBaseValue(), _hero->GetDefenseModifier() ) : std::to_string( _hero->GetDefense() );
             break;
         case Skill::Primary::POWER:
-            skillValueText = _isEditMode ? prepareEditModeText( _hero->getPowerBaseValue(), _hero->GetPowerModificator() ) : std::to_string( _hero->GetPower() );
+            skillValueText = _isEditMode ? prepareEditModeText( _hero->getPowerBaseValue(), _hero->GetPowerModifier() ) : std::to_string( _hero->GetPower() );
             break;
         case Skill::Primary::KNOWLEDGE:
             skillValueText
-                = _isEditMode ? prepareEditModeText( _hero->getKnowledgeBaseValue(), _hero->GetKnowledgeModificator() ) : std::to_string( _hero->GetKnowledge() );
+                = _isEditMode ? prepareEditModeText( _hero->getKnowledgeBaseValue(), _hero->GetKnowledgeModifier() ) : std::to_string( _hero->GetKnowledge() );
             break;
         default:
             // Your primary skill is different. Make sure that the logic is correct!
