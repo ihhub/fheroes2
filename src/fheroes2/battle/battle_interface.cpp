@@ -234,11 +234,11 @@ namespace
     void GetHalfArc( std::vector<int32_t> & arc, int32_t width, const int32_t height, const int32_t pow1, const int32_t pow2, const double pow2Ratio )
     {
         // For positive width the arc will start from y = 0, for negative it will end at y = 0.
-        const int32_t x0 = ( width < 0 ) ? width : 0;
+        const int32_t x0 = std::min( width, 0 );
 
         // For positive height the arc top will be y = 0, for negative - arc will be flipped for 'y' coordinate.
         // TODO: consider height offset from previous arc part.
-        const int32_t y0 = ( height < 0 ) ? height : 0;
+        const int32_t y0 = std::min( height : 0 );
 
         // Coefficients for multipliers of 'pow1' and 'pow2' degrees.
         const double k1 = ( height * ( 1 - pow2Ratio ) ) / std::pow( width, pow1 );
@@ -5349,7 +5349,7 @@ void Battle::Interface::RedrawActionLuck( const Unit & unit )
                     x += drawStep;
                 }
 
-                const int32_t drawWidth = x > rainbowLength ? rainbowLength : static_cast<int32_t>( x );
+                const int32_t drawWidth = std::min( rainbowLength, static_cast<int32_t>( x ) );
 
                 // For different rainbow types use appropriate animation direction.
                 if ( isVerticalRainbow ) {
@@ -6367,10 +6367,10 @@ void Battle::Interface::_redrawActionDeathWaveSpell( const int32_t strength )
 
     while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::BATTLE_DISRUPTING_DELAY } ) ) && position < area.width + waveLength ) {
         if ( Game::validateAnimationDelay( Game::DelayType::BATTLE_DISRUPTING_DELAY ) ) {
-            const int32_t wavePositionX = ( area.x + position < 0 ) ? 0 : ( area.x + position );
+            const int32_t wavePositionX = std::max( 0, ( area.x + position ) );
             const int32_t waveWidth = position > waveLength ? ( position > area.width ? ( waveLength - position + area.width ) : waveLength ) : position;
-            const int32_t restorePositionX = ( wavePositionX < waveStep ) ? 0 : ( wavePositionX - waveStep );
-            const int32_t restoreWidth = wavePositionX < waveStep ? wavePositionX : waveStep;
+            const int32_t restorePositionX = std::max( 0, ( wavePositionX - waveStep ) );
+            const int32_t restoreWidth = std::min( wavePositionX, waveStep );
 
             const fheroes2::Rect renderArea( _interfacePosition.x + restorePositionX, _interfacePosition.y + area.y, waveWidth + restoreWidth, area.height );
 
