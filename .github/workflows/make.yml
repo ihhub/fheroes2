@@ -153,7 +153,7 @@ jobs:
             FHEROES2_MACOS_APP_BUNDLE: ON
     name: Make (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
