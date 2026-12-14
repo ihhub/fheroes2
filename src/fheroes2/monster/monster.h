@@ -300,7 +300,7 @@ public:
 
     uint32_t GetSpriteIndex() const
     {
-        return UNKNOWN < id ? id - 1 : 0;
+        return std::max( id - 1, 0 );
     }
 
     Funds GetCost() const
