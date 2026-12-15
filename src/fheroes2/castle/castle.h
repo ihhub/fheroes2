@@ -293,19 +293,19 @@ public:
 
     CastleDialogReturnValue OpenDialog( const bool openConstructionWindow, const bool openMageGuildWindow, const bool fade, const bool renderBackgroundDialog );
 
-    int GetAttackModifier( const std::string * /* unused */ ) const
+    static int GetAttackModifier( const std::string * /* unused */ ) 
     {
         return 0;
     }
 
-    int GetDefenseModifier( const std::string * /* unused */ ) const
+    static int GetDefenseModifier( const std::string * /* unused */ ) 
     {
         return 0;
     }
 
     int GetPowerModifier( std::string * strs ) const;
 
-    int GetKnowledgeModifier( const std::string * /* unused */ ) const
+    static int GetKnowledgeModifier( const std::string * /* unused */ ) 
     {
         return 0;
     }
