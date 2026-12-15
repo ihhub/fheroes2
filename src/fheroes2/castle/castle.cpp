@@ -998,6 +998,13 @@ bool Castle::AllowBuyHero( std::string * msg ) const
         return false;
     }
 
+    if ( !isBuild( BUILD_CASTLE ) ) {
+        if ( msg ) {
+            *msg = _( "Cannot recruit - you must build a castle first.");
+        }
+        return false;
+    }
+
     return true;
 }
 

@@ -67,12 +67,12 @@ public:
     void Redraw() const;
     bool QueueEventProcessing( fheroes2::ButtonBase & exitButton ) const;
     bool DialogBuyBuilding( bool buttons ) const;
+    std::string GetConditionDescription() const;
 
     static Funds GetCost( const uint32_t buildingType, const int race );
 
 private:
     void RedrawCaptain() const;
-    std::string GetConditionDescription() const;
 
     const Castle & castle;
     uint32_t _buildingType{ 0 };

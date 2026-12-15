@@ -67,7 +67,7 @@ namespace fheroes2
             break;
         }
 
-        assert( guildLevel >= 1 && guildLevel <= 5 );
+        assert( guildLevel >= 0 && guildLevel <= 5 );
         const Sprite & sprite = Assets::getImage( guildIcn, guildLevel - 1 );
 
         const Rect area = GetActiveROI( sprite );

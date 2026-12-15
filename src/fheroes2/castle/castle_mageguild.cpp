@@ -101,15 +101,18 @@ Castle::MageGuildDialogResult Castle::_openMageGuild( const Heroes * hero ) cons
     statusBar.setRoi( { bottomUIOffset.x + 16, bottomUIOffset.y, bottomBarWidth, 0 } );
 
     // Default text for status bar.
+    const int guildLevel = GetLevelMageGuild();
+
     std::string defaultStatusBarText;
-    if ( hero == nullptr || !hero->HaveSpellBook() ) {
+    if ( guildLevel == 0 ) {
+        defaultStatusBarText = _( "Build a mage guild to make spells available here." );
+    }
+    else if ( hero == nullptr || !hero->HaveSpellBook() ) {
         defaultStatusBarText = _( "The above spells are available here." );
     }
     else {
         defaultStatusBarText = _( "The spells the hero can learn have been added to their book." );
     }
-
-    const int guildLevel = GetLevelMageGuild();
 
     fheroes2::renderMageGuildBuilding( _race, guildLevel, dialogOffset );
 
@@ -136,12 +139,14 @@ Castle::MageGuildDialogResult Castle::_openMageGuild( const Heroes * hero ) cons
         buttonNextCastle.disable();
     }
 
+    // Carry held paging button state into first rendered frame. Prevents 1-frame button state flicker when paging between mage guilds.
+    LocalEvent & le = LocalEvent::Get();
+    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonPrevCastle.area() ) ) buttonPrevCastle.press();
+    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonNextCastle.area() ) ) buttonNextCastle.press();
+
     buttonPrevCastle.draw();
     buttonNextCastle.draw();
-
     buttonExit.draw();
-
-    LocalEvent & le = LocalEvent::Get();
 
     auto updateStatusBar = [&le, &buttonExit, &buttonPrevCastle, &buttonNextCastle, &statusBar, &defaultStatusBarText]() {
         std::string statusMessage;

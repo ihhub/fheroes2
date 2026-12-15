@@ -200,109 +200,148 @@ bool Castle::_recruitCastleMax( const Troops & currentCastleArmy )
     return false;
 }
 
-void Castle::_openWell()
+Castle::CastleDialogReturnValue Castle::_openWell()
 {
     fheroes2::Display & display = fheroes2::Display::instance();
-
-    // setup cursor
     const CursorRestorer cursorRestorer( true, Cursor::POINTER );
-
-    const fheroes2::ImageRestorer restorer( display, ( display.width() - fheroes2::Display::DEFAULT_WIDTH ) / 2,
-                                            ( display.height() - fheroes2::Display::DEFAULT_HEIGHT ) / 2, fheroes2::Display::DEFAULT_WIDTH,
-                                            fheroes2::Display::DEFAULT_HEIGHT );
-
+    const fheroes2::ImageRestorer restorer( display,
+                                            ( display.width() - fheroes2::Display::DEFAULT_WIDTH ) / 2,
+                                            ( display.height() - fheroes2::Display::DEFAULT_HEIGHT ) / 2,
+                                            fheroes2::Display::DEFAULT_WIDTH, fheroes2::Display::DEFAULT_HEIGHT );
     const fheroes2::Rect roi = restorer.rect();
 
+    // Setup Buttons: [Max] [Prev] ----- [Next] [Exit]
     const int32_t buttonOffsetY = roi.y + bottomBarOffsetY;
+    const int32_t prevOffsetX = roi.x + Assets::getImage( ICN::BUTTON_WELL_MAX, 0 ).width();
+    const int32_t exitOffsetX = roi.x + roi.width - Assets::getImage( ICN::BUTTON_GUILDWELL_EXIT, 0 ).width();
+    const int32_t nextOffsetX = exitOffsetX - Assets::getImage( ICN::SMALLBAR, 3 ).width();
 
-    // MAX button.
-    fheroes2::Button buttonMax( roi.x, buttonOffsetY, ICN::BUTTON_WELL_MAX, 0, 1 );
+    fheroes2::Button buttonMax ( roi.x,       buttonOffsetY, ICN::BUTTON_WELL_MAX, 0, 1 );
+    fheroes2::Button buttonPrev( prevOffsetX, buttonOffsetY, ICN::SMALLBAR, 1, 2 );
+    fheroes2::Button buttonNext( nextOffsetX, buttonOffsetY, ICN::SMALLBAR, 3, 4 );
+    fheroes2::Button buttonExit( exitOffsetX, buttonOffsetY, ICN::BUTTON_GUILDWELL_EXIT, 0, 1 );
 
-    // EXIT button.
-    fheroes2::Button buttonExit( roi.x + roi.width - Assets::getImage( ICN::BUTTON_GUILDWELL_EXIT, 0 ).width(), buttonOffsetY, ICN::BUTTON_GUILDWELL_EXIT, 0, 1 );
+    fheroes2::TimedEventValidator prevTimer( [&buttonPrev]() { return buttonPrev.isPressed(); } );
+    buttonPrev.subscribe( &prevTimer );
+    fheroes2::TimedEventValidator nextTimer( [&buttonNext]() { return buttonNext.isPressed(); } );
+    buttonNext.subscribe( &nextTimer );
 
-    const std::array<fheroes2::Rect, maxNumOfDwellings> rectMonster
-        = { fheroes2::Rect( roi.x + 20, roi.y + 18, 288, 124 ),   fheroes2::Rect( roi.x + 20, roi.y + 168, 288, 124 ),
-            fheroes2::Rect( roi.x + 20, roi.y + 318, 288, 124 ),  fheroes2::Rect( roi.x + 334, roi.y + 18, 288, 124 ),
-            fheroes2::Rect( roi.x + 334, roi.y + 168, 288, 124 ), fheroes2::Rect( roi.x + 334, roi.y + 318, 288, 124 ) };
+    if ( GetKingdom().GetCastles().size() < 2 ) {
+        buttonPrev.disable();
+        buttonNext.disable();
+    }
 
-    const std::array<Monster, maxNumOfDwellings> castleMonster
-        = { Monster( _race, GetActualDwelling( castleDwellings[0] ) ), Monster( _race, GetActualDwelling( castleDwellings[1] ) ),
-            Monster( _race, GetActualDwelling( castleDwellings[2] ) ), Monster( _race, GetActualDwelling( castleDwellings[3] ) ),
-            Monster( _race, GetActualDwelling( castleDwellings[4] ) ), Monster( _race, GetActualDwelling( castleDwellings[5] ) ) };
+    // Setup Dwelling Slots and monster animations.
+    struct Dwelling { uint32_t building; fheroes2::Rect area; Monster creature; };
+    const auto makeDwelling = [this, &roi]( const uint32_t building, const int32_t x, const int32_t y ) {
+        return Dwelling{ building, { roi.x + x, roi.y + y, 288, 124 }, Monster { _race, GetActualDwelling( building ) } };
+    };
+    const std::array<Dwelling, maxNumOfDwellings> dwellings
+        = { makeDwelling( castleDwellings[0],  20,  18 ), makeDwelling( castleDwellings[1],  20, 168 ),
+            makeDwelling( castleDwellings[2],  20, 318 ), makeDwelling( castleDwellings[3], 334,  18 ),
+            makeDwelling( castleDwellings[4], 334, 168 ), makeDwelling( castleDwellings[5], 334, 318 ) };
+    std::array<fheroes2::RandomMonsterAnimation, maxNumOfDwellings> animations
+        = { fheroes2::RandomMonsterAnimation( dwellings[0].creature, false ), fheroes2::RandomMonsterAnimation( dwellings[1].creature, false ),
+            fheroes2::RandomMonsterAnimation( dwellings[2].creature, false ), fheroes2::RandomMonsterAnimation( dwellings[3].creature, false ),
+            fheroes2::RandomMonsterAnimation( dwellings[4].creature, false ), fheroes2::RandomMonsterAnimation( dwellings[5].creature, false ) };
 
-    std::array<fheroes2::RandomMonsterAnimation, maxNumOfDwellings> monsterAnimInfo
-        = { fheroes2::RandomMonsterAnimation( castleMonster[0], false ), fheroes2::RandomMonsterAnimation( castleMonster[1], false ),
-            fheroes2::RandomMonsterAnimation( castleMonster[2], false ), fheroes2::RandomMonsterAnimation( castleMonster[3], false ),
-            fheroes2::RandomMonsterAnimation( castleMonster[4], false ), fheroes2::RandomMonsterAnimation( castleMonster[5], false ) };
-
+    // Setup visuals.
     fheroes2::Image background;
     background._disableTransformLayer();
     background.resize( roi.width, roi.height );
     _wellRedrawBackground( background );
 
-    LocalEvent & le = LocalEvent::Get();
+    // Carry held paging button state into first rendered frame. Prevents 1-frame button state flicker when paging between wells.
+    auto & le = LocalEvent::Get();
+    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonPrev.area() ) ) buttonPrev.press();
+    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonNext.area() ) ) buttonNext.press();
 
-    Game::passAnimationDelay( Game::DelayType::CASTLE_UNIT_DELAY );
+    // Perform intial render prior to event handling, allows the main dialog to render before descendent popup dialogs would appear
+    // as a result of holding a right click over a dwelling while opening the well with a hotkey.
+    const auto renderFrame = [this, &background, &display, &roi, &animations, &buttonMax, &buttonPrev, &buttonNext, &buttonExit]() {
+        fheroes2::Copy( background, 0, 0, display, roi.x, roi.y, roi.width, roi.height );
+        _wellRedrawMonsterAnimation ( roi, animations );
+        buttonMax .draw( display );
+        buttonPrev.draw( display );
+        buttonNext.draw( display );
+        buttonExit.draw( display );
+        display.render( roi );
+    };
+    renderFrame();
+    Game::AnimateResetDelay( Game::DelayType::CASTLE_UNIT_DELAY );
 
+    // Handle Events, render updates.
     while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::CASTLE_UNIT_DELAY } ) ) ) {
-        buttonExit.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonExit.area() ) );
+        buttonMax .drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonMax .area() ), display );
+        buttonPrev.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonPrev.area() ), display );
+        buttonNext.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonNext.area() ), display );
+        buttonExit.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonExit.area() ), display );
 
-        buttonMax.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonMax.area() ) );
-        const BuildingType pressedHotkeyBuildingID = getPressedBuildingHotkey();
-
+        // Button handling.
         if ( le.MouseClickLeft( buttonExit.area() ) || Game::HotKeyCloseWindow() ) {
             break;
         }
-        if ( le.MouseClickLeft( buttonMax.area() ) || HotKeyPressEvent( Game::HotKeyEvent::TOWN_WELL_BUY_ALL ) ) {
-            const Troops & currentArmy = GetArmy();
-            if ( _recruitCastleMax( currentArmy ) ) {
-                // Update available monster count on background.
+        if ( ( le.MouseClickLeft( buttonMax.area() ) || Game::HotKeyPressEvent( Game::HotKeyEvent::TOWN_WELL_BUY_ALL ) )
+             && _recruitCastleMax( GetArmy() ) ) {
+            for (const auto & dwelling : dwellings ) {
+                _wellRedrawAvailableMonsters( dwelling.building, true, background );
+            }
+        }
+        if ( buttonPrev.isEnabled()
+             && ( le.MouseClickLeft( buttonPrev.area() )
+                  || HotKeyPressEvent( Game::HotKeyEvent::DEFAULT_LEFT )
+                  || prevTimer.isDelayPassed() ) ) {
+            return CastleDialogReturnValue::PreviousWellWindow;
+        }
+        if ( buttonNext.isEnabled()
+             && ( le.MouseClickLeft( buttonNext.area() )
+                  || HotKeyPressEvent( Game::HotKeyEvent::DEFAULT_RIGHT )
+                  || nextTimer.isDelayPassed() ) ) {
+            return CastleDialogReturnValue::NextWellWindow;
+        }
 
-                for ( const uint32_t dwellingType : castleDwellings ) {
-                    _wellRedrawAvailableMonsters( dwellingType, true, background );
+        // Dwelling button / hotkey handling.
+        const BuildingType pressedDwelling = getPressedBuildingHotkey();
+        for (const auto & dwelling : dwellings ) {
+            if ( ! isBuild( dwelling.building ) ) {
+                continue;
+            }
+
+            if ( le.MouseClickLeft( dwelling.area ) || pressedDwelling == dwelling.building ) {
+                const auto troop = Dialog::RecruitMonster( dwelling.creature, getMonstersInDwelling( dwelling.building ), true, 2 );
+                if ( RecruitMonster( troop ) ) {
+                    _wellRedrawAvailableMonsters( dwelling.building, true, background );
                 }
+                break;
+            }
+
+            if ( le.isMouseRightButtonPressedInArea( dwelling.area ) ) {
+                Dialog::DwellingInfo( dwelling.creature, getMonstersInDwelling( dwelling.building ) );
+                break;
             }
         }
 
-        for ( size_t dwellingId = 0; dwellingId < maxNumOfDwellings; ++dwellingId ) {
-            if ( _constructedBuildings & castleDwellings[dwellingId] ) {
-                if ( le.MouseClickLeft( rectMonster[dwellingId] ) || pressedHotkeyBuildingID == castleDwellings[dwellingId] ) {
-                    if ( RecruitMonster( Dialog::RecruitMonster( castleMonster[dwellingId], _dwelling[dwellingId], true, 2 ) ) ) {
-                        // Update available monster count on background.
-
-                        _wellRedrawAvailableMonsters( castleDwellings[dwellingId], true, background );
-                    }
-
-                    break;
-                }
-
-                if ( le.isMouseRightButtonPressedInArea( rectMonster[dwellingId] ) ) {
-                    Dialog::DwellingInfo( castleMonster[dwellingId], _dwelling[dwellingId] );
-
-                    break;
-                }
-            }
+        // Button info handling.
+        if ( le.isMouseRightButtonPressedInArea( buttonMax.area() ) ) {
+            fheroes2::showStandardTextMessage( _( "Max" ), _( "Hire all creatures in the town." ), Dialog::ZERO );
         }
-
-        if ( Game::validateAnimationDelay( Game::DelayType::CASTLE_UNIT_DELAY ) ) {
-            fheroes2::Copy( background, 0, 0, display, roi.x, roi.y, roi.width, roi.height );
-
-            _wellRedrawMonsterAnimation( roi, monsterAnimInfo );
-
-            buttonMax.draw();
-            buttonExit.draw();
-            display.render( roi );
+        if ( le.isMouseRightButtonPressedInArea( buttonPrev.area() ) ) {
+            fheroes2::showStandardTextMessage( _( "Previous Castle" ), _( "View the previous castle's available creatures." ), Dialog::ZERO );
         }
-
+        if ( le.isMouseRightButtonPressedInArea( buttonNext.area() ) ) {
+            fheroes2::showStandardTextMessage( _( "Next Castle" ), _( "View the next castle's available creatures." ), Dialog::ZERO );
+        }
         if ( le.isMouseRightButtonPressedInArea( buttonExit.area() ) ) {
             fheroes2::showStandardTextMessage( _( "Exit" ), _( "Exit this menu." ), Dialog::ZERO );
         }
 
-        if ( le.isMouseRightButtonPressedInArea( buttonMax.area() ) ) {
-            fheroes2::showStandardTextMessage( _( "Max" ), _( "Hire all creatures in the town." ), Dialog::ZERO );
+        // Render after all events handled.
+        if ( Game::validateAnimationDelay( Game::DelayType::CASTLE_UNIT_DELAY ) ) {
+            renderFrame();
         }
     }
+
+    return CastleDialogReturnValue::DoNothing;
 }
 
 void Castle::_wellRedrawAvailableMonsters( const uint32_t dwellingType, const bool restoreBackground, fheroes2::Image & background ) const
@@ -386,12 +425,13 @@ void Castle::_wellRedrawBackground( fheroes2::Image & background ) const
     // The original ICN::WELLBKG image has incorrect bottom message bar with no yellow outline. Also the original graphics did not have MAX button.
     const fheroes2::Sprite & bottomBar = Assets::getImage( ICN::SMALLBAR, 0 );
     const int32_t barHeight = bottomBar.height();
-    const int32_t exitWidth = Assets::getImage( ICN::BUTTON_GUILDWELL_EXIT, 0 ).width();
-    const int32_t buttonMaxWidth = Assets::getImage( ICN::BUTTON_WELL_MAX, 0 ).width();
+    const int32_t leftMargin = Assets::getImage ( ICN::BUTTON_WELL_MAX, 0 ).width() + Assets::getImage ( ICN::SMALLBAR, 1 ).width();
+    const int32_t rightMargin = Assets::getImage ( ICN::BUTTON_GUILDWELL_EXIT, 0 ).width() + Assets::getImage ( ICN::SMALLBAR, 3 ).width();
+
     // ICN::SMALLBAR image's first column contains all black pixels. This should not be drawn.
-    fheroes2::Copy( bottomBar, 1, 0, background, buttonMaxWidth, bottomBarOffsetY, backgroundWidth / 2 - buttonMaxWidth, barHeight );
-    fheroes2::Copy( bottomBar, bottomBar.width() - backgroundWidth / 2 + exitWidth - 1, 0, background, backgroundWidth / 2, bottomBarOffsetY,
-                    backgroundWidth / 2 - exitWidth + 1, barHeight );
+    fheroes2::Copy( bottomBar, 1, 0, background, leftMargin, bottomBarOffsetY, backgroundWidth / 2 - leftMargin, barHeight );
+    fheroes2::Copy( bottomBar, bottomBar.width() - backgroundWidth / 2 + rightMargin - 1, 0, background, backgroundWidth / 2, bottomBarOffsetY,
+                    backgroundWidth / 2 - rightMargin + 1, barHeight );
 
     // The original assets Well background has a transparent line to the right of EXIT button and it is not covered by any other image. Fill it with the black color.
     fheroes2::Fill( background, background.width() - 1, bottomBarOffsetY, 1, bottomBar.height(), static_cast<uint8_t>( 0 ) );
