@@ -215,8 +215,8 @@ public:
 
     int GetMorale() const;
     int GetLuck() const;
-    int GetMoraleModificator( std::string * strs ) const;
-    int GetLuckModificator( std::string * strs ) const;
+    int GetMoraleModifier( std::string * strs ) const;
+    int GetLuckModifier( std::string * strs ) const;
     uint32_t ActionToSirens() const;
 
     const HeroBase * GetCommander() const;

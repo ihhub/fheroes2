@@ -84,8 +84,8 @@ void HeroesIndicator::SetPos( const fheroes2::Point & pt )
 
 void LuckIndicator::Redraw()
 {
-    std::string modificators;
-    _luck = _hero->getLuckWithModifiers( &modificators );
+    std::string modifiers;
+    _luck = _hero->getLuckWithModifiers( &modifiers );
 
     _description.clear();
     _description.append( Luck::Description( _luck ) );
@@ -99,11 +99,11 @@ void LuckIndicator::Redraw()
     int32_t cx = _area.x + ( _area.width - ( sprite.width() + inter * ( count - 1 ) ) ) / 2;
     const int32_t cy = _area.y + ( _area.height - sprite.height() ) / 2;
 
-    if ( modificators.empty() ) {
+    if ( modifiers.empty() ) {
         _description.append( _( "None" ) );
     }
     else {
-        _description.append( modificators );
+        _description.append( modifiers );
     }
 
     _back.restore();
@@ -130,8 +130,8 @@ void LuckIndicator::QueueEventProcessing( const LuckIndicator & indicator )
 
 void MoraleIndicator::Redraw()
 {
-    std::string modificators;
-    _morale = _hero->getMoraleWithModifiers( &modificators );
+    std::string modifiers;
+    _morale = _hero->getMoraleWithModifiers( &modifiers );
 
     _description.clear();
     _description.append( Morale::Description( _morale ) );
@@ -139,11 +139,11 @@ void MoraleIndicator::Redraw()
     _description.append( _( "Current Morale Modifiers:" ) );
     _description.append( "\n\n" );
 
-    if ( modificators.empty() ) {
+    if ( modifiers.empty() ) {
         _description.append( _( "None" ) );
     }
     else {
-        _description.append( modificators );
+        _description.append( modifiers );
     }
 
     uint32_t spriteInx = 7;
