@@ -200,4 +200,7 @@ namespace Maps
 
     // Performs the Maelstrom close (or open - in the reverse order) animation only with the 4 central action tiles.
     void setMaelstromCloseFrame( const int32_t tileIndex, const uint32_t objectUid, const uint8_t frameNumber );
+
+    // Returns the object UID. Must be used only for temporary animation purpose.
+    uint32_t placeTemporaryMaelstromActionObject( const int32_t mainActiveTileIndex );
 }

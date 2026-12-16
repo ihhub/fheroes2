@@ -2429,4 +2429,37 @@ namespace Maps
             updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount * 3 );
         }
     }
+
+    uint32_t placeTemporaryMaelstromActionObject( const int32_t mainActiveTileIndex )
+    {
+        const std::vector<ObjectInfo> & group = getObjectsByGroup( ObjectGroup::ADVENTURE_WATER );
+
+        auto iter = std::find_if( group.cbegin(), group.cend(), []( const ObjectInfo & info ) { return info.objectType == MP2::OBJ_MAELSTROM; } );
+        assert( iter != group.cend() );
+
+        const fheroes2::Point mainPos = GetPoint( mainActiveTileIndex );
+
+        const uint32_t uid = getNewObjectUID();
+
+        for ( const auto & partInfo : iter->groundLevelParts ) {
+            if ( partInfo.objectType != MP2::OBJ_MAELSTROM ) {
+                continue;
+            }
+
+            const fheroes2::Point pos = mainPos + partInfo.tileOffset;
+            if ( !isValidAbsPoint( pos.x, pos.y ) ) {
+                continue;
+            }
+
+            Maps::Tile & currentTile = world.getTile( pos.x, pos.y );
+
+            // Set the temporary object as the main.
+            currentTile.moveMainObjectPartToGroundLevel();
+            currentTile.getMainObjectPart() = Maps::ObjectPart{ partInfo.layerType, uid, partInfo.icnType, static_cast<uint8_t>( partInfo.icnIndex ) };
+            // Push the object to the ground (bottom) object parts.
+            // currentTile.pushGroundObjectPart( Maps::ObjectPart( partInfo.layerType, uid, partInfo.icnType, static_cast<uint8_t>( partInfo.icnIndex ) ) );
+        }
+
+        return uid;
+    }
 }
