@@ -3839,7 +3839,7 @@ namespace
         Interface::AdventureMap & interface = Interface::AdventureMap::Get();
         Interface::GameArea & gameArea = interface.getGameArea();
 
-        constexpr int32_t animationFrames = 7;
+        constexpr int32_t boatMovementAnimationFrames = 5;
         uint8_t frame = 0;
 
         constexpr uint32_t waterMoveSoundsCount = 3;
@@ -3848,9 +3848,9 @@ namespace
         AudioManager::PlaySoundAsync( waterMoveSounds[soundId] );
 
         // The animation for moving the boat to the center of the Maelstrom object.
-        while ( frame < animationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+        while ( frame < boatMovementAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
-                hero.SetOffset( { movementVector.x * animationFrames, movementVector.y * animationFrames } );
+                hero.SetOffset( { movementVector.x * boatMovementAnimationFrames, movementVector.y * boatMovementAnimationFrames } );
                 break;
             }
 
@@ -3877,13 +3877,14 @@ namespace
 
         Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, false );
 
-        while ( frame <= animationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+        constexpr int32_t closeMaelstromAnimationFrames = 7;
+        while ( frame <= closeMaelstromAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
                 break;
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
-                if ( frame == animationFrames ) {
+                if ( frame == closeMaelstromAnimationFrames ) {
                     break;
                 }
 

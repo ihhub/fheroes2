@@ -2353,7 +2353,7 @@ namespace Maps
         const MP2::ObjectIcnType targetIcnType = setVisible ? MP2::OBJ_ICN_TYPE_OBJNWAT2 : MP2::OBJ_ICN_TYPE_UNKNOWN;
 
         auto resetIcnType = [objectUid, initialIcnType, targetIcnType]( Tile & tile ) {
-            Maps::ObjectPart & mainPart = tile.getMainObjectPart();
+            ObjectPart & mainPart = tile.getMainObjectPart();
             if ( mainPart._uid == objectUid && mainPart.icnType == initialIcnType ) {
                 mainPart.icnType = targetIcnType;
                 return;
