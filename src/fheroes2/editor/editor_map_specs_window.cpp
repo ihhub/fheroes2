@@ -2046,10 +2046,36 @@ namespace Editor
 
         const bool isDefaultScreenSize = display.isDefaultSize();
 
-        fheroes2::StandardWindow background( fheroes2::Display::DEFAULT_WIDTH, fheroes2::Display::DEFAULT_HEIGHT, !isDefaultScreenSize );
-        const fheroes2::Rect activeArea( background.activeArea() );
-
         const bool isEvilInterface = Settings::Get().isEvilInterfaceEnabled();
+
+        const int buttonCancelIcn = isEvilInterface ? ICN::BUTTON_SMALL_CANCEL_EVIL : ICN::BUTTON_SMALL_CANCEL_GOOD;
+        const int buttonOkIcn = isEvilInterface ? ICN::BUTTON_SMALL_OKAY_EVIL : ICN::BUTTON_SMALL_OKAY_GOOD;
+
+        const char * rumorsText = fheroes2::getSupportedText( gettext_noop( "RUMORS" ), fheroes2::FontType::buttonReleasedWhite() );
+        const char * eventsText = fheroes2::getSupportedText( gettext_noop( "EVENTS" ), fheroes2::FontType::buttonReleasedWhite() );
+        const char * languageText = fheroes2::getSupportedText( gettext_noop( "LANGUAGE" ), fheroes2::FontType::buttonReleasedWhite() );
+
+        const int emptyButtonIcn = isEvilInterface ? ICN::EMPTY_EVIL_BUTTON : ICN::EMPTY_GOOD_BUTTON;
+        const int buttonBackgroundIcn = isEvilInterface ? ICN::STONEBAK_EVIL : ICN::STONEBAK;
+        const auto getTextAdaptedButtonWidth = [emptyButtonIcn, buttonBackgroundIcn]( const char * buttonText ) {
+            fheroes2::Sprite released;
+            fheroes2::Sprite pressed;
+            fheroes2::getTextAdaptedSprite( released, pressed, buttonText, emptyButtonIcn, buttonBackgroundIcn );
+            return released.width();
+        };
+
+        constexpr int32_t buttonHorizontalMargin = 20;
+        constexpr int32_t buttonGap = 10;
+
+        const std::vector<int32_t> buttonWidths{ getTextAdaptedButtonWidth( rumorsText ), getTextAdaptedButtonWidth( eventsText ),
+                                                 getTextAdaptedButtonWidth( languageText ), Assets::getImage( buttonOkIcn, 0 ).width(),
+                                                 Assets::getImage( buttonCancelIcn, 0 ).width() };
+        const int32_t buttonRowWidth = std::accumulate( buttonWidths.begin(), buttonWidths.end(), int32_t{ 0 } ) + 2 * buttonHorizontalMargin
+                                       + static_cast<int32_t>( buttonWidths.size() - 1 ) * buttonGap;
+        const int32_t dialogWidth = std::clamp<int32_t>( buttonRowWidth, fheroes2::Display::DEFAULT_WIDTH, display.width() );
+
+        fheroes2::StandardWindow background( dialogWidth, fheroes2::Display::DEFAULT_HEIGHT, !isDefaultScreenSize );
+        const fheroes2::Rect activeArea( background.activeArea() );
 
         if ( isDefaultScreenSize ) {
             const fheroes2::Sprite & backgroundImage = Assets::getImage( isEvilInterface ? ICN::STONEBAK_EVIL : ICN::STONEBAK, 0 );
@@ -2209,30 +2235,27 @@ namespace Editor
 
         // Buttons.
         fheroes2::Button buttonCancel;
-        const int buttonCancelIcn = isEvilInterface ? ICN::BUTTON_SMALL_CANCEL_EVIL : ICN::BUTTON_SMALL_CANCEL_GOOD;
-        background.renderButton( buttonCancel, buttonCancelIcn, 0, 1, { 20, 6 }, fheroes2::StandardWindow::Padding::BOTTOM_RIGHT );
+        background.renderButton( buttonCancel, buttonCancelIcn, 0, 1, { buttonHorizontalMargin, 6 }, fheroes2::StandardWindow::Padding::BOTTOM_RIGHT );
 
         fheroes2::Button buttonOk;
-        const int buttonOkIcn = isEvilInterface ? ICN::BUTTON_SMALL_OKAY_EVIL : ICN::BUTTON_SMALL_OKAY_GOOD;
-        background.renderButton( buttonOk, buttonOkIcn, 0, 1, { 20 + buttonCancel.area().width + 10, 6 }, fheroes2::StandardWindow::Padding::BOTTOM_RIGHT );
+        background.renderButton( buttonOk, buttonOkIcn, 0, 1, { buttonHorizontalMargin + buttonCancel.area().width + buttonGap, 6 },
+                                 fheroes2::StandardWindow::Padding::BOTTOM_RIGHT );
 
         fheroes2::ButtonSprite buttonRumors;
-        const char * translatedText = fheroes2::getSupportedText( gettext_noop( "RUMORS" ), fheroes2::FontType::buttonReleasedWhite() );
-        background.renderTextAdaptedButtonSprite( buttonRumors, translatedText, { 20, 6 }, fheroes2::StandardWindow::Padding::BOTTOM_LEFT );
+        background.renderTextAdaptedButtonSprite( buttonRumors, rumorsText, { buttonHorizontalMargin, 6 }, fheroes2::StandardWindow::Padding::BOTTOM_LEFT );
 
         fheroes2::ButtonSprite buttonEvents;
-        translatedText = fheroes2::getSupportedText( gettext_noop( "EVENTS" ), fheroes2::FontType::buttonReleasedWhite() );
-        background.renderTextAdaptedButtonSprite( buttonEvents, translatedText, { 20 + buttonRumors.area().width + 10, 6 },
+        background.renderTextAdaptedButtonSprite( buttonEvents, eventsText, { buttonHorizontalMargin + buttonRumors.area().width + buttonGap, 6 },
                                                   fheroes2::StandardWindow::Padding::BOTTOM_LEFT );
 
         fheroes2::ButtonSprite buttonLanguage;
-        translatedText = fheroes2::getSupportedText( gettext_noop( "LANGUAGE" ), fheroes2::FontType::buttonReleasedWhite() );
-        background.renderTextAdaptedButtonSprite( buttonLanguage, translatedText, { 20 + buttonRumors.area().width + buttonEvents.area().width + 2 * 10, 6 },
+        background.renderTextAdaptedButtonSprite( buttonLanguage, languageText,
+                                                  { buttonHorizontalMargin + buttonRumors.area().width + buttonEvents.area().width + 2 * buttonGap, 6 },
                                                   fheroes2::StandardWindow::Padding::BOTTOM_LEFT );
 
         fheroes2::ButtonSprite buttonAbout;
-        translatedText = fheroes2::getSupportedText( gettext_noop( "map|ABOUT" ), fheroes2::FontType::buttonReleasedWhite() );
-        background.renderTextAdaptedButtonSprite( buttonAbout, translatedText, { 21, 12 }, fheroes2::StandardWindow::Padding::TOP_RIGHT );
+        const char * aboutText = fheroes2::getSupportedText( gettext_noop( "map|ABOUT" ), fheroes2::FontType::buttonReleasedWhite() );
+        background.renderTextAdaptedButtonSprite( buttonAbout, aboutText, { 21, 12 }, fheroes2::StandardWindow::Padding::TOP_RIGHT );
 
         auto renderMapName = [&text, &mapFormat, &display, &scenarioBox, &mapNameRoi, &scenarioBoxRoi]() {
             text.set( mapFormat.name, fheroes2::FontType::normalWhite(), mapFormat.mainLanguage );
