@@ -192,5 +192,12 @@ namespace Maps
     // Returns the UID of the object type in the tile. If there is no such object the function returns 0.
     uint32_t getObjectUid( const Tile & tile, const MP2::MapObjectType objectType );
 
+    // Set visibility of the left and right non-action Maelstrom tiles. Use to perform animation only with the action tiles.
+    void setMaelstromNonActionTilesVisibility( const int32_t mainActiveTileIndex, const uint32_t objectUid, const bool setVisible );
+
+    // Restore the original sprite indices for the 4 central action tiles.
+    void restoreMaelstromActionTiles( const int32_t mainActiveTileIndex, const uint32_t objectUid );
+
+    // Performs the Maelstrom close (or open - in the reverse order) animation only with the 4 central action tiles.
     void setMaelstromCloseFrame( const int32_t tileIndex, const uint32_t objectUid, const uint8_t frameNumber );
 }

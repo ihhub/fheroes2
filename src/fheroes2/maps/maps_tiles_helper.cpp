@@ -332,6 +332,20 @@ namespace
 
         return true;
     }
+
+    void updateObjectIcnIndex( Maps::Tile & tile, const uint32_t objectUid, const uint8_t indexOffset )
+    {
+        if ( tile.getMainObjectPart()._uid == objectUid ) {
+            tile.getMainObjectPart().icnIndex = indexOffset;
+            return;
+        }
+        for ( auto & part : tile.getGroundObjectParts() ) {
+            if ( part._uid == objectUid ) {
+                part.icnIndex = indexOffset;
+                return;
+            }
+        }
+    }
 }
 
 namespace Maps
@@ -2332,7 +2346,58 @@ namespace Maps
         return 0;
     }
 
-    void setMaelstromCloseFrame( const int32_t tileIndex, const uint32_t objectUid, const uint8_t frameNumber )
+    void setMaelstromNonActionTilesVisibility( const int32_t mainActiveTileIndex, const uint32_t objectUid, const bool setVisible )
+    {
+        // Set the non-action tiles invisible by changing icnType to MP2::OBJ_ICN_TYPE_UNKNOWN.
+        const MP2::ObjectIcnType initialIcnType = setVisible ? MP2::OBJ_ICN_TYPE_UNKNOWN : MP2::OBJ_ICN_TYPE_OBJNWAT2;
+        const MP2::ObjectIcnType targetIcnType = setVisible ? MP2::OBJ_ICN_TYPE_OBJNWAT2 : MP2::OBJ_ICN_TYPE_UNKNOWN;
+
+        auto resetIcnType = [objectUid, initialIcnType, targetIcnType]( Tile & tile ) {
+            Maps::ObjectPart & mainPart = tile.getMainObjectPart();
+            if ( mainPart._uid == objectUid && mainPart.icnType == initialIcnType ) {
+                mainPart.icnType = targetIcnType;
+                return;
+            }
+            for ( auto & part : tile.getGroundObjectParts() ) {
+                if ( part._uid == objectUid && part.icnType == initialIcnType ) {
+                    part.icnType = targetIcnType;
+                    return;
+                }
+            }
+        };
+
+        if ( isValidDirection( mainActiveTileIndex, Direction::LEFT ) ) {
+            resetIcnType( world.getTile( mainActiveTileIndex - 1 ) );
+            if ( isValidDirection( mainActiveTileIndex - 1, Direction::TOP ) ) {
+                resetIcnType( world.getTile( mainActiveTileIndex - 1 - world.w() ) );
+            }
+        }
+        if ( ( mainActiveTileIndex % world.w() ) + 2 < world.w() ) {
+            resetIcnType( world.getTile( mainActiveTileIndex + 2 ) );
+            if ( isValidDirection( mainActiveTileIndex - 1, Direction::TOP ) ) {
+                resetIcnType( world.getTile( mainActiveTileIndex + 2 - world.w() ) );
+            }
+        }
+    }
+
+    void restoreMaelstromActionTiles( const int32_t mainActiveTileIndex, const uint32_t objectUid )
+    {
+        // Update the top row.
+        if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
+            const int32_t topLeftIndex = mainActiveTileIndex - world.w();
+            updateObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, 37 );
+            if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
+                updateObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, 50 );
+            }
+        }
+        // Update the bottom row.
+        updateObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, 89 );
+        if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
+            updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, 102 );
+        }
+    }
+
+    void setMaelstromCloseFrame( const int32_t mainActiveTileIndex, const uint32_t objectUid, const uint8_t frameNumber )
     {
         constexpr uint8_t maelstromCloseImagesOffest = 128;
         constexpr uint8_t maelstromCloseAnimationCount = 7;
@@ -2342,79 +2407,26 @@ namespace Maps
             return;
         }
 
-        // Find the top-left tile.
-        // The "Maelstrom" object consists of 4 non-action (MP2::OBJ_NON_ACTION_MAELSTROM) and 4 action tiles (MP2::OBJ_MAELSTROM)
+        // The "Maelstrom" object consists of 4 non-action: N - MP2::OBJ_NON_ACTION_MAELSTROM
+        // and 4 action tiles: A and M (the main cation tile) -MP2::OBJ_MAELSTROM.
         //   N | A | A | N
-        //   N | A | A | N
-        // We remove the non-action ones and replace the action tiles with the close animation.
-        int32_t startIndex = tileIndex;
-        auto updateStartIndex = [&startIndex]( const int32_t direction ) {
-            while ( isValidDirection( startIndex, direction ) ) {
-                const Tile tile = world.getTile( GetDirectionIndex( startIndex, direction ) );
-                if ( tile.getMainObjectType() != MP2::OBJ_MAELSTROM ) {
-                    return;
-                }
-                startIndex = tile.GetIndex();
-            }
-        };
+        //   N | M | A | N
+        // We replace the action tiles with the close animation.
 
-        updateStartIndex( Direction::TOP );
-        updateStartIndex( Direction::LEFT );
+        const uint8_t icnIndex = maelstromCloseImagesOffest + frameNumber;
 
-        auto updateImageIndex = [frameNumber, objectUid]( Tile & tile, const uint8_t indexOffset ) {
-            if ( tile.getMainObjectPart()._uid == objectUid ) {
-                tile.getMainObjectPart().icnIndex = indexOffset + frameNumber;
-                return;
-            }
-            for ( auto & part : tile.getGroundObjectParts() ) {
-                if ( part._uid == objectUid ) {
-                    part.icnIndex = indexOffset + frameNumber;
-                    return;
-                }
-            }
-        };
-
-        if ( frameNumber == 0 ) {
-            // Set the non-action tiles invisible by changing icnType to MP2::OBJ_ICN_TYPE_UNKNOWN.
-            auto resetIcnType = [objectUid]( Tile & tile ) {
-                if ( tile.getMainObjectPart()._uid == objectUid ) {
-                    tile.getMainObjectPart().icnType = MP2::OBJ_ICN_TYPE_UNKNOWN;
-                    return;
-                }
-                for ( auto & part : tile.getGroundObjectParts() ) {
-                    if ( part._uid == objectUid ) {
-                        part.icnType = MP2::OBJ_ICN_TYPE_UNKNOWN;
-                        return;
-                    }
-                }
-            };
-
-            if ( isValidDirection( startIndex, Direction::LEFT ) ) {
-                resetIcnType( world.getTile( startIndex - 1 ) );
-                if ( isValidDirection( startIndex - 1, Direction::BOTTOM ) ) {
-                    resetIcnType( world.getTile( startIndex - 1 + world.w() ) );
-                }
-            }
-            if ( ( startIndex % world.w() ) + 2 < world.w() ) {
-                resetIcnType( world.getTile( startIndex + 2 ) );
-                if ( isValidDirection( startIndex - 1, Direction::BOTTOM ) ) {
-                    resetIcnType( world.getTile( startIndex + 2 + world.w() ) );
-                }
+        // Update the top row.
+        if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
+            const int32_t topLeftIndex = mainActiveTileIndex - world.w();
+            updateObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, icnIndex );
+            if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
+                updateObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount );
             }
         }
-
-        updateImageIndex( world.getTile( startIndex ), maelstromCloseImagesOffest + maelstromCloseAnimationCount * 0 );
-        if ( isValidDirection( startIndex, Direction::RIGHT ) ) {
-            updateImageIndex( world.getTile( startIndex + 1 ), maelstromCloseImagesOffest + maelstromCloseAnimationCount * 1 );
-        }
-        // Move to the second row;
-        if ( isValidDirection( startIndex, Direction::BOTTOM ) ) {
-            startIndex += world.w();
-
-            updateImageIndex( world.getTile( startIndex ), maelstromCloseImagesOffest + maelstromCloseAnimationCount * 2 );
-            if ( isValidDirection( startIndex, Direction::RIGHT ) ) {
-                updateImageIndex( world.getTile( startIndex + 1 ), maelstromCloseImagesOffest + maelstromCloseAnimationCount * 3 );
-            }
+        // Update the bottom row.
+        updateObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, icnIndex + maelstromCloseAnimationCount * 2 );
+        if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
+            updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount * 3 );
         }
     }
 }

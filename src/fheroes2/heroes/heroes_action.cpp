@@ -3839,7 +3839,7 @@ namespace
         Interface::AdventureMap & interface = Interface::AdventureMap::Get();
         Interface::GameArea & gameArea = interface.getGameArea();
 
-        constexpr int32_t animationFrames = 5;
+        constexpr int32_t animationFrames = 7;
         uint8_t frame = 0;
 
         constexpr uint32_t waterMoveSoundsCount = 3;
@@ -3875,19 +3875,24 @@ namespace
         frame = 0;
         const uint32_t maelstromUid = Maps::getObjectUid( tile, objectType );
 
-        while ( frame < animationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+        Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, false );
+
+        while ( frame <= animationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
                 break;
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
-                Maps::setMaelstromCloseFrame( dstIndex, maelstromUid, frame );
+                if ( frame == animationFrames ) {
+                    break;
+                }
+
+                Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
 
                 ++frame;
 
                 Game::updateAdventureMapAnimationIndex();
                 interface.redraw( Interface::REDRAW_GAMEAREA );
-
                 display.render( gameArea.GetROI() );
             }
         }
@@ -3907,17 +3912,47 @@ namespace
         // Start the battle. The battle must be started at the Maelstrom object to enable extra battlefields's background effects.
         const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
 
-        // Only now we can remove the object from the map.
-        Maps::removeObjectFromMapByUID( dstIndex, maelstromUid );
-
         // Hero' spell points and army could have changed. Update heroes icons and status area.
         interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
 
         if ( !res.isAttackerWin() ) {
-            BattleLose( hero, res, true );
+            hero.Dismiss( res.getAttackerResult() );
+
+            if ( !hero.GetKingdom().isLoss() ) {
+                const fheroes2::Point heroPosition = hero.GetCenter();
+                interface.getRadar().SetRenderArea( { heroPosition.x, heroPosition.y, 1, 1 } );
+            }
+            interface.setRedraw( Interface::REDRAW_RADAR );
+
+            // Open the Maelstrom.
+            frame = 4;
+            while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+                if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                    break;
+                }
+
+                if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                    if ( frame == 0 ) {
+                        break;
+                    }
+
+                    --frame;
+                    Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
+
+                    Game::updateAdventureMapAnimationIndex();
+                    interface.redraw( Interface::REDRAW_GAMEAREA );
+                    display.render( gameArea.GetROI() );
+                }
+            }
+
+            Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, true );
+            Maps::restoreMaelstromActionTiles( mainTileIndex, maelstromUid );
 
             return;
         }
+
+        // Only now we can remove the object from the map.
+        Maps::removeObjectFromMapByUID( mainTileIndex, maelstromUid );
 
         hero.IncreaseExperience( res.getAttackerExperience() );
 
