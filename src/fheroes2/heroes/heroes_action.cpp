@@ -4074,13 +4074,13 @@ namespace
             interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
             interface.redraw( Interface::REDRAW_RADAR );
 
-            gameArea.SetCenter( hero.GetCenter() );
-            gameArea.ShiftCenter( { movementVector.x * boatMovementAnimationFrames, movementVector.y * boatMovementAnimationFrames } );
-
             interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
             interface.setRedraw( Interface::REDRAW_GAMEAREA | Interface::REDRAW_RADAR );
 
             hero.Move2Dest( tempHeroPos );
+
+            gameArea.SetCenter( hero.GetCenter() );
+            gameArea.ShiftCenter( { movementVector.x * boatMovementAnimationFrames, movementVector.y * boatMovementAnimationFrames } );
         }
 
         maelstromUid = Maps::placeTemporaryMaelstromActionObject( mainTileIndex );
