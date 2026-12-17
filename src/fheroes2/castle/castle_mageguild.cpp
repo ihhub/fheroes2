@@ -141,8 +141,8 @@ Castle::MageGuildDialogResult Castle::_openMageGuild( const Heroes * hero ) cons
 
     // Carry held paging button state into first rendered frame. Prevents 1-frame button state flicker when paging between mage guilds.
     LocalEvent & le = LocalEvent::Get();
-    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonPrevCastle.area() ) ) buttonPrevCastle.press();
-    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonNextCastle.area() ) ) buttonNextCastle.press();
+    if ( le.isMouseLeftButtonPressedAndHeldInArea( buttonPrevCastle.area() ) ) buttonPrevCastle.press();
+    if ( le.isMouseLeftButtonPressedAndHeldInArea( buttonNextCastle.area() ) ) buttonNextCastle.press();
 
     buttonPrevCastle.draw();
     buttonNextCastle.draw();
