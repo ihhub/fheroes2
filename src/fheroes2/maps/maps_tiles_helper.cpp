@@ -2453,11 +2453,9 @@ namespace Maps
 
             Maps::Tile & currentTile = world.getTile( pos.x, pos.y );
 
-            // Set the temporary object as the main.
+            // Set the temporary object as the main and set OBJECT_LAYER to render over other possible ground layer objects.
             currentTile.moveMainObjectPartToGroundLevel();
-            currentTile.getMainObjectPart() = Maps::ObjectPart{ partInfo.layerType, uid, partInfo.icnType, static_cast<uint8_t>( partInfo.icnIndex ) };
-            // Push the object to the ground (bottom) object parts.
-            // currentTile.pushGroundObjectPart( Maps::ObjectPart( partInfo.layerType, uid, partInfo.icnType, static_cast<uint8_t>( partInfo.icnIndex ) ) );
+            currentTile.getMainObjectPart() = Maps::ObjectPart{ OBJECT_LAYER, uid, partInfo.icnType, static_cast<uint8_t>( partInfo.icnIndex ) };
         }
 
         return uid;

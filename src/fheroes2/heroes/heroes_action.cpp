@@ -3746,7 +3746,7 @@ namespace
     }
 
     // This function returns the direction to the object tiles from the given tile index.
-    int getObjectDirecton( const int32_t tileIndex, const MP2::MapObjectType objectType )
+    int getObjectDirection( const int32_t tileIndex, const MP2::MapObjectType objectType )
     {
         int32_t directions = 0;
 
@@ -3803,28 +3803,22 @@ namespace
             return;
         }
 
-        // The boat sprite movement speed in pixels by one animation frame. Used to move boat to the center of the object.
-        fheroes2::Point movementVector;
-        const int centerDirection = getObjectDirecton( dstIndex, objectType );
+        const int centerDirection = getObjectDirection( dstIndex, objectType );
+        hero.setDirection( centerDirection );
+
         // The main tile of the object (the bottom-left active tile) contains the object's metadata.
         int32_t mainTileIndex = dstIndex;
 
-        hero.setDirection( centerDirection );
-
         switch ( centerDirection ) {
         case Direction::TOP_RIGHT:
-            movementVector = { 4, -4 };
             break;
         case Direction::BOTTOM_RIGHT:
-            movementVector = { 4, 4 };
             mainTileIndex = dstIndex + world.w();
             break;
         case Direction::BOTTOM_LEFT:
-            movementVector = { -4, 4 };
             mainTileIndex = dstIndex - 1 + world.w();
             break;
         case Direction::TOP_LEFT:
-            movementVector = { -4, -4 };
             mainTileIndex = dstIndex - 1;
             break;
         default:
@@ -3833,39 +3827,45 @@ namespace
             break;
         }
 
-        const Maps::Tile & tile = world.getTile( dstIndex );
+        const Maps::Tile & tile = world.getTile( mainTileIndex );
         fheroes2::Display & display = fheroes2::Display::instance();
         LocalEvent & le = LocalEvent::Get();
         Interface::AdventureMap & interface = Interface::AdventureMap::Get();
         Interface::GameArea & gameArea = interface.getGameArea();
 
-        constexpr int32_t boatMovementAnimationFrames = 5;
-        uint8_t frame = 0;
-
         constexpr uint32_t waterMoveSoundsCount = 3;
         const std::array<int, waterMoveSoundsCount> waterMoveSounds = { M82::WSND00, M82::WSND10, M82::WSND20 };
-        const uint32_t soundId = Rand::Get( 0, waterMoveSoundsCount - 1 );
-        AudioManager::PlaySoundAsync( waterMoveSounds[soundId] );
+        AudioManager::PlaySoundAsync( waterMoveSounds[Rand::Get( 0, waterMoveSoundsCount - 1 )] );
+
+        constexpr int32_t boatMoveFrames = 4;
+        uint8_t frame = 0;
+        const int heroInitialSpriteIndex = hero.GetSpriteIndex();
 
         // The animation for moving the boat to the center of the Maelstrom object.
-        while ( frame <= boatMovementAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+        while ( frame <= boatMoveFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
-                hero.SetOffset( { movementVector.x * boatMovementAnimationFrames, movementVector.y * boatMovementAnimationFrames } );
+                hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames );
+                gameArea.SetCenter( hero.GetCenter() );
+                gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
                 break;
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) ) {
-                if ( frame == boatMovementAnimationFrames ) {
+                if ( frame == boatMoveFrames ) {
                     break;
                 }
-                hero.SetSpriteIndex( hero.GetSpriteIndex() + 1 );
-                gameArea.ShiftCenter( movementVector );
 
                 ++frame;
 
-                Game::updateAdventureMapAnimationIndex();
-                interface.redraw( Interface::REDRAW_GAMEAREA );
+                hero.SetSpriteIndex( heroInitialSpriteIndex + frame );
+                gameArea.SetCenter( hero.GetCenter() );
+                gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
 
+                if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                    Game::updateAdventureMapAnimationIndex();
+                }
+
+                interface.redraw( Interface::REDRAW_GAMEAREA );
                 display.render( gameArea.GetROI() );
             }
         }
@@ -3918,7 +3918,31 @@ namespace
         // Hero' spell points and army could have changed. Update heroes icons and status area.
         interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
 
+        auto maelstromOpenAnimation = [&]() {
+            uint8_t animationFrame = 4;
+            while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+                if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                    break;
+                }
+
+                if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                    if ( animationFrame == 0 ) {
+                        break;
+                    }
+
+                    --animationFrame;
+                    Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, animationFrame );
+
+                    Game::updateAdventureMapAnimationIndex();
+                    interface.redraw( Interface::REDRAW_GAMEAREA );
+                    display.render( gameArea.GetROI() );
+                }
+            }
+        };
+
         if ( !res.isAttackerWin() ) {
+            hero.resetHeroSprite();
+
             hero.Dismiss( res.getAttackerResult() );
 
             if ( !hero.GetKingdom().isLoss() ) {
@@ -3928,30 +3952,10 @@ namespace
             interface.setRedraw( Interface::REDRAW_RADAR );
 
             // Open the Maelstrom.
-            frame = 4;
-            while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
-                if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
-                    break;
-                }
-
-                if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
-                    if ( frame == 0 ) {
-                        break;
-                    }
-
-                    --frame;
-                    Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
-
-                    Game::updateAdventureMapAnimationIndex();
-                    interface.redraw( Interface::REDRAW_GAMEAREA );
-                    display.render( gameArea.GetROI() );
-                }
-            }
+            maelstromOpenAnimation();
 
             Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, true );
             Maps::restoreMaelstromActionTiles( mainTileIndex, maelstromUid );
-
-            hero.resetHeroSprite();
 
             return;
         }
@@ -4036,108 +4040,92 @@ namespace
         static_assert( minDistanceFromLand > 1, "There should be a place for the maelstrom object to animate hero appearance from the water." );
 
         // Find a "teleportation" point on a water that can be reached from this point and move there.
-        const int32_t newPos
-            = world.findPassableRandomWaterTileIndex( hero, minDistanceFromLand, teleportationMaxDistance == 0 ? int16_t{ 30 } : teleportationMaxDistance );
+        const int16_t maxDistance = teleportationMaxDistance <= 0 ? int16_t{ 30 } : teleportationMaxDistance;
+        const int32_t passablePoint = world.findPassableRandomWaterTileIndex( hero, minDistanceFromLand, maxDistance );
+        const int32_t finalDestIndex = Maps::isValidAbsIndex( passablePoint ) ? passablePoint : dstIndex;
 
-        if ( Maps::isValidAbsIndex( newPos ) ) {
-            // Open the Maelstrom to release the hero. Get the new object main tile index.
-            int32_t tempHeroPos = newPos;
-            switch ( centerDirection ) {
-            case Direction::TOP_RIGHT:
-                mainTileIndex = newPos - 1 + world.w();
-                tempHeroPos += -1 + world.w();
-                break;
-            case Direction::BOTTOM_RIGHT:
-                mainTileIndex = newPos - 1;
-                tempHeroPos += -1 - world.w();
-                break;
-            case Direction::BOTTOM_LEFT:
-                mainTileIndex = newPos;
-                tempHeroPos += 1 - world.w();
-                break;
-            case Direction::TOP_LEFT:
-                mainTileIndex = newPos + world.w();
-                tempHeroPos += 1 + world.w();
-                break;
-            default:
-                // This is not a valid direction for the Maelstrom.
-                assert( 0 );
-                break;
-            }
-
-            const fheroes2::Point prevPos = hero.GetCenter();
-
-            hero.Scout( newPos );
-            hero.Move2Dest( newPos );
-            hero.GetPath().Reset();
-
-            interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
-            interface.redraw( Interface::REDRAW_RADAR );
-
-            interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
-            interface.setRedraw( Interface::REDRAW_GAMEAREA | Interface::REDRAW_RADAR );
-
-            hero.Move2Dest( tempHeroPos );
-
-            gameArea.SetCenter( hero.GetCenter() );
-            gameArea.ShiftCenter( { movementVector.x * boatMovementAnimationFrames, movementVector.y * boatMovementAnimationFrames } );
+        // Open the Maelstrom to release the hero. Get the new object main tile index.
+        int32_t moveOutIndex = finalDestIndex;
+        switch ( centerDirection ) {
+        case Direction::TOP_RIGHT:
+            mainTileIndex = finalDestIndex - 1 + world.w();
+            moveOutIndex += -1 + world.w();
+            break;
+        case Direction::BOTTOM_RIGHT:
+            mainTileIndex = finalDestIndex - 1;
+            moveOutIndex += -1 - world.w();
+            break;
+        case Direction::BOTTOM_LEFT:
+            mainTileIndex = finalDestIndex;
+            moveOutIndex += 1 - world.w();
+            break;
+        case Direction::TOP_LEFT:
+            mainTileIndex = finalDestIndex + world.w();
+            moveOutIndex += 1 + world.w();
+            break;
+        default:
+            // This is not a valid direction for the Maelstrom.
+            assert( 0 );
+            break;
         }
+
+        const fheroes2::Point prevPos = hero.GetCenter();
+
+        // Place hero to the final point to scout and update radar.
+        hero.Scout( finalDestIndex );
+        hero.Move2Dest( finalDestIndex );
+
+        interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
+        interface.redraw( Interface::REDRAW_RADAR );
+
+        gameArea.SetCenter( hero.GetCenter() );
+        interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
+        interface.redraw( Interface::REDRAW_RADAR );
+
+        // To show the hero moving out animation we need to place hero to a diagonally opposite part of the Maelstrom.
+        hero.Move2Dest( moveOutIndex );
+        hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames );
+        gameArea.SetCenter( hero.GetCenter() );
+        gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
 
         maelstromUid = Maps::placeTemporaryMaelstromActionObject( mainTileIndex );
 
-        frame = 4;
-        while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
-            if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
-                break;
-            }
-
-            if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
-                if ( frame == 0 ) {
-                    break;
-                }
-
-                --frame;
-                Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
-
-                Game::updateAdventureMapAnimationIndex();
-                interface.redraw( Interface::REDRAW_GAMEAREA );
-                display.render( gameArea.GetROI() );
-            }
-        }
+        // Perform Maelstrom Open animation.
+        maelstromOpenAnimation();
 
         AudioManager::PlaySound( M82::KILLFADE );
         hero.FadeIn( Game::HumanHeroAnimSpeedMultiplier() );
 
-        // The animation for moving the boat out of the center of the Maelstrom object.
+        AudioManager::PlaySoundAsync( waterMoveSounds[Rand::Get( 0, waterMoveSoundsCount - 1 )] );
+
+        // The animation for moving the boat out of the center of the Maelstrom object while it is closing.
         frame = 0;
-        constexpr int32_t boatOutMovementAnimationFrames = boatMovementAnimationFrames - 2;
-        while ( frame <= boatOutMovementAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+        uint8_t boatFrame = 0;
+        while ( frame <= closeMaelstromAnimationFrames
+                && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY, Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                hero.resetHeroSprite();
+                hero.Move2Dest( finalDestIndex );
+                gameArea.SetCenter( hero.GetCenter() );
                 break;
             }
 
-            if ( Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) ) {
-                if ( frame == boatOutMovementAnimationFrames ) {
-                    break;
+            bool needRedraw = false;
+
+            if ( boatFrame <= boatMoveFrames && Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) ) {
+                ++boatFrame;
+                needRedraw = true;
+
+                if ( boatFrame <= boatMoveFrames ) {
+                    hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames + boatFrame );
+                    gameArea.SetCenter( hero.GetCenter() );
+                    gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
                 }
-                hero.SetSpriteIndex( hero.GetSpriteIndex() + 1 );
-                gameArea.ShiftCenter( movementVector );
-
-                ++frame;
-
-                Game::updateAdventureMapAnimationIndex();
-                interface.redraw( Interface::REDRAW_GAMEAREA );
-
-                display.render( gameArea.GetROI() );
-            }
-        }
-        hero.resetHeroSprite();
-        hero.Move2Dest( newPos );
-
-        frame = 0;
-        while ( frame <= closeMaelstromAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
-            if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
-                break;
+                else {
+                    hero.resetHeroSprite();
+                    hero.Move2Dest( finalDestIndex );
+                    gameArea.SetCenter( hero.GetCenter() );
+                }
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
@@ -4146,17 +4134,23 @@ namespace
                 }
 
                 Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
-
                 ++frame;
 
                 Game::updateAdventureMapAnimationIndex();
+
+                needRedraw = true;
+            }
+
+            if ( needRedraw ) {
                 interface.redraw( Interface::REDRAW_GAMEAREA );
                 display.render( gameArea.GetROI() );
             }
         }
 
+        // Remove temporary Maelstrom.
         Maps::removeObjectFromMapByUID( mainTileIndex, maelstromUid );
 
+        hero.GetPath().Reset();
         hero.ShowPath( true );
     }
 }
