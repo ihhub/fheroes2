@@ -906,16 +906,17 @@ namespace Dialog
 
         const fheroes2::Rect & area = _window->activeArea();
 
-        int32_t listOffsetY = 0;
-
         fheroes2::Text text( std::move( title ), fheroes2::FontType::normalYellow() );
-        text.draw( area.x + ( area.width - text.width() ) / 2, area.y + 10, display );
+        const int32_t titleMaxWidth = area.width - 20;
+        text.draw( area.x + 10, area.y + 10, titleMaxWidth, display );
+
+        int32_t listOffsetY = text.height( titleMaxWidth ) - text.height();
 
         // The additional text under the title.
         if ( !description.empty() ) {
             text.set( std::move( description ), fheroes2::FontType::normalWhite() );
-            text.draw( area.x + ( area.width - text.width() ) / 2, area.y + 30, display );
-            listOffsetY = text.height() + 3;
+            text.draw( area.x + ( area.width - text.width() ) / 2, area.y + 30 + listOffsetY, display );
+            listOffsetY += text.height() + 3;
         }
 
         const fheroes2::Rect listRoi( area.x + 10, area.y + 30 + listOffsetY, area.width - 40, area.height - 70 - listOffsetY );
