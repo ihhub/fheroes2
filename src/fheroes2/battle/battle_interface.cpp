@@ -2920,7 +2920,7 @@ void Battle::Interface::_redrawHighObjects( const int32_t cellId )
     const fheroes2::Rect & pt = cell->GetPos();
 
     if ( _applyUnderwaterEffect ) {
-        fheroes2::ApplyPalette( objectSprite, 0, 0, _battleGround, pt.x + pt.width / 2 + objectSprite.x(), pt.y + pt.height + objectSprite.y() + cellYOffset,
+        fheroes2::ApplyPalette( objectSprite, 0, 0, _mainSurface, pt.x + pt.width / 2 + objectSprite.x(), pt.y + pt.height + objectSprite.y() + cellYOffset,
                                 objectSprite.width(), objectSprite.height(), PAL::GetPalette( PAL::PaletteType::BLUISH ) );
     }
     else {
