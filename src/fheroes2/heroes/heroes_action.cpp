@@ -4002,21 +4002,23 @@ namespace
             StringReplace( text, "%{monsters}", troop.GetMultiName() );
             StringReplace( text, "%{artifact}", artifact.GetName() );
 
+            fheroes2::showStandardTextMessage( MP2::StringObject( objectType ), std::move( text ), Dialog::OK );
+
             if ( monsterUi != nullptr ) {
                 if ( artifactUi != nullptr ) {
-                    text += _(
+                    text = _(
                         "You may compel them to remain in your service, claim the artifact, or set them free without asking anything in return, earning %{value} experience instead." );
                 }
                 else {
-                    text += _(
+                    text = _(
                         "You may compel them to remain in your service or set them free, asking nothing in return but gaining %{value} experience. Alas, you have no room for the artifact." );
                 }
             }
             else if ( artifactUi != nullptr ) {
-                text += _( "You may claim the artifact or set them free, asking nothing in return but gaining %{value} experience." );
+                text = _( "You may claim the artifact or set them free, asking nothing in return but gaining %{value} experience." );
             }
             else {
-                text += _( "You have no choice but to set them free, gaining %{value} experience for your kindness." );
+                text = _( "You have no choice but to set them free, gaining %{value} experience for your kindness." );
             }
 
             StringReplace( text, "%{value}", experienceValue );
