@@ -105,7 +105,7 @@ jobs:
             FHEROES2_WITH_TSAN: ON
         - name: macOS SDL2
           on: [ 'pull_request', 'push' ]
-          os: macos-15-intel
+          os: macos-26-intel
           arch: x86_64
           dependencies: sdl2 sdl2_mixer sdl2_image
           env:
