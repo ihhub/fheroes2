@@ -3846,6 +3846,11 @@ namespace
         addArtifactObject( Artifact::MAGIC_BOOK, MP2::OBJ_ARTIFACT, Artifact::ARTIFACT_COUNT * 2 - 1 );
 
         for ( uint32_t artifactId = Artifact::SPELL_SCROLL; artifactId < Artifact::ARTIFACT_COUNT; ++artifactId ) {
+            // Exclude all Resurrection artifacts here. They should be added after Ultimate artifacts.
+            if ( Artifact( artifactId ).Level() == Artifact::ART_TYPE_RESURRECTION ) {
+                continue;
+            }
+
             addArtifactObject( artifactId, MP2::OBJ_ARTIFACT, artifactId * 2U - 1U );
         }
 
@@ -3862,6 +3867,8 @@ namespace
 
             objects.emplace_back( std::move( object ) );
         }
+
+        // TODO: add Resurrection artifacts here.
     }
 
     void populateAdventureDwellings( std::vector<Maps::ObjectInfo> & objects )
