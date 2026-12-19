@@ -3969,71 +3969,119 @@ namespace
         const Troop troop( monsterType, monsterCount );
         const Artifact artifact( Artifact::STEAMING_SCROLL );
         const uint32_t experienceValue = 500 * monsterCount;
-        std::vector<const fheroes2::DialogElement *> selectionElements;
 
-        const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
-        selectionElements.push_back( &experienceUi );
-        const size_t experiencePosition = 0;
+        const bool canGrabArtifact{ !hero.IsFullBagArtifacts() };
+        const bool canMonstersJoin{ hero.GetArmy().CanJoinTroop( troop ) };
 
-        std::unique_ptr<fheroes2::ArtifactDialogElement> artifactUi;
-        size_t artifactPosition = 0;
-        if ( !hero.IsFullBagArtifacts() ) {
-            artifactUi = std::make_unique<fheroes2::ArtifactDialogElement>( artifact );
-            artifactPosition = selectionElements.size();
-            selectionElements.push_back( artifactUi.get() );
-        }
+        enum class Reward
+        {
+            EXPERIENCE,
+            ARTIFACT,
+            MONSTERS
+        };
 
-        std::unique_ptr<fheroes2::TroopDialogElement> monsterUi;
-        size_t monsterPosition = 0;
-        if ( hero.GetArmy().CanJoinTroop( troop ) ) {
-            monsterUi = std::make_unique<fheroes2::TroopDialogElement>( troop, troop.GetCount() );
-            monsterPosition = selectionElements.size();
-            selectionElements.push_back( monsterUi.get() );
-        }
-
-        size_t selected = 0;
+        Reward reward = Reward::EXPERIENCE;
 
         {
             const MusicalEffectPlayer musicalEffectPlayer;
             AudioManager::PlaySound( M82::EXPERNCE );
 
-            std::string text = _(
-                "As your ship glides through the murky depths, you spot a group of drowned %{monsters} clinging to its hull. You pull them to safety, and in gratitude for their newfound freedom, they offer you %{artifact}.\n" );
-            StringReplace( text, "%{monsters}", troop.GetMultiName() );
-            StringReplace( text, "%{artifact}", artifact.GetName() );
+            if ( canGrabArtifact && canMonstersJoin ) {
+                // Choose between an artifact or monsters.
+                std::string text = _( "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures or grab the artifact?" );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+                StringReplace( text, "%{artifact}", artifact.GetName() );
 
-            fheroes2::showStandardTextMessage( MP2::StringObject( objectType ), std::move( text ), Dialog::OK );
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
 
-            if ( monsterUi != nullptr ) {
-                if ( artifactUi != nullptr ) {
-                    text = _(
-                        "You may compel them to remain in your service, claim the artifact, or set them free without asking anything in return, earning %{value} experience instead." );
+                const fheroes2::TroopDialogElement monsterUi( troop, troop.GetCount() );
+                const fheroes2::ArtifactDialogElement artifactUi( artifact );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &monsterUi );
+                selectionElements.emplace_back( &artifactUi );
+
+                if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
+                    reward = Reward::MONSTERS;
                 }
                 else {
-                    text = _(
-                        "You may compel them to remain in your service or set them free, asking nothing in return but gaining %{value} experience. Alas, you have no room for the artifact." );
+                    reward = Reward::ARTIFACT;
                 }
             }
-            else if ( artifactUi != nullptr ) {
-                text = _( "You may claim the artifact or set them free, asking nothing in return but gaining %{value} experience." );
+            else if ( !canGrabArtifact && canMonstersJoin ) {
+                // No space for an artifact but monsters can join the army.
+                std::string text = _( "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. In the nick of time, you rescue the creatures." );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+
+                text += '\n';
+                text += _( "You may make the creatures join your army as repayment for saving them, or grant them freedom in exchange for experience." );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::TroopDialogElement monsterUi( troop, troop.GetCount() );
+                const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &monsterUi );
+                selectionElements.emplace_back( &experienceUi );
+
+                if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
+                    reward = Reward::MONSTERS;
+                }
+                else {
+                    reward = Reward::EXPERIENCE;
+                }
+            }
+            else if ( canGrabArtifact && !canMonstersJoin ) {
+                // Choose between an artifact or monsters.
+                std::string text = _( "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures and be rewarded with %{value} experience or grab the artifact?" );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+                StringReplace( text, "%{artifact}", artifact.GetName() );
+                StringReplace( text, "%{value}", experienceValue );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+                const fheroes2::ArtifactDialogElement artifactUi( artifact );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &experienceUi );
+                selectionElements.emplace_back( &artifactUi );
+
+                if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
+                    reward = Reward::EXPERIENCE;
+                }
+                else {
+                    reward = Reward::ARTIFACT;
+                }
             }
             else {
-                text = _( "You have no choice but to set them free, gaining %{value} experience for your kindness." );
+                // No monsters can join the army and no space for an artifact.
+                std::string text = _( "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. In the nick of time, you rescue the creatures." );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+
+                text += '\n';
+                text += _( "For this noble act you gain %{value} experience." );
+                StringReplace( text, "%{value}", experienceValue );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &experienceUi );
+
+                fheroes2::showMessage( header, body, Dialog::OK, selectionElements );
             }
-
-            StringReplace( text, "%{value}", experienceValue );
-
-            const fheroes2::Text body( std::move( text ), fheroes2::FontType::normalWhite() );
-            selected = fheroes2::showSelectionMessage( header, body, selectionElements );
         }
 
-        if ( selected == experiencePosition ) {
+        if ( reward == Reward::EXPERIENCE ) {
             hero.IncreaseExperience( experienceValue );
         }
-        else if ( artifactUi != nullptr && selected == artifactPosition ) {
+        else if ( reward == Reward::ARTIFACT ) {
+            assert( canGrabArtifact );
             hero.PickupArtifact( artifact );
         }
-        else if ( monsterUi != nullptr && selected == monsterPosition ) {
+        else {
+            assert( canMonstersJoin );
+            assert( reward == Reward::MONSTERS );
+
             hero.GetArmy().JoinTroop( troop );
             interface.setRedraw( Interface::REDRAW_STATUS );
         }
