@@ -269,7 +269,7 @@ Castle::ConstructionDialogResult Castle::_openConstructionDialog( uint32_t & dwe
             fheroes2::Copy( noHeroBackground, 0, 0, display, rect.x, rect.y, rect.width, rect.height);
         }
         std::string status;
-        bool enabled = hero && AllowBuyHero( &status );
+        bool const enabled = hero && AllowBuyHero( &status );
         if ( !enabled ) {
             const fheroes2::Sprite & spriteDeny = Assets::getImage( ICN::TOWNWIND, 12 );
             fheroes2::Blit( spriteDeny, display, rect.x + rect.width - spriteDeny.width() - 3, rect.y - spriteDeny.height() + 91 );
@@ -280,7 +280,7 @@ Castle::ConstructionDialogResult Castle::_openConstructionDialog( uint32_t & dwe
         }
         return HeroTile { hero, rect, status };
     };
-    std::array<HeroTile, 2> heroes = {
+    std::array<HeroTile, 2> const heroes = {
         makeHeroTile( GetKingdom().GetRecruits().GetHero1(), fheroes2::Rect( cur.x + 443, cur.y + 260, 102, 93 ) ),
         makeHeroTile( GetKingdom().GetRecruits().GetHero2(), fheroes2::Rect( cur.x + 443, cur.y + 363, 102, 94 ) ),
     };

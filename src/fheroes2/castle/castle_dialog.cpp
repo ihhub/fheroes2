@@ -629,8 +629,8 @@ Castle::CastleDialogReturnValue Castle::OpenDialog( const bool openConstructionW
 
                 // Skip hotkey handling for unbuilt buildings except for Well and Mage Guild
                 // Skip click handling for all unbuilt buildings
-                if ( !( hotKeyBuilding == BUILD_WELL && it->id == BUILD_WELL )
-                     && ! ( hotKeyBuilding == BUILD_MAGEGUILD && isMagicGuild )
+                if ( ( hotKeyBuilding != BUILD_WELL || it->id != BUILD_WELL )
+                     && ( hotKeyBuilding != BUILD_MAGEGUILD || !isMagicGuild )
                      && !isBuild( it->id ) ) {
                     continue;
                 }
