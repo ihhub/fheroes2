@@ -167,17 +167,9 @@ jobs:
         sudo apt-get -y install ${{ matrix.dependencies }}
     - name: Install dependencies (macOS)
       if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'macos-' ) }}
+      uses: melusina-org/setup-macports@v1
       run: |
-        PKG_URL=$(curl -s https://github.com | grep "browser_download_url.*26-Tahoe\.pkg\"" | cut -d '"' -f 4)
-        curl -LO "$PKG_URL"
-        sudo installer -pkg MacPorts-*-26-Tahoe.pkg -target /
-        echo "/opt/local/bin" >> $GITHUB_PATH
-         
-        sudo port selfupdate
-        sudo port install -N libsdl2 libsdl2_mixer libsdl2_image
-      env:
-        # Do not update outdated dependencies of installed packages
-        HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: ON
+        sudo port install -N ${{ matrix.dependencies }}
     - name: Build (Linux)
       if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'ubuntu-' ) }}
       run: |
