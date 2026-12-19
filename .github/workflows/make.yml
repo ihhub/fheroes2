@@ -166,8 +166,8 @@ jobs:
         sudo apt-get -y update
         sudo apt-get -y install ${{ matrix.dependencies }}
     - name: Install dependencies (macOS)
-      if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'macos-' ) }}
       uses: melusina-org/setup-macports@v1
+      if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'macos-' ) }}
       run: |
         sudo port install -N ${{ matrix.dependencies }}
     - name: Build (Linux)
