@@ -608,16 +608,16 @@ int32_t Maps::Tile::getTileIndependentPassability() const
         if ( ( type == MP2::OBJ_MAELSTROM ) && ( part.icnType == MP2::OBJ_ICN_TYPE_OBJNWAT2 ) ) {
             // This object consists of 4 action tiles and a hero cannot move diagonally between them.
             if ( part.icnIndex == 89 ) {
-                return DIRECTION_ALL ^ ( Direction::TOP_RIGHT | Direction::TOP | Direction::RIGHT );
+                return DIRECTION_ALL ^ DIRECTION_TOP_RIGHT_CORNER;
             }
             if ( part.icnIndex == 102 ) {
-                return DIRECTION_ALL ^ ( Direction::TOP_LEFT | Direction::TOP | Direction::LEFT );
+                return DIRECTION_ALL ^ DIRECTION_TOP_LEFT_CORNER;
             }
             if ( part.icnIndex == 37 ) {
-                return DIRECTION_ALL ^ ( Direction::BOTTOM_RIGHT | Direction::BOTTOM | Direction::RIGHT );
+                return DIRECTION_ALL ^ DIRECTION_BOTTOM_RIGHT_CORNER;
             }
             if ( part.icnIndex == 50 ) {
-                return DIRECTION_ALL ^ ( Direction::BOTTOM_LEFT | Direction::BOTTOM | Direction::LEFT );
+                return DIRECTION_ALL ^ DIRECTION_BOTTOM_LEFT_CORNER;
             }
 
             // If you are hitting this assertion then the object has invalid indecies.
