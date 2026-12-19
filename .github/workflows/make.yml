@@ -153,7 +153,7 @@ jobs:
             FHEROES2_MACOS_APP_BUNDLE: ON
     name: Make (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 150
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -172,6 +172,7 @@ jobs:
       env:
         # Do not update outdated dependencies of installed packages
         HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: ON
+        HOMEBREW_NO_AUTO_UPDATE: 1
     - name: Build (Linux)
       if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'ubuntu-' ) }}
       run: |
