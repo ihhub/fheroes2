@@ -118,7 +118,7 @@ namespace
             std::string description;
 
             if ( spellCost == 0 ) {
-                // If spell cost is 0, it means that this spell is given by a limited time use artifact.
+                // If casting cost is 0, it means that this spell is given by a limited-use artifact.
                 // We need to display the total number of uses for this artifact.
                 int32_t totalCount{ 0 };
 
