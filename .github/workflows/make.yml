@@ -146,7 +146,7 @@ jobs:
         - name: macOS SDL2 App Bundle
           on: [ 'pull_request' ]
           os: macos-latest
-          dependencies: sdl2 sdl2_mixer dylibbundler
+          dependencies: libsdl2 libsdl2_mixer libsdl2_image dylibbundler
           env:
             FHEROES2_STRICT_COMPILATION: ON
             FHEROES2_WITH_TOOLS: ON
