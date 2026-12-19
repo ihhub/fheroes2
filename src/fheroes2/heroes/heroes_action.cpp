@@ -3988,7 +3988,8 @@ namespace
 
             if ( canGrabArtifact && canMonstersJoin ) {
                 // Choose between an artifact or monsters.
-                std::string text = _( "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures or grab the artifact?" );
+                std::string text = _(
+                    "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures or grab the artifact?" );
                 StringReplace( text, "%{monsters}", troop.GetMultiName() );
                 StringReplace( text, "%{artifact}", artifact.GetName() );
 
@@ -4032,7 +4033,8 @@ namespace
             }
             else if ( canGrabArtifact && !canMonstersJoin ) {
                 // Choose between an artifact or monsters.
-                std::string text = _( "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures and be rewarded with %{value} experience or grab the artifact?" );
+                std::string text = _(
+                    "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures and be rewarded with %{value} experience or grab the artifact?" );
                 StringReplace( text, "%{monsters}", troop.GetMultiName() );
                 StringReplace( text, "%{artifact}", artifact.GetName() );
                 StringReplace( text, "%{value}", experienceValue );
