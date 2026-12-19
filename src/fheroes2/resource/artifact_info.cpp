@@ -580,7 +580,7 @@ namespace
                   {},
                   {} },
                 // Resurrection artifacts.
-                { gettext_noop( "Steaming Scroll" ), gettext_noop( "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) with no casting cost." ), gettext_noop( "You meet an old sea captain who lost his ship to the abyss. Upon hearing your tale, he gives you a scroll esconced in a cerulean tube. Brine & steam drifts out from its seaweed parchment." ), {}, {} },
+                { gettext_noop( "Steaming Scroll" ), gettext_noop( "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) with no casting cost." ), gettext_noop( "You meet an old sea captain who lost his ship to the abyss. Upon hearing your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam drifts out from its seaweed parchment." ), {}, {} },
             };
 
         assert( artifactData.size() == ( Artifact::ARTIFACT_COUNT ) );
