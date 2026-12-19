@@ -1207,9 +1207,10 @@ int32_t World::findPassableRandomWaterTileIndex( const Heroes & hero, const int3
         if ( vec_tiles[index].isWater() ) {
             const fheroes2::Point pos( index % width, index / width );
             for ( int32_t offsetY = -minDistFromLand; offsetY <= minDistFromLand; ++offsetY ) {
+                const int32_t y = pos.y + offsetY;
+
                 for ( int32_t offsetX = -minDistFromLand; offsetX <= minDistFromLand; ++offsetX ) {
                     const int32_t x = pos.x + offsetX;
-                    const int32_t y = pos.y + offsetY;
                     if ( !Maps::isValidAbsPoint( x, y ) || !vec_tiles[static_cast<size_t>( y ) * width + x].isWater() ) {
                         cached = 0;
                         return false;
