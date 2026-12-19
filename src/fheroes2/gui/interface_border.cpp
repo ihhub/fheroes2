@@ -82,10 +82,10 @@ void Interface::GameBorderRedraw( const bool viewWorldMode )
     const int32_t extraDisplayWidth = displayWidth - fheroes2::Display::DEFAULT_WIDTH;
     const int32_t extraDisplayHeight = displayHeight - fheroes2::Display::DEFAULT_HEIGHT;
 
-    const int32_t topRepeatCount = extraDisplayWidth > 0 ? extraDisplayWidth / fheroes2::tileWidthPx : 0;
+    const int32_t topRepeatCount = std::max( extraDisplayWidth / fheroes2::tileWidthPx, 0 );
     const int32_t topRepeatWidth = ( topRepeatCount + 1 ) * fheroes2::tileWidthPx;
 
-    const int32_t vertRepeatCount = extraDisplayHeight > 0 ? extraDisplayHeight / fheroes2::tileWidthPx : 0;
+    const int32_t vertRepeatCount = std::max( extraDisplayHeight / fheroes2::tileWidthPx, 0 );
     const int32_t iconsCount = vertRepeatCount > 3 ? 8 : ( vertRepeatCount < 3 ? 4 : 7 );
 
     const int32_t vertRepeatHeight = ( vertRepeatCount + 1 ) * fheroes2::tileWidthPx;
@@ -102,7 +102,7 @@ void Interface::GameBorderRedraw( const bool viewWorldMode )
     int32_t bottomRepeatCount;
     if ( isEvilInterface ) {
         bottomTileWidth = 7; // width of a single bone piece
-        bottomRepeatCount = extraDisplayWidth > 0 ? extraDisplayWidth / bottomTileWidth : 0;
+        bottomRepeatCount = std::max( extraDisplayWidth / bottomTileWidth, 0 );
     }
     else {
         bottomTileWidth = fheroes2::tileWidthPx;

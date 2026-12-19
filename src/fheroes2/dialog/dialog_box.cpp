@@ -108,7 +108,7 @@ Dialog::ResizableFrameBox::ResizableFrameBox( int width, int height, int startYP
 
     const bool evil = Settings::Get().isEvilInterfaceEnabled();
     _middleFragmentCount = ( height <= 2 * activeAreaHeight ? 0 : 1 + ( height - 2 * activeAreaHeight ) / activeAreaHeight );
-    _middleFragmentHeight = height <= 2 * activeAreaHeight ? 0 : height - 2 * activeAreaHeight;
+    _middleFragmentHeight = std::max( 0, height - 2 * activeAreaHeight );
     const int32_t height_top_bottom = topHeight( evil ) + bottomHeight( evil );
 
     area.width = width;

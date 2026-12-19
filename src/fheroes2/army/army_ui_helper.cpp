@@ -104,7 +104,7 @@ void fheroes2::drawMiniMonsters( const Troops & troops, int32_t cx, const int32_
 
         // This is the drawing of army troops in compact form in the small info window beneath resources
         if ( isCompact ) {
-            const int32_t offsetY = ( monster.height() < 37 ) ? 37 - monster.height() : 0;
+            const int32_t offsetY = std::max( 37 - monster.height(), 0 );
             int32_t offset = ( static_cast<int32_t>( chunk ) - monster.width() - text.width() ) / 2;
             if ( offset < 0 ) {
                 offset = 0;

@@ -281,8 +281,7 @@ namespace
         const fheroes2::Rect maxTextRoi{ scenarioBoxRoi.x + boxBorder, scenarioBoxRoi.y + 5, maxTextAreaWidth, 19 };
 
         const int32_t halfBoxTextAreaWidth = overallBoxTextAreaWidth / 2;
-        const int32_t rightSideAvailableTextWidth
-            = ( halfBoxTextAreaWidth > buttonSelectWidth ) ? ( halfBoxTextAreaWidth - buttonSelectWidth ) : ( buttonSelectWidth - halfBoxTextAreaWidth );
+        const int32_t rightSideAvailableTextWidth = std::abs( halfBoxTextAreaWidth - buttonSelectWidth );
 
         const fheroes2::Rect centeredTextRoi{ scenarioBoxRoi.x + boxBorder + buttonSelectWidth, scenarioBoxRoi.y + 5, 2 * rightSideAvailableTextWidth, 19 };
 

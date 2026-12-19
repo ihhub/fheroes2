@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2019 - 2025                                             *
+ *   Copyright (C) 2019 - 2026                                             *
  *                                                                         *
  *   Free Heroes2 Engine: http://sourceforge.net/projects/fheroes2         *
  *   Copyright (C) 2012 by Andrey Afletdinov <fheroes2@gmail.com>          *
@@ -302,5 +302,5 @@ uint32_t Battle::Force::calculateExperienceBasedOnLosses() const
 void Battle::Force::syncOriginalArmy() const
 {
     _applyActionToTroopsFromOriginalArmy(
-        []( Troop & troop, const Unit & unit ) { troop.SetCount( unit.GetDead() >= unit.GetMaxCount() ? 0 : unit.GetMaxCount() - unit.GetDead() ); } );
+        []( Troop & troop, const Unit & unit ) { troop.SetCount( std::max( 0, unit.GetMaxCount() - unit.GetDead() ); } );
 }

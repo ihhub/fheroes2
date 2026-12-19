@@ -592,7 +592,7 @@ namespace Maps::Random_Generator
         assert( pickCount > 0 );
 
         const size_t candidatesCount = candidates.size();
-        const size_t targetCount = ( pickCount > candidatesCount ) ? candidatesCount : pickCount;
+        const size_t targetCount = std::min( candidatesCount, pickCount);
 
         std::vector<int32_t> result;
         result.reserve( targetCount );
