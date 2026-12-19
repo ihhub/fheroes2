@@ -1201,26 +1201,25 @@ int32_t World::findPassableRandomWaterTileIndex( const Heroes & hero, const int3
     const auto isDeepWater = [this, minDistFromLand, &deepWaterCache]( const int32_t index ) {
         int8_t & cached = deepWaterCache[index];
         if ( cached != -1 ) {
-            return cached == 1;
+            return ( cached == 1 );
         }
 
-        bool deepWater = vec_tiles[index].isWater();
-        if ( deepWater ) {
+        if ( vec_tiles[index].isWater() ) {
             const fheroes2::Point pos( index % width, index / width );
-            for ( int32_t offsetY = -minDistFromLand; offsetY <= minDistFromLand && deepWater; ++offsetY ) {
+            for ( int32_t offsetY = -minDistFromLand; offsetY <= minDistFromLand; ++offsetY ) {
                 for ( int32_t offsetX = -minDistFromLand; offsetX <= minDistFromLand; ++offsetX ) {
                     const int32_t x = pos.x + offsetX;
                     const int32_t y = pos.y + offsetY;
                     if ( !Maps::isValidAbsPoint( x, y ) || !vec_tiles[static_cast<size_t>( y ) * width + x].isWater() ) {
-                        deepWater = false;
-                        break;
+                        cached = 0;
+                        return false;
                     }
                 }
             }
         }
 
-        cached = deepWater ? 1 : 0;
-        return deepWater;
+        cached = 1;
+        return true;
     };
 
     // The initial distance value of (-1) corresponds to a "not visited" tile state.
