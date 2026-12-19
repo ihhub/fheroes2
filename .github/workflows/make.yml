@@ -165,11 +165,12 @@ jobs:
       run: |
         sudo apt-get -y update
         sudo apt-get -y install ${{ matrix.dependencies }}
-    - name: Install dependencies (macOS)
+    - name: Setup MacPorts (macOS)
       uses: melusina-org/setup-macports@v1
-      if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'macos-' ) }}
-      run: |
-        sudo port install -N ${{ matrix.dependencies }}
+      if: ${{ startsWith(matrix.os, 'macos-') }}
+    - name: Install MacPorts packages
+      if: ${{ startsWith(matrix.os, 'macos-') }}
+      run: sudo port install -N ${{ matrix.dependencies }}
     - name: Build (Linux)
       if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'ubuntu-' ) }}
       run: |
