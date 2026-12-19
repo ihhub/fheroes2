@@ -23,6 +23,7 @@
 
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <set>
@@ -50,6 +51,8 @@ namespace MP2
 class Artifact
 {
 public:
+    // TODO: these aren't levels but artifact types.
+    //       Levels should be mutually exclusive while these entries are not.
     enum ArtLevel
     {
         ART_NONE = 0,
@@ -59,7 +62,8 @@ public:
         ART_LEVEL_ALL_NORMAL = ART_LEVEL_TREASURE | ART_LEVEL_MINOR | ART_LEVEL_MAJOR,
         ART_ULTIMATE = 0x08,
         ART_LOYALTY = 0x10,
-        ART_NORANDOM = 0x20
+        ART_NORANDOM = 0x20,
+        ART_TYPE_RESURRECTION = 0x40,
     };
 
     // All artifact IDs are by value 1 bigger than in the original game.
@@ -183,16 +187,13 @@ public:
         SPADE_NECROMANCY,
 
         // Resurrection artifacts.
+        STEAMING_SCROLL,
 
         // IMPORTANT! Put all new artifacts just above this line.
         ARTIFACT_COUNT
     };
 
-    Artifact( int32_t art = UNKNOWN )
-        : id( art > UNKNOWN && art < ARTIFACT_COUNT ? art : UNKNOWN )
-    {
-        // Do nothing.
-    }
+    Artifact( int32_t art = UNKNOWN );
 
     bool operator==( const Artifact & art ) const
     {
@@ -224,7 +225,7 @@ public:
     void Reset()
     {
         id = UNKNOWN;
-        ext = 0;
+        extraInfo = { 0 };
     }
 
     int Level() const;
@@ -248,14 +249,19 @@ public:
         return id;
     }
 
-    void SetSpell( const int v );
+    void SetSpell( const int spellId );
     int32_t getSpellId() const;
+
+    // Only for artifacts with a limited number of uses.
+    int32_t getUsageCount() const;
+
+    void decreaseUsageCount();
 
     const char * GetName() const;
 
     std::string GetDescription() const
     {
-        return fheroes2::getArtifactData( id ).getDescription( ext );
+        return fheroes2::getArtifactData( id ).getDescription( extraInfo[0], extraInfo[1] );
     }
 
     static int32_t Rand( ArtLevel );
@@ -267,7 +273,9 @@ private:
     friend IStreamBase & operator>>( IStreamBase & stream, Artifact & art );
 
     int32_t id;
-    int32_t ext{ 0 };
+
+    // This member is used for artifacts with dynamic configuration like Spell Scroll.
+    std::array<int32_t, 2> extraInfo{ 0 };
 };
 
 uint32_t GoldInsteadArtifact( const MP2::MapObjectType objectType );
@@ -345,6 +353,8 @@ public:
     void sortFromWorstToBest();
 
     std::string String() const;
+
+    bool hasUsageLimitedArtifacts() const;
 };
 
 class ArtifactsBar : public Interface::ItemsActionBar<Artifact>

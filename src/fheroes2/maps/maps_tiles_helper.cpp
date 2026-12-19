@@ -332,6 +332,20 @@ namespace
 
         return true;
     }
+
+    void updateObjectIcnIndex( Maps::Tile & tile, const uint32_t objectUid, const uint8_t indexOffset )
+    {
+        if ( tile.getMainObjectPart()._uid == objectUid ) {
+            tile.getMainObjectPart().icnIndex = indexOffset;
+            return;
+        }
+        for ( auto & part : tile.getGroundObjectParts() ) {
+            if ( part._uid == objectUid ) {
+                part.icnIndex = indexOffset;
+                return;
+            }
+        }
+    }
 }
 
 namespace Maps
@@ -1990,32 +2004,10 @@ namespace Maps
     {
         assert( objectType != MP2::OBJ_NONE );
 
-        // Verify that this tile indeed contains an object with given object type.
-        uint32_t objectUID = 0;
-
-        if ( getObjectTypeByIcn( tile.getMainObjectPart().icnType, tile.getMainObjectPart().icnIndex ) == objectType ) {
-            objectUID = tile.getMainObjectPart()._uid;
-        }
+        const uint32_t objectUID = getObjectUid( tile, objectType );
 
         if ( objectUID == 0 ) {
-            for ( auto iter = tile.getTopObjectParts().rbegin(); iter != tile.getTopObjectParts().rend(); ++iter ) {
-                if ( getObjectTypeByIcn( iter->icnType, iter->icnIndex ) == objectType ) {
-                    objectUID = iter->_uid;
-                    break;
-                }
-            }
-        }
-
-        if ( objectUID == 0 ) {
-            for ( auto iter = tile.getGroundObjectParts().rbegin(); iter != tile.getGroundObjectParts().rend(); ++iter ) {
-                if ( getObjectTypeByIcn( iter->icnType, iter->icnIndex ) == objectType ) {
-                    objectUID = iter->_uid;
-                    break;
-                }
-            }
-        }
-
-        if ( objectUID == 0 ) {
+            // This tile does not contain an object with given object type.
             return false;
         }
 
@@ -2329,5 +2321,143 @@ namespace Maps
         }
 
         return objectsUids;
+    }
+
+    uint32_t getObjectUid( const Tile & tile, const MP2::MapObjectType objectType )
+    {
+        assert( objectType != MP2::OBJ_NONE );
+
+        if ( getObjectTypeByIcn( tile.getMainObjectPart().icnType, tile.getMainObjectPart().icnIndex ) == objectType ) {
+            return tile.getMainObjectPart()._uid;
+        }
+
+        for ( auto iter = tile.getTopObjectParts().rbegin(); iter != tile.getTopObjectParts().rend(); ++iter ) {
+            if ( getObjectTypeByIcn( iter->icnType, iter->icnIndex ) == objectType ) {
+                return iter->_uid;
+            }
+        }
+
+        for ( auto iter = tile.getGroundObjectParts().rbegin(); iter != tile.getGroundObjectParts().rend(); ++iter ) {
+            if ( getObjectTypeByIcn( iter->icnType, iter->icnIndex ) == objectType ) {
+                return iter->_uid;
+            }
+        }
+
+        return 0;
+    }
+
+    void setMaelstromNonActionTilesVisibility( const int32_t mainActiveTileIndex, const uint32_t objectUid, const bool setVisible )
+    {
+        // Set the non-action tiles invisible by changing icnType to MP2::OBJ_ICN_TYPE_UNKNOWN.
+        const MP2::ObjectIcnType initialIcnType = setVisible ? MP2::OBJ_ICN_TYPE_UNKNOWN : MP2::OBJ_ICN_TYPE_OBJNWAT2;
+        const MP2::ObjectIcnType targetIcnType = setVisible ? MP2::OBJ_ICN_TYPE_OBJNWAT2 : MP2::OBJ_ICN_TYPE_UNKNOWN;
+
+        auto resetIcnType = [objectUid, initialIcnType, targetIcnType]( Tile & tile ) {
+            ObjectPart & mainPart = tile.getMainObjectPart();
+            if ( mainPart._uid == objectUid && mainPart.icnType == initialIcnType ) {
+                mainPart.icnType = targetIcnType;
+                return;
+            }
+            for ( auto & part : tile.getGroundObjectParts() ) {
+                if ( part._uid == objectUid && part.icnType == initialIcnType ) {
+                    part.icnType = targetIcnType;
+                    return;
+                }
+            }
+        };
+
+        if ( isValidDirection( mainActiveTileIndex, Direction::LEFT ) ) {
+            resetIcnType( world.getTile( mainActiveTileIndex - 1 ) );
+            if ( isValidDirection( mainActiveTileIndex - 1, Direction::TOP ) ) {
+                resetIcnType( world.getTile( mainActiveTileIndex - 1 - world.w() ) );
+            }
+        }
+        if ( ( mainActiveTileIndex % world.w() ) + 2 < world.w() ) {
+            resetIcnType( world.getTile( mainActiveTileIndex + 2 ) );
+            if ( isValidDirection( mainActiveTileIndex - 1, Direction::TOP ) ) {
+                resetIcnType( world.getTile( mainActiveTileIndex + 2 - world.w() ) );
+            }
+        }
+    }
+
+    void restoreMaelstromActionTiles( const int32_t mainActiveTileIndex, const uint32_t objectUid )
+    {
+        // Update the top row.
+        if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
+            const int32_t topLeftIndex = mainActiveTileIndex - world.w();
+            updateObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, 37 );
+            if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
+                updateObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, 50 );
+            }
+        }
+        // Update the bottom row.
+        updateObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, 89 );
+        if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
+            updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, 102 );
+        }
+    }
+
+    void setMaelstromCloseFrame( const int32_t mainActiveTileIndex, const uint32_t objectUid, const uint8_t frameNumber )
+    {
+        constexpr uint8_t maelstromCloseImagesOffest = 128;
+        constexpr uint8_t maelstromCloseAnimationCount = 7;
+
+        if ( frameNumber >= maelstromCloseAnimationCount ) {
+            assert( 0 );
+            return;
+        }
+
+        // The "Maelstrom" object consists of 4 non-action: N - MP2::OBJ_NON_ACTION_MAELSTROM
+        // and 4 action tiles: A and M (the main cation tile) -MP2::OBJ_MAELSTROM.
+        //   N | A | A | N
+        //   N | M | A | N
+        // We replace the action tiles with the close animation.
+
+        const uint8_t icnIndex = maelstromCloseImagesOffest + frameNumber;
+
+        // Update the top row.
+        if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
+            const int32_t topLeftIndex = mainActiveTileIndex - world.w();
+            updateObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, icnIndex );
+            if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
+                updateObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount );
+            }
+        }
+        // Update the bottom row.
+        updateObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, icnIndex + maelstromCloseAnimationCount * 2 );
+        if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
+            updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount * 3 );
+        }
+    }
+
+    uint32_t placeTemporaryMaelstromActionObject( const int32_t mainActiveTileIndex )
+    {
+        const std::vector<ObjectInfo> & group = getObjectsByGroup( ObjectGroup::ADVENTURE_WATER );
+
+        auto iter = std::find_if( group.cbegin(), group.cend(), []( const ObjectInfo & info ) { return info.objectType == MP2::OBJ_MAELSTROM; } );
+        assert( iter != group.cend() );
+
+        const fheroes2::Point mainPos = GetPoint( mainActiveTileIndex );
+
+        const uint32_t uid = getNewObjectUID();
+
+        for ( const auto & partInfo : iter->groundLevelParts ) {
+            if ( partInfo.objectType != MP2::OBJ_MAELSTROM ) {
+                continue;
+            }
+
+            const fheroes2::Point pos = mainPos + partInfo.tileOffset;
+            if ( !isValidAbsPoint( pos.x, pos.y ) ) {
+                continue;
+            }
+
+            Maps::Tile & currentTile = world.getTile( pos.x, pos.y );
+
+            // Set the temporary object as the main to render over other possible ground layer objects.
+            currentTile.moveMainObjectPartToGroundLevel();
+            currentTile.getMainObjectPart() = Maps::ObjectPart{ partInfo.layerType, uid, partInfo.icnType, static_cast<uint8_t>( partInfo.icnIndex ) };
+        }
+
+        return uid;
     }
 }

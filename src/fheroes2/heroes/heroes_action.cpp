@@ -22,6 +22,7 @@
  ***************************************************************************/
 
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
@@ -45,6 +46,7 @@
 #include "castle.h"
 #include "color.h"
 #include "dialog.h"
+#include "direction.h"
 #include "game.h"
 #include "game_assets.h"
 #include "game_auto_playtest.h"
@@ -3742,6 +3744,467 @@ namespace
             _( "You come upon a great cat, purring as it rubs against your leg. Charmed, you reach down, but it bites you and flees. At least the laughter at your misfortune lifts your troops' spirits." ),
             Dialog::OK, elementUI );
     }
+
+    // This function returns the direction to the object tiles from the given tile index.
+    int getObjectDirection( const int32_t tileIndex, const MP2::MapObjectType objectType )
+    {
+        int32_t directions = 0;
+
+        for ( const int32_t direction : Direction::allNeighboringDirections ) {
+            if ( !Maps::isValidDirection( tileIndex, direction ) ) {
+                continue;
+            }
+
+            const int32_t index = Maps::GetDirectionIndex( tileIndex, direction );
+
+            if ( world.getTile( index ).getMainObjectType() == objectType ) {
+                directions |= direction;
+            }
+        }
+
+        if ( ( directions & Direction::TOP_LEFT ) == Direction::TOP_LEFT && ( directions & Direction::TOP_RIGHT ) == Direction::TOP_RIGHT ) {
+            return Direction::TOP;
+        }
+        if ( ( directions & Direction::BOTTOM_LEFT ) == Direction::BOTTOM_LEFT && ( directions & Direction::BOTTOM_RIGHT ) == Direction::BOTTOM_RIGHT ) {
+            return Direction::BOTTOM;
+        }
+        if ( ( directions & Direction::TOP_LEFT ) == Direction::TOP_LEFT && ( directions & Direction::BOTTOM_LEFT ) == Direction::BOTTOM_LEFT ) {
+            return Direction::LEFT;
+        }
+        if ( ( directions & Direction::TOP_RIGHT ) == Direction::TOP_RIGHT && ( directions & Direction::BOTTOM_RIGHT ) == Direction::BOTTOM_RIGHT ) {
+            return Direction::RIGHT;
+        }
+        if ( ( directions & Direction::TOP_LEFT ) == Direction::TOP_LEFT ) {
+            return Direction::TOP_LEFT;
+        }
+        if ( ( directions & Direction::TOP_RIGHT ) == Direction::TOP_RIGHT ) {
+            return Direction::TOP_RIGHT;
+        }
+        if ( ( directions & Direction::BOTTOM_RIGHT ) == Direction::BOTTOM_RIGHT ) {
+            return Direction::BOTTOM_RIGHT;
+        }
+        if ( ( directions & Direction::BOTTOM_LEFT ) == Direction::BOTTOM_LEFT ) {
+            return Direction::BOTTOM_LEFT;
+        }
+
+        return Direction::CENTER;
+    }
+
+    void actionToMaelstrom( Heroes & hero, const MP2::MapObjectType objectType, int32_t dstIndex )
+    {
+        DEBUG_LOG( DBG_GAME, DBG_INFO, hero.GetName() )
+
+        const fheroes2::Text header( MP2::StringObject( objectType ), fheroes2::FontType::normalYellow() );
+        std::string message = _(
+            "The Maelstrom yawns before you, its dark waters plunging into the unknown depths. You could dive to the bottom and scout what lies beneath. You cannot see what waits below, but a cold sense of foreboding warns you that the depths are not empty.\nDo you wish to descend through it and scout what lies beneath?" );
+        const fheroes2::Text introductionMessage( std::move( message ), fheroes2::FontType::normalWhite() );
+
+        if ( fheroes2::showMessage( header, introductionMessage, Dialog::YES | Dialog::NO ) == Dialog::NO ) {
+            return;
+        }
+
+        const int centerDirection = getObjectDirection( dstIndex, objectType );
+        hero.setDirection( centerDirection );
+
+        // The main tile of the object (the bottom-left active tile) contains the object's metadata.
+        int32_t mainTileIndex = dstIndex;
+
+        switch ( centerDirection ) {
+        case Direction::TOP_RIGHT:
+            break;
+        case Direction::BOTTOM_RIGHT:
+            mainTileIndex = dstIndex + world.w();
+            break;
+        case Direction::BOTTOM_LEFT:
+            mainTileIndex = dstIndex - 1 + world.w();
+            break;
+        case Direction::TOP_LEFT:
+            mainTileIndex = dstIndex - 1;
+            break;
+        default:
+            // This is not a valid direction for the Maelstrom.
+            assert( 0 );
+            break;
+        }
+
+        const Maps::Tile & tile = world.getTile( mainTileIndex );
+        fheroes2::Display & display = fheroes2::Display::instance();
+        LocalEvent & le = LocalEvent::Get();
+        Interface::AdventureMap & interface = Interface::AdventureMap::Get();
+        Interface::GameArea & gameArea = interface.getGameArea();
+
+        constexpr uint32_t waterMoveSoundsCount = 3;
+        const std::array<int, waterMoveSoundsCount> waterMoveSounds = { M82::WSND00, M82::WSND10, M82::WSND20 };
+        AudioManager::PlaySoundAsync( waterMoveSounds[Rand::Get( 0, waterMoveSoundsCount - 1 )] );
+
+        constexpr int32_t boatMoveFrames = 4;
+        uint8_t frame = 0;
+        const int heroInitialSpriteIndex = hero.GetSpriteIndex();
+
+        // The animation for moving the boat to the center of the Maelstrom object.
+        while ( frame <= boatMoveFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+            if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames );
+                gameArea.SetCenter( hero.GetCenter() );
+                gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
+                break;
+            }
+
+            if ( Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) ) {
+                if ( frame == boatMoveFrames ) {
+                    break;
+                }
+
+                ++frame;
+
+                hero.SetSpriteIndex( heroInitialSpriteIndex + frame );
+                gameArea.SetCenter( hero.GetCenter() );
+                gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
+
+                if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                    Game::updateAdventureMapAnimationIndex();
+                }
+
+                interface.redraw( Interface::REDRAW_GAMEAREA );
+                display.render( gameArea.GetROI() );
+            }
+        }
+
+        AudioManager::PlaySound( M82::KILLFADE );
+        hero.ShowPath( false );
+        hero.FadeOut( Game::HumanHeroAnimSpeedMultiplier() );
+
+        frame = 0;
+        uint32_t maelstromUid = Maps::getObjectUid( tile, objectType );
+
+        Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, false );
+
+        constexpr int32_t closeMaelstromAnimationFrames = 7;
+        while ( frame <= closeMaelstromAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+            if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                break;
+            }
+
+            if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                if ( frame == closeMaelstromAnimationFrames ) {
+                    break;
+                }
+
+                Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
+
+                ++frame;
+
+                Game::updateAdventureMapAnimationIndex();
+                interface.redraw( Interface::REDRAW_GAMEAREA );
+                display.render( gameArea.GetROI() );
+            }
+        }
+
+        // Get monsters army for the battle before removing the object.
+        Army army( tile );
+
+        // Get object metadata before removing the object.
+        const std::array<uint32_t, 3> & metadata = world.getTile( mainTileIndex ).metadata();
+        assert( metadata[0] < INT16_MAX );
+        const auto teleportationMaxDistance = static_cast<int16_t>( metadata[0] );
+        // Get reward info.
+        const auto monsterType = static_cast<int32_t>( metadata[1] );
+        const uint32_t monsterCount = metadata[2];
+        assert( monsterType > Monster::UNKNOWN && monsterType < Monster::RANDOM_MONSTER && monsterCount > 0 );
+
+        // Start the battle. The battle must be started at the Maelstrom object to enable extra battlefields's background effects.
+        const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
+
+        // Hero' spell points and army could have changed. Update heroes icons and status area.
+        interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
+
+        auto maelstromOpenAnimation = [&]() {
+            uint8_t animationFrame = 4;
+            while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+                if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                    break;
+                }
+
+                if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                    if ( animationFrame == 0 ) {
+                        break;
+                    }
+
+                    --animationFrame;
+                    Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, animationFrame );
+
+                    Game::updateAdventureMapAnimationIndex();
+                    interface.redraw( Interface::REDRAW_GAMEAREA );
+                    display.render( gameArea.GetROI() );
+                }
+            }
+        };
+
+        if ( !res.isAttackerWin() ) {
+            hero.resetHeroSprite();
+
+            hero.Dismiss( res.getAttackerResult() );
+
+            if ( !hero.GetKingdom().isLoss() ) {
+                const fheroes2::Point heroPosition = hero.GetCenter();
+                interface.getRadar().SetRenderArea( { heroPosition.x, heroPosition.y, 1, 1 } );
+            }
+            interface.setRedraw( Interface::REDRAW_RADAR );
+
+            // Open the Maelstrom.
+            maelstromOpenAnimation();
+
+            Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, true );
+            Maps::restoreMaelstromActionTiles( mainTileIndex, maelstromUid );
+
+            return;
+        }
+
+        // Only now we can remove the object from the map.
+        Maps::removeObjectFromMapByUID( mainTileIndex, maelstromUid );
+
+        hero.IncreaseExperience( res.getAttackerExperience() );
+
+        // Give an extra reward for the battle.
+        const Troop troop( monsterType, monsterCount );
+        const Artifact artifact( Artifact::STEAMING_SCROLL );
+        const uint32_t experienceValue = 500 * monsterCount;
+
+        const bool canGrabArtifact{ !hero.IsFullBagArtifacts() };
+        const bool canMonstersJoin{ hero.GetArmy().CanJoinTroop( troop ) };
+
+        enum class Reward
+        {
+            EXPERIENCE,
+            ARTIFACT,
+            MONSTERS
+        };
+
+        Reward reward = Reward::EXPERIENCE;
+
+        {
+            const MusicalEffectPlayer musicalEffectPlayer;
+            AudioManager::PlaySound( M82::EXPERNCE );
+
+            if ( canGrabArtifact && canMonstersJoin ) {
+                // Choose between an artifact or monsters.
+                std::string text = _(
+                    "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures or grab the artifact?" );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+                StringReplace( text, "%{artifact}", artifact.GetName() );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::TroopDialogElement monsterUi( troop, troop.GetCount() );
+                const fheroes2::ArtifactDialogElement artifactUi( artifact );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &monsterUi );
+                selectionElements.emplace_back( &artifactUi );
+
+                if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
+                    reward = Reward::MONSTERS;
+                }
+                else {
+                    reward = Reward::ARTIFACT;
+                }
+            }
+            else if ( !canGrabArtifact && canMonstersJoin ) {
+                // No space for an artifact but monsters can join the army.
+                std::string text = _( "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. In the nick of time, you rescue the creatures." );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+
+                text += '\n';
+                text += _( "You may make the creatures join your army as repayment for saving them, or grant them freedom in exchange for experience." );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::TroopDialogElement monsterUi( troop, troop.GetCount() );
+                const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &monsterUi );
+                selectionElements.emplace_back( &experienceUi );
+
+                if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
+                    reward = Reward::MONSTERS;
+                }
+                else {
+                    reward = Reward::EXPERIENCE;
+                }
+            }
+            else if ( canGrabArtifact && !canMonstersJoin ) {
+                // Choose between an artifact or monsters.
+                std::string text = _(
+                    "From the ship's deck, you spot a group of %{monsters} and a %{artifact} trapped in bubbles, but you only have time for one of them before your ship resurfaces.\nWill you rescue the creatures and be rewarded with %{value} experience or grab the artifact?" );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+                StringReplace( text, "%{artifact}", artifact.GetName() );
+                StringReplace( text, "%{value}", experienceValue );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+                const fheroes2::ArtifactDialogElement artifactUi( artifact );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &experienceUi );
+                selectionElements.emplace_back( &artifactUi );
+
+                if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
+                    reward = Reward::EXPERIENCE;
+                }
+                else {
+                    reward = Reward::ARTIFACT;
+                }
+            }
+            else {
+                // No monsters can join the army and no space for an artifact.
+                std::string text = _( "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. In the nick of time, you rescue the creatures." );
+                StringReplace( text, "%{monsters}", troop.GetMultiName() );
+
+                text += '\n';
+                text += _( "For this noble act you gain %{value} experience." );
+                StringReplace( text, "%{value}", experienceValue );
+
+                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+                std::vector<const fheroes2::DialogElement *> selectionElements;
+                selectionElements.emplace_back( &experienceUi );
+
+                fheroes2::showMessage( header, body, Dialog::OK, selectionElements );
+            }
+        }
+
+        if ( reward == Reward::EXPERIENCE ) {
+            hero.IncreaseExperience( experienceValue );
+        }
+        else if ( reward == Reward::ARTIFACT ) {
+            assert( canGrabArtifact );
+            hero.PickupArtifact( artifact );
+        }
+        else {
+            assert( canMonstersJoin );
+            assert( reward == Reward::MONSTERS );
+
+            hero.GetArmy().JoinTroop( troop );
+            interface.setRedraw( Interface::REDRAW_STATUS );
+        }
+
+        constexpr int32_t minDistanceFromLand = 2;
+        static_assert( minDistanceFromLand > 1, "There should be a place for the maelstrom object to animate hero appearance from the water." );
+
+        // Find a "teleportation" point on a water that can be reached from this point and move there.
+        const int16_t maxDistance = teleportationMaxDistance <= 0 ? int16_t{ 30 } : teleportationMaxDistance;
+        const int32_t passablePoint = world.findPassableRandomWaterTileIndex( hero, minDistanceFromLand, maxDistance );
+        const int32_t finalDestIndex = Maps::isValidAbsIndex( passablePoint ) ? passablePoint : dstIndex;
+
+        // Open the Maelstrom to release the hero. Get the new object main tile index.
+        int32_t moveOutIndex = finalDestIndex;
+        switch ( centerDirection ) {
+        case Direction::TOP_RIGHT:
+            mainTileIndex = finalDestIndex - 1 + world.w();
+            moveOutIndex += -1 + world.w();
+            break;
+        case Direction::BOTTOM_RIGHT:
+            mainTileIndex = finalDestIndex - 1;
+            moveOutIndex += -1 - world.w();
+            break;
+        case Direction::BOTTOM_LEFT:
+            mainTileIndex = finalDestIndex;
+            moveOutIndex += 1 - world.w();
+            break;
+        case Direction::TOP_LEFT:
+            mainTileIndex = finalDestIndex + world.w();
+            moveOutIndex += 1 + world.w();
+            break;
+        default:
+            // This is not a valid direction for the Maelstrom.
+            assert( 0 );
+            break;
+        }
+
+        const fheroes2::Point prevPos = hero.GetCenter();
+
+        // Place hero to the final point to scout and update radar.
+        hero.Scout( finalDestIndex );
+        hero.Move2Dest( finalDestIndex );
+
+        interface.getRadar().SetRenderArea( { prevPos, { 1, 1 } } );
+        interface.redraw( Interface::REDRAW_RADAR );
+
+        gameArea.SetCenter( hero.GetCenter() );
+        interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
+        interface.redraw( Interface::REDRAW_RADAR );
+
+        // To show the hero moving out animation we need to place hero to a diagonally opposite part of the Maelstrom.
+        hero.Move2Dest( moveOutIndex );
+        hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames );
+        gameArea.SetCenter( hero.GetCenter() );
+        gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
+
+        maelstromUid = Maps::placeTemporaryMaelstromActionObject( mainTileIndex );
+
+        // Perform Maelstrom Open animation.
+        maelstromOpenAnimation();
+
+        AudioManager::PlaySound( M82::KILLFADE );
+        hero.FadeIn( Game::HumanHeroAnimSpeedMultiplier() );
+
+        AudioManager::PlaySoundAsync( waterMoveSounds[Rand::Get( 0, waterMoveSoundsCount - 1 )] );
+
+        // The animation for moving the boat out of the center of the Maelstrom object while it is closing.
+        frame = 0;
+        uint8_t boatFrame = 0;
+        while ( frame <= closeMaelstromAnimationFrames
+                && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY, Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+            if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
+                hero.resetHeroSprite();
+                hero.Move2Dest( finalDestIndex );
+                gameArea.SetCenter( hero.GetCenter() );
+                break;
+            }
+
+            bool needRedraw = false;
+
+            if ( Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) && boatFrame <= boatMoveFrames ) {
+                ++boatFrame;
+                needRedraw = true;
+
+                if ( boatFrame <= boatMoveFrames ) {
+                    hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames + boatFrame );
+                    gameArea.SetCenter( hero.GetCenter() );
+                    gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
+                }
+                else {
+                    hero.resetHeroSprite();
+                    hero.Move2Dest( finalDestIndex );
+                    gameArea.SetCenter( hero.GetCenter() );
+                }
+            }
+
+            if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
+                if ( frame == closeMaelstromAnimationFrames ) {
+                    break;
+                }
+
+                Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
+                ++frame;
+
+                Game::updateAdventureMapAnimationIndex();
+
+                needRedraw = true;
+            }
+
+            if ( needRedraw ) {
+                interface.redraw( Interface::REDRAW_GAMEAREA );
+                display.render( gameArea.GetROI() );
+            }
+        }
+
+        // Remove temporary Maelstrom.
+        Maps::removeObjectFromMapByUID( mainTileIndex, maelstromUid );
+
+        hero.GetPath().Reset();
+        hero.ShowPath( true );
+    }
 }
 
 void Heroes::ScoutRadar() const
@@ -3955,6 +4418,10 @@ void Heroes::Action( const int tileIndex )
 
     case MP2::OBJ_DAEMON_CAVE:
         ActionToDaemonCave( *this, objectType, tileIndex );
+        break;
+
+    case MP2::OBJ_MAELSTROM:
+        actionToMaelstrom( *this, objectType, tileIndex );
         break;
 
     case MP2::OBJ_STONE_LITHS:
