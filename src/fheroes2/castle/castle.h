@@ -145,6 +145,8 @@ public:
         PreviousConstructionWindow, // Open construction dialog of the previous castle.
         NextMageGuildWindow, // Open Mage Guild dialog of the next castle.
         PreviousMageGuildWindow, // Open Mage Guild dialog of the previous castle.
+        NextWellWindow, // Open Well dialog of the next castle.
+        PreviousWellWindow, // Open Well dialog of the previous castle.
     };
 
     Castle() = default;
@@ -291,7 +293,7 @@ public:
     // Draw image castle to position.
     void DrawImageCastle( const fheroes2::Point & pt ) const;
 
-    CastleDialogReturnValue OpenDialog( const bool openConstructionWindow, const bool openMageGuildWindow, const bool fade, const bool renderBackgroundDialog );
+    CastleDialogReturnValue OpenDialog( const bool openConstructionWindow, const bool openMageGuildWindow, const bool openWellWindow, const bool fade, const bool renderBackgroundDialog );
 
     int GetAttackModificator( const std::string * /* unused */ ) const
     {
@@ -410,7 +412,7 @@ private:
     ConstructionDialogResult _openConstructionDialog( uint32_t & dwellingTobuild );
 
     void _openTavern() const;
-    void _openWell();
+    CastleDialogReturnValue _openWell();
     MageGuildDialogResult _openMageGuild( const Heroes * hero ) const;
     void _joinRNDArmy();
     void _postLoad();

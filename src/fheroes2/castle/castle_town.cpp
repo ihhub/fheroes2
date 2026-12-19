@@ -168,604 +168,307 @@ int Castle::DialogBuyCastle( const bool hasButtons /* = true */ ) const
     return info.DialogBuyBuilding( hasButtons ) ? Dialog::OK : Dialog::CANCEL;
 }
 
-Castle::ConstructionDialogResult Castle::_openConstructionDialog( uint32_t & dwellingTobuild )
+Castle::ConstructionDialogResult Castle::_openConstructionDialog( uint32_t & dwellingToBuild )
 {
-    if ( !isBuild( BUILD_CASTLE ) ) {
-        // It is not possible to open this dialog without a built castle!
-        assert( 0 );
-        return ConstructionDialogResult::DoNothing;
-    }
+    dwellingToBuild = BUILD_NOTHING;
 
-    dwellingTobuild = BUILD_NOTHING;
-
-    // setup cursor
-    const CursorRestorer cursorRestorer( true, Cursor::POINTER );
-
+    // Setup display.
     fheroes2::Display & display = fheroes2::Display::instance();
-    const fheroes2::ImageRestorer restorer( display, ( display.width() - fheroes2::Display::DEFAULT_WIDTH ) / 2,
-                                            ( display.height() - fheroes2::Display::DEFAULT_HEIGHT ) / 2, fheroes2::Display::DEFAULT_WIDTH,
+    const CursorRestorer cursor( true, Cursor::POINTER );
+    const fheroes2::ImageRestorer restorer( display,
+                                            ( display.width()  - fheroes2::Display::DEFAULT_WIDTH  ) / 2,
+                                            ( display.height() - fheroes2::Display::DEFAULT_HEIGHT ) / 2,
+                                            fheroes2::Display::DEFAULT_WIDTH,
                                             fheroes2::Display::DEFAULT_HEIGHT );
-
-    const fheroes2::Point cur_pt( restorer.x(), restorer.y() );
-    fheroes2::Point dst_pt( cur_pt );
-
     const Settings & conf = Settings::Get();
     const bool isEvilInterface = conf.isEvilInterfaceEnabled();
+    fheroes2::Blit( Assets::getImage( isEvilInterface ? ICN::CASLWIND_EVIL : ICN::CASLWIND, 0 ), display, restorer.x(), restorer.y() );
+    const fheroes2::Point cur( restorer.x(), restorer.y() );
 
-    fheroes2::Blit( Assets::getImage( isEvilInterface ? ICN::CASLWIND_EVIL : ICN::CASLWIND, 0 ), display, dst_pt.x, dst_pt.y );
-
-    // hide captain options
-    if ( !( _constructedBuildings & BUILD_CAPTAIN ) ) {
-        dst_pt.x = 530;
-        dst_pt.y = 163;
-        const fheroes2::Rect rect( dst_pt.x, dst_pt.y, 110, 84 );
-        dst_pt.x += cur_pt.x;
-        dst_pt.y += cur_pt.y;
-
-        const fheroes2::Sprite & backgroundImage = Assets::getImage( isEvilInterface ? ICN::STONEBAK_EVIL : ICN::STONEBAK, 0 );
-        fheroes2::Copy( backgroundImage, rect.x, rect.y, display, dst_pt.x, dst_pt.y, rect.width, rect.height );
+    // Building tiles.
+    const auto makeTile = [this, &cur]( BuildingType buildingType, int32_t x, int32_t y ) {
+        BuildingInfo building( *this, buildingType );
+        building.SetPos( cur.x + x, cur.y + y );
+        return building;
+    };
+    const auto mageGuildInfo = static_cast<BuildingType>( BUILD_MAGEGUILD1 << ( std::max( 1, GetLevelMageGuild() ) - 1 ) );
+    const std::array<BuildingInfo, 19> buildings = {
+        makeTile( BUILD_CAPTAIN,     444, 165 ),
+        makeTile( DWELLING_MONSTER1,   5,   2 ), makeTile( DWELLING_MONSTER2, 149,   2 ), makeTile( DWELLING_MONSTER3,  293,   2 ),
+        makeTile( DWELLING_MONSTER4,   5,  77 ), makeTile( DWELLING_MONSTER5, 149,  77 ), makeTile( DWELLING_MONSTER6,  293,  77 ),
+        makeTile( mageGuildInfo,       5, 157 ), makeTile( BUILD_TAVERN,      149, 157 ), makeTile( BUILD_THIEVESGUILD, 293, 157 ),
+        makeTile( BUILD_SHIPYARD,      5, 232 ), makeTile( BUILD_STATUE,      149, 232 ), makeTile( BUILD_MARKETPLACE,  293, 232 ),
+        makeTile( BUILD_WELL,          5, 307 ), makeTile( BUILD_WEL2,        149, 307 ), makeTile( BUILD_SPEC,         293, 307 ),
+        makeTile( BUILD_LEFTTURRET,    5, 387 ), makeTile( BUILD_RIGHTTURRET, 149, 387 ), makeTile( BUILD_MOAT,         293, 387 )
+    };
+    for ( const BuildingInfo & building : buildings) {
+        building.Redraw();
     }
 
-    // draw castle sprite
-    dst_pt.x = cur_pt.x + 459;
-    dst_pt.y = cur_pt.y + 6;
-    DrawImageCastle( dst_pt );
-
-    // castle name
+    // Castle name and sprite or castle building tile.
+    const BuildingInfo & buildingCastle = makeTile(BUILD_CASTLE, 471,  36);
+    if ( isCastle() ) {
+        DrawImageCastle ( fheroes2::Point { cur.x + 459, cur.y + 6 });
+    }
+    else {
+        buildingCastle.Redraw();
+    }
     const fheroes2::Text castleName( GetName(), fheroes2::FontType::smallWhite() );
-    castleName.draw( cur_pt.x + 538 - castleName.width() / 2, cur_pt.y + 2, display );
+    castleName.draw( cur.x + 538 - castleName.width() / 2, cur.y + 2, display );
 
-    dst_pt.y = cur_pt.y + 2;
-
-    BuildingInfo dwelling1( *this, DWELLING_MONSTER1 );
-    dwelling1.SetPos( cur_pt.x + 5, dst_pt.y );
-    dwelling1.Redraw();
-
-    BuildingInfo dwelling2( *this, DWELLING_MONSTER2 );
-    dwelling2.SetPos( cur_pt.x + 149, dst_pt.y );
-    dwelling2.Redraw();
-
-    BuildingInfo dwelling3( *this, DWELLING_MONSTER3 );
-    dwelling3.SetPos( cur_pt.x + 293, dst_pt.y );
-    dwelling3.Redraw();
-
-    dst_pt.y = cur_pt.y + 77;
-
-    BuildingInfo dwelling4( *this, DWELLING_MONSTER4 );
-    dwelling4.SetPos( cur_pt.x + 5, dst_pt.y );
-    dwelling4.Redraw();
-
-    BuildingInfo dwelling5( *this, DWELLING_MONSTER5 );
-    dwelling5.SetPos( cur_pt.x + 149, dst_pt.y );
-    dwelling5.Redraw();
-
-    BuildingInfo dwelling6( *this, DWELLING_MONSTER6 );
-    dwelling6.SetPos( cur_pt.x + 293, dst_pt.y );
-    dwelling6.Redraw();
-
-    // mage guild
-    BuildingType level = BUILD_NOTHING;
-    switch ( GetLevelMageGuild() ) {
-    case 0:
-        level = BUILD_MAGEGUILD1;
-        break;
-    case 1:
-        level = BUILD_MAGEGUILD2;
-        break;
-    case 2:
-        level = BUILD_MAGEGUILD3;
-        break;
-    case 3:
-        level = BUILD_MAGEGUILD4;
-        break;
-    default:
-        level = BUILD_MAGEGUILD5;
-        break;
-    }
-
-    dst_pt.y = cur_pt.y + 157;
-
-    BuildingInfo buildingMageGuild( *this, level );
-    buildingMageGuild.SetPos( cur_pt.x + 5, dst_pt.y );
-    buildingMageGuild.Redraw();
-
-    // tavern
-    const bool isSkipTavernInteraction = ( Race::NECR == _race ) && ( conf.getCurrentMapInfo().version == GameVersion::SUCCESSION_WARS );
-    BuildingInfo buildingTavern( *this, BUILD_TAVERN );
-    buildingTavern.SetPos( cur_pt.x + 149, dst_pt.y );
-    buildingTavern.Redraw();
-
-    // thieves guild
-    BuildingInfo buildingThievesGuild( *this, BUILD_THIEVESGUILD );
-    buildingThievesGuild.SetPos( cur_pt.x + 293, dst_pt.y );
-    buildingThievesGuild.Redraw();
-
-    dst_pt.y = cur_pt.y + 232;
-
-    // shipyard
-    BuildingInfo buildingShipyard( *this, BUILD_SHIPYARD );
-    buildingShipyard.SetPos( cur_pt.x + 5, dst_pt.y );
-    buildingShipyard.Redraw();
-
-    // statue
-    BuildingInfo buildingStatue( *this, BUILD_STATUE );
-    buildingStatue.SetPos( cur_pt.x + 149, dst_pt.y );
-    buildingStatue.Redraw();
-
-    // marketplace
-    BuildingInfo buildingMarketplace( *this, BUILD_MARKETPLACE );
-    buildingMarketplace.SetPos( cur_pt.x + 293, dst_pt.y );
-    buildingMarketplace.Redraw();
-
-    dst_pt.y = cur_pt.y + 307;
-
-    // well
-    BuildingInfo buildingWell( *this, BUILD_WELL );
-    buildingWell.SetPos( cur_pt.x + 5, dst_pt.y );
-    buildingWell.Redraw();
-
-    // wel2
-    BuildingInfo buildingWel2( *this, BUILD_WEL2 );
-    buildingWel2.SetPos( cur_pt.x + 149, dst_pt.y );
-    buildingWel2.Redraw();
-
-    // spec
-    BuildingInfo buildingSpec( *this, BUILD_SPEC );
-    buildingSpec.SetPos( cur_pt.x + 293, dst_pt.y );
-    buildingSpec.Redraw();
-
-    dst_pt.y = cur_pt.y + 387;
-
-    // left turret
-    BuildingInfo buildingLTurret( *this, BUILD_LEFTTURRET );
-    buildingLTurret.SetPos( cur_pt.x + 5, dst_pt.y );
-    buildingLTurret.Redraw();
-
-    // right turret
-    BuildingInfo buildingRTurret( *this, BUILD_RIGHTTURRET );
-    buildingRTurret.SetPos( cur_pt.x + 149, dst_pt.y );
-    buildingRTurret.Redraw();
-
-    // moat
-    BuildingInfo buildingMoat( *this, BUILD_MOAT );
-    buildingMoat.SetPos( cur_pt.x + 293, dst_pt.y );
-    buildingMoat.Redraw();
-
-    // captain
-    BuildingInfo buildingCaptain( *this, BUILD_CAPTAIN );
-    buildingCaptain.SetPos( cur_pt.x + 444, cur_pt.y + 165 );
-    buildingCaptain.Redraw();
-
-    // combat format
-    const fheroes2::Sprite & spriteSpreadArmyFormat = Assets::getImage( ICN::HSICONS, 9 );
-    const fheroes2::Sprite & spriteGroupedArmyFormat = Assets::getImage( ICN::HSICONS, 10 );
-    const fheroes2::Rect rectSpreadArmyFormat( cur_pt.x + 550, cur_pt.y + 220, spriteSpreadArmyFormat.width(), spriteSpreadArmyFormat.height() );
-    const fheroes2::Rect rectGroupedArmyFormat( cur_pt.x + 585, cur_pt.y + 220, spriteGroupedArmyFormat.width(), spriteGroupedArmyFormat.height() );
-    const std::string descriptionSpreadArmyFormat(
-        _( "'Spread' combat formation spreads the castle's units from the top to the bottom of the battlefield, with at least one empty space between each unit." ) );
-    const std::string descriptionGroupedArmyFormat(
-        _( "'Grouped' combat formation bunches the castle's units together in the center of the castle's side of the battlefield." ) );
-    const fheroes2::Point pointSpreadArmyFormat( rectSpreadArmyFormat.x - 1, rectSpreadArmyFormat.y - 1 );
-    const fheroes2::Point pointGroupedArmyFormat( rectGroupedArmyFormat.x - 1, rectGroupedArmyFormat.y - 1 );
-    const fheroes2::Rect armyFormatRenderRect( pointSpreadArmyFormat, { rectGroupedArmyFormat.x + rectGroupedArmyFormat.width - pointSpreadArmyFormat.x + 1,
-                                                                        rectGroupedArmyFormat.y + rectGroupedArmyFormat.height - pointSpreadArmyFormat.y + 1 } );
+    // Captain panel, army formation and army formation cursor.
+    const fheroes2::Sprite & spriteArmySpread  = Assets::getImage( ICN::HSICONS, 9 );
+    const fheroes2::Sprite & spriteArmyGrouped = Assets::getImage( ICN::HSICONS, 10 );
+    const fheroes2::Rect rectArmySpread ( cur.x + 550, cur.y + 220,
+                                          spriteArmySpread .width(), spriteArmySpread .height() );
+    const fheroes2::Rect rectArmyGrouped( cur.x + 585, cur.y + 220,
+                                          spriteArmyGrouped.width(), spriteArmyGrouped.height() );
+    // Large rectangle covering the group of formation buttons
+    const fheroes2::Rect rectFormation  ( rectArmySpread.x - 1, rectArmySpread.y - 1,
+                                          rectArmyGrouped.x + rectArmyGrouped.width  - rectArmySpread.x + 2,
+                                          rectArmyGrouped.y + rectArmyGrouped.height - rectArmySpread.y + 2);
 
     fheroes2::MovableSprite cursorFormat( Assets::getImage( ICN::HSICONS, 11 ) );
+    const auto positionFormationMarker = [&]( bool spread, bool draw ) {
+        const auto & area = spread ? rectArmySpread : rectArmyGrouped;
+        _army.SetSpreadFormation( spread );
+        cursorFormat.setPosition( area.x - 1, area.y - 1 );
+        if ( draw ) display.render( rectFormation );
+    };
 
     if ( isBuild( BUILD_CAPTAIN ) ) {
-        const int32_t skillValueOffsetX = 90;
-        const int32_t skillOffsetY = 12;
+        // Captain stats.
+        const auto drawStat = [&display, &cur]( int skill, int value, int32_t y ) {
+            const auto font = fheroes2::FontType::smallWhite();
+            fheroes2::Text( Skill::Primary::String( skill ), font ).draw( cur.x + 535, cur.y + y, display );
+            fheroes2::Text( std::to_string( value ), font ).draw( cur.x + 625, cur.y + y, display );
+        };
+        drawStat( Skill::Primary::ATTACK,    _captain.GetAttack(),    170 );
+        drawStat( Skill::Primary::DEFENSE,   _captain.GetDefense(),   182 );
+        drawStat( Skill::Primary::POWER,     _captain.GetPower(),     194 );
+        drawStat( Skill::Primary::KNOWLEDGE, _captain.GetKnowledge(), 206 );
 
-        fheroes2::Text text( Skill::Primary::String( Skill::Primary::ATTACK ), fheroes2::FontType::smallWhite() );
-        dst_pt.x = cur_pt.x + 535;
-        dst_pt.y = cur_pt.y + 170;
-        text.draw( dst_pt.x, dst_pt.y, display );
+        // Army formation controls.
+        fheroes2::Copy( spriteArmySpread,  0, 0, display, rectArmySpread  );
+        fheroes2::Copy( spriteArmyGrouped, 0, 0, display, rectArmyGrouped );
+        positionFormationMarker( _army.isSpreadFormation(), false );
+    } else {
+        // Hide captain panel behind stone patch.
+        const fheroes2::Sprite & backgroundImage = Assets::getImage( isEvilInterface ? ICN::STONEBAK_EVIL : ICN::STONEBAK, 0 );
+        fheroes2::Copy( backgroundImage, 530, 163, display, cur.x + 530, cur.y + 163, 110, 84 );
+    }
 
-        text.set( std::to_string( _captain.GetAttack() ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x + skillValueOffsetX, dst_pt.y, display );
-
-        dst_pt.y += skillOffsetY;
-        text.set( Skill::Primary::String( Skill::Primary::DEFENSE ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x, dst_pt.y, display );
-
-        text.set( std::to_string( _captain.GetDefense() ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x + skillValueOffsetX, dst_pt.y, display );
-
-        dst_pt.y += skillOffsetY;
-        text.set( Skill::Primary::String( Skill::Primary::POWER ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x, dst_pt.y, display );
-
-        text.set( std::to_string( _captain.GetPower() ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x + skillValueOffsetX, dst_pt.y, display );
-
-        dst_pt.y += skillOffsetY;
-        text.set( Skill::Primary::String( Skill::Primary::KNOWLEDGE ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x, dst_pt.y, display );
-
-        text.set( std::to_string( _captain.GetKnowledge() ), fheroes2::FontType::smallWhite() );
-        text.draw( dst_pt.x + skillValueOffsetX, dst_pt.y, display );
-
-        fheroes2::Copy( spriteSpreadArmyFormat, 0, 0, display, rectSpreadArmyFormat.x, rectSpreadArmyFormat.y, rectSpreadArmyFormat.width, rectSpreadArmyFormat.height );
-        fheroes2::Copy( spriteGroupedArmyFormat, 0, 0, display, rectGroupedArmyFormat.x, rectGroupedArmyFormat.y, rectGroupedArmyFormat.width,
-                        rectGroupedArmyFormat.height );
-
-        if ( _army.isSpreadFormation() ) {
-            cursorFormat.setPosition( pointSpreadArmyFormat.x, pointSpreadArmyFormat.y );
+    // Hero recruitment tiles.
+    struct HeroTile { Heroes * hero; fheroes2::Rect rect; std::string status; };
+    const auto makeHeroTile = [this, &display]( Heroes * hero, fheroes2::Rect rect ) {
+        if ( hero ) {
+            hero->PortraitRedraw( rect.x, rect.y, PORT_BIG, display );
         }
         else {
-            cursorFormat.setPosition( pointGroupedArmyFormat.x, pointGroupedArmyFormat.y );
+            const fheroes2::Sprite & noHeroBackground = Assets::getImage( ICN::STRIP, 3 );
+            fheroes2::Copy( noHeroBackground, 0, 0, display, rect.x, rect.y, rect.width, rect.height);
         }
-    }
+        std::string status;
+        bool const enabled = hero && AllowBuyHero( &status );
+        if ( !enabled ) {
+            const fheroes2::Sprite & spriteDeny = Assets::getImage( ICN::TOWNWIND, 12 );
+            fheroes2::Blit( spriteDeny, display, rect.x + rect.width - spriteDeny.width() - 3, rect.y - spriteDeny.height() + 91 );
+        } else {
+            status = _( "Recruit %{name} the %{race}" );
+            StringReplace( status, "%{name}", hero->GetName() );
+            StringReplace( status, "%{race}", Race::String( hero->GetRace() ) );
+        }
+        return HeroTile { hero, rect, status };
+    };
+    std::array<HeroTile, 2> const heroes = {
+        makeHeroTile( GetKingdom().GetRecruits().GetHero1(), fheroes2::Rect( cur.x + 443, cur.y + 260, 102, 93 ) ),
+        makeHeroTile( GetKingdom().GetRecruits().GetHero2(), fheroes2::Rect( cur.x + 443, cur.y + 363, 102, 94 ) ),
+    };
 
-    Kingdom & kingdom = GetKingdom();
-
-    Heroes * hero1 = kingdom.GetRecruits().GetHero1();
-    Heroes * hero2 = kingdom.GetRecruits().GetHero2();
-
-    std::string not_allow1_msg;
-    std::string not_allow2_msg;
-    const bool allow_buy_hero1 = hero1 ? AllowBuyHero( &not_allow1_msg ) : false;
-    const bool allow_buy_hero2 = hero2 ? AllowBuyHero( &not_allow2_msg ) : false;
-
-    // first hero
-    dst_pt.x = cur_pt.x + 443;
-    dst_pt.y = cur_pt.y + 260;
-    const fheroes2::Rect rectHero1( dst_pt.x, dst_pt.y, 102, 93 );
-
-    if ( hero1 ) {
-        hero1->PortraitRedraw( dst_pt.x, dst_pt.y, PORT_BIG, display );
-    }
-    else {
-        const fheroes2::Sprite & noHeroBackgound = Assets::getImage( ICN::STRIP, 3 );
-        fheroes2::Copy( noHeroBackgound, 0, 0, display, rectHero1.x, rectHero1.y, rectHero1.width, rectHero1.height );
-    }
-
-    // indicator
-    if ( !allow_buy_hero1 ) {
-        const fheroes2::Sprite & spriteDeny = Assets::getImage( ICN::TOWNWIND, 12 );
-        fheroes2::Blit( spriteDeny, display, dst_pt.x + 102 - 4 + 1 - spriteDeny.width(), dst_pt.y + 93 - 2 - spriteDeny.height() );
-    }
-
-    // second hero
-    dst_pt.x = cur_pt.x + 443;
-    dst_pt.y = cur_pt.y + 363;
-    const fheroes2::Rect rectHero2( dst_pt.x, dst_pt.y, 102, 94 );
-    if ( hero2 ) {
-        hero2->PortraitRedraw( dst_pt.x, dst_pt.y, PORT_BIG, display );
-    }
-    else {
-        const fheroes2::Sprite & noHeroBackgound = Assets::getImage( ICN::STRIP, 3 );
-        fheroes2::Copy( noHeroBackgound, 0, 0, display, rectHero2.x, rectHero2.y, rectHero2.width, rectHero2.height );
-    }
-
-    // indicator
-    if ( !allow_buy_hero2 ) {
-        const fheroes2::Sprite & spriteDeny = Assets::getImage( ICN::TOWNWIND, 12 );
-        fheroes2::Blit( spriteDeny, display, dst_pt.x + 102 - 4 + 1 - spriteDeny.width(), dst_pt.y + 93 - 2 - spriteDeny.height() );
-    }
-
-    dst_pt.y = cur_pt.y + 480 - 19;
-    fheroes2::Button buttonPrevCastle( cur_pt.x, dst_pt.y, ICN::SMALLBAR, 1, 2 );
-    fheroes2::TimedEventValidator timedButtonPrevCastle( [&buttonPrevCastle]() { return buttonPrevCastle.isPressed(); } );
-    buttonPrevCastle.subscribe( &timedButtonPrevCastle );
-
-    // bottom small bar
-    const fheroes2::Sprite & bar = Assets::getImage( ICN::SMALLBAR, 0 );
-    const int32_t statusBarWidth = bar.width();
-    dst_pt.x = cur_pt.x + buttonPrevCastle.area().width;
-    fheroes2::Copy( bar, 0, 0, display, dst_pt.x, dst_pt.y, statusBarWidth, bar.height() );
-
-    StatusBar statusBar;
-    // Status bar must be smaller due to extra art on both sides.
-    statusBar.setRoi( { dst_pt.x + 16, dst_pt.y, statusBarWidth - 16 * 2, 0 } );
-
-    // button next castle
-    fheroes2::Button buttonNextCastle( dst_pt.x + statusBarWidth, dst_pt.y, ICN::SMALLBAR, 3, 4 );
-    fheroes2::TimedEventValidator timedButtonNextCastle( [&buttonNextCastle]() { return buttonNextCastle.isPressed(); } );
-    buttonNextCastle.subscribe( &timedButtonNextCastle );
-
-    // button exit
-    dst_pt.x = cur_pt.x + 553;
-    dst_pt.y = cur_pt.y + 428;
-    fheroes2::Button buttonExit( dst_pt.x, dst_pt.y, ICN::BUTTON_EXIT_TOWN, 0, 1 );
-
-    if ( GetKingdom().GetCastles().size() < 2 ) {
-        buttonPrevCastle.disable();
-        buttonNextCastle.disable();
-    }
-
-    buttonPrevCastle.draw();
-    buttonNextCastle.draw();
+    // Resource panel and exit button.
+    fheroes2::Button buttonExit( cur.x + 553, cur.y + 428, ICN::BUTTON_EXIT_TOWN, 0, 1 );
+    const fheroes2::Rect & rectResource = fheroes2::drawResourcePanel( GetKingdom().GetFunds(), display, cur );
+    const fheroes2::Rect resActiveArea( rectResource.x, rectResource.y, rectResource.width, buttonExit.area().y - rectResource.y - 3 );
     buttonExit.draw();
 
-    // redraw resource panel
-    const fheroes2::Rect & rectResource = fheroes2::drawResourcePanel( GetKingdom().GetFunds(), display, cur_pt );
-    const fheroes2::Rect resActiveArea( rectResource.x, rectResource.y, rectResource.width, buttonExit.area().y - rectResource.y - 3 );
+    // Navigation and status bar.
+    const fheroes2::Sprite & bar = Assets::getImage( ICN::SMALLBAR, 0 );
+    StatusBar statusBar;
+    fheroes2::Button buttonPrev(        cur.x,                                         cur.y + 461, ICN::SMALLBAR, 1, 2 );
+    fheroes2::Copy( bar, 0, 0, display, cur.x + buttonPrev.area().width,               cur.y + 461, bar.width(),      bar.height() );
+    statusBar.setRoi(          {        cur.x + buttonPrev.area().width + 16,          cur.y + 461, bar.width() - 32, bar.height() } );
+    fheroes2::Button buttonNext(        cur.x + buttonPrev.area().width + bar.width(), cur.y + 461, ICN::SMALLBAR, 3, 4 );
 
-    auto recruitHeroDialog = [this, &buttonExit]( Heroes * hero ) {
-        const fheroes2::ButtonRestorer exitRestorer( buttonExit );
-        if ( Dialog::OK == DialogBuyHero( hero ) ) {
-            RecruitHero( hero );
-            return true;
-        }
-        return false;
-    };
+    fheroes2::TimedEventValidator timerPrev( [&buttonPrev]() { return buttonPrev.isPressed(); } );
+    buttonPrev.subscribe( &timerPrev );
+    fheroes2::TimedEventValidator timerNext( [&buttonNext]() { return buttonNext.isPressed(); } );
+    buttonNext.subscribe( &timerNext );
 
+    if ( GetKingdom().GetCastles().size() < 2 ) {
+        buttonPrev.disable();
+        buttonNext.disable();
+    }
+
+    // Carry held paging button state into first rendered frame. Prevents 1-frame button state flicker when paging between towns.
+    auto & le = LocalEvent::Get();
+    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonPrev.area() ) ) buttonPrev.press();
+    if (le.isMouseLeftButtonPressedAndHeldInArea( buttonNext.area() ) ) buttonNext.press();
+    buttonPrev.draw();
+    buttonNext.draw();
+
+    // Status bar
     std::string defaultTitle( _( "Castle Options. Month: %{month}, Week: %{week}, Day: %{day}" ) );
     StringReplace( defaultTitle, "%{month}", world.GetMonth() );
-    StringReplace( defaultTitle, "%{week}", world.GetWeek() );
-    StringReplace( defaultTitle, "%{day}", world.GetDay() );
+    StringReplace( defaultTitle, "%{week}",  world.GetWeek() );
+    StringReplace( defaultTitle, "%{day}",   world.GetDay() );
 
-    LocalEvent & le = LocalEvent::Get();
-
-    auto updateStatusBar = [&]() {
-        const bool isCaptainBuilt = isBuild( BUILD_CAPTAIN );
-
-        if ( le.isMouseCursorPosInArea( dwelling1.GetArea() ) ) {
-            dwelling1.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( dwelling2.GetArea() ) ) {
-            dwelling2.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( dwelling3.GetArea() ) ) {
-            dwelling3.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( dwelling4.GetArea() ) ) {
-            dwelling4.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( dwelling5.GetArea() ) ) {
-            dwelling5.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( dwelling6.GetArea() ) ) {
-            dwelling6.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingMageGuild.GetArea() ) ) {
-            buildingMageGuild.SetStatusMessage( statusBar );
-        }
-        else if ( !isSkipTavernInteraction && le.isMouseCursorPosInArea( buildingTavern.GetArea() ) ) {
-            buildingTavern.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingThievesGuild.GetArea() ) ) {
-            buildingThievesGuild.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingShipyard.GetArea() ) ) {
-            buildingShipyard.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingStatue.GetArea() ) ) {
-            buildingStatue.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingMarketplace.GetArea() ) ) {
-            buildingMarketplace.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingWell.GetArea() ) ) {
-            buildingWell.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingWel2.GetArea() ) ) {
-            buildingWel2.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingSpec.GetArea() ) ) {
-            buildingSpec.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingLTurret.GetArea() ) ) {
-            buildingLTurret.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingRTurret.GetArea() ) ) {
-            buildingRTurret.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingMoat.GetArea() ) ) {
-            buildingMoat.SetStatusMessage( statusBar );
-        }
-        else if ( le.isMouseCursorPosInArea( buildingCaptain.GetArea() ) ) {
-            buildingCaptain.SetStatusMessage( statusBar );
-        }
-        else if ( hero1 && le.isMouseCursorPosInArea( rectHero1 ) ) {
-            if ( !allow_buy_hero1 ) {
-                statusBar.ShowMessage( not_allow1_msg );
-            }
-            else {
-                std::string str = _( "Recruit %{name} the %{race}" );
-                StringReplace( str, "%{name}", hero1->GetName() );
-                StringReplace( str, "%{race}", Race::String( hero1->GetRace() ) );
-                statusBar.ShowMessage( str );
-            }
-        }
-        else if ( hero2 && le.isMouseCursorPosInArea( rectHero2 ) ) {
-            if ( !allow_buy_hero2 ) {
-                statusBar.ShowMessage( not_allow2_msg );
-            }
-            else {
-                std::string str = _( "Recruit %{name} the %{race}" );
-                StringReplace( str, "%{name}", hero2->GetName() );
-                StringReplace( str, "%{race}", Race::String( hero2->GetRace() ) );
-                statusBar.ShowMessage( str );
-            }
-        }
-        else if ( isCaptainBuilt && le.isMouseCursorPosInArea( rectSpreadArmyFormat ) ) {
-            statusBar.ShowMessage( _( "Set garrison combat formation to 'Spread'" ) );
-        }
-        else if ( isCaptainBuilt && le.isMouseCursorPosInArea( rectGroupedArmyFormat ) ) {
-            statusBar.ShowMessage( _( "Set garrison combat formation to 'Grouped'" ) );
-        }
-        else if ( le.isMouseCursorPosInArea( buttonExit.area() ) ) {
-            statusBar.ShowMessage( _( "Exit Castle Options" ) );
-        }
-        else if ( le.isMouseCursorPosInArea( resActiveArea ) ) {
-            statusBar.ShowMessage( _( "Show Income" ) );
-        }
-        else if ( buttonPrevCastle.isEnabled() && le.isMouseCursorPosInArea( buttonPrevCastle.area() ) ) {
-            statusBar.ShowMessage( _( "Show previous town" ) );
-        }
-        else if ( buttonNextCastle.isEnabled() && le.isMouseCursorPosInArea( buttonNextCastle.area() ) ) {
-            statusBar.ShowMessage( _( "Show next town" ) );
-        }
-        else {
-            statusBar.ShowMessage( defaultTitle );
-        }
-    };
-
-    updateStatusBar();
-
+    // Draw, handle events.
     display.render( restorer.rect() );
-
     while ( le.HandleEvents() ) {
-        buttonExit.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonExit.area() ) );
+        std::string message = defaultTitle;
 
+        // Click + Hold
+        buttonPrev.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonPrev.area() ), display );
+        buttonNext.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonNext.area() ), display );
+        buttonExit.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonExit.area() ), display );
+
+        // Exit
         if ( le.MouseClickLeft( buttonExit.area() ) || Game::HotKeyCloseWindow() ) {
             break;
         }
-
-        if ( buttonPrevCastle.isEnabled() ) {
-            buttonPrevCastle.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonPrevCastle.area() ) );
-
-            if ( le.MouseClickLeft( buttonPrevCastle.area() ) || HotKeyPressEvent( Game::HotKeyEvent::DEFAULT_LEFT ) || timedButtonPrevCastle.isDelayPassed() ) {
-                return ConstructionDialogResult::PrevConstructionWindow;
-            }
+        if ( le.isMouseRightButtonPressedInArea( buttonExit.area() ) ) {
+            fheroes2::showStandardTextMessage( _( "Exit" ), _( "Exit this menu." ), Dialog::ZERO );
         }
-        if ( buttonNextCastle.isEnabled() ) {
-            buttonNextCastle.drawOnState( le.isMouseLeftButtonPressedAndHeldInArea( buttonNextCastle.area() ) );
-
-            if ( le.MouseClickLeft( buttonNextCastle.area() ) || HotKeyPressEvent( Game::HotKeyEvent::DEFAULT_RIGHT ) || timedButtonNextCastle.isDelayPassed() ) {
-                return ConstructionDialogResult::NextConstructionWindow;
-            }
+        if ( le.isMouseCursorPosInArea( buttonExit.area() ) ) {
+            message = _( "Exit Castle Options" );
         }
 
+        // Previous Castle
+        if ( buttonPrev.isEnabled()
+             && ( le.MouseClickLeft( buttonPrev.area() )
+                  || HotKeyPressEvent( Game::HotKeyEvent::DEFAULT_LEFT )
+                  || timerPrev.isDelayPassed() ) ) {
+            return ConstructionDialogResult::PrevConstructionWindow;
+        }
+        if ( le.isMouseRightButtonPressedInArea( buttonPrev.area() ) ) {
+            fheroes2::showStandardTextMessage( _( "Show previous town" ), _( "Click to show the previous town." ), Dialog::ZERO );
+        }
+        if ( buttonPrev.isEnabled() && le.isMouseCursorPosInArea( buttonPrev.area() ) ) {
+            message = _( "Show previous town" );
+        }
+
+        // Next Castle
+        if ( buttonNext.isEnabled()
+             && ( le.MouseClickLeft( buttonNext.area() )
+                  || HotKeyPressEvent( Game::HotKeyEvent::DEFAULT_RIGHT )
+                  || timerNext.isDelayPassed() ) ) {
+            return ConstructionDialogResult::NextConstructionWindow;
+        }
+        if ( le.isMouseRightButtonPressedInArea( buttonNext.area() ) ) {
+            fheroes2::showStandardTextMessage( _( "Show next town" ), _( "Click to show the next town." ), Dialog::ZERO );
+        }
+        if ( buttonNext.isEnabled() && le.isMouseCursorPosInArea( buttonNext.area() ) ) {
+            message = _( "Show next town" );
+        }
+
+        // Resources
         if ( le.MouseClickLeft( resActiveArea ) ) {
             const fheroes2::ButtonRestorer exitRestorer( buttonExit );
             fheroes2::showKingdomIncome( world.GetKingdom( GetColor() ), Dialog::OK );
         }
-        else if ( le.isMouseRightButtonPressedInArea( resActiveArea ) ) {
+        if ( le.isMouseRightButtonPressedInArea( resActiveArea ) ) {
             fheroes2::showKingdomIncome( world.GetKingdom( GetColor() ), 0 );
         }
-        else if ( le.isMouseRightButtonPressedInArea( buttonExit.area() ) ) {
-            fheroes2::showStandardTextMessage( _( "Exit" ), _( "Exit this menu." ), Dialog::ZERO );
-        }
-        else if ( le.isMouseCursorPosInArea( dwelling1.GetArea() ) && dwelling1.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = dwelling1.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( dwelling2.GetArea() ) && dwelling2.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = dwelling2.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( dwelling3.GetArea() ) && dwelling3.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = dwelling3.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( dwelling4.GetArea() ) && dwelling4.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = dwelling4.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( dwelling5.GetArea() ) && dwelling5.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = dwelling5.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( dwelling6.GetArea() ) && dwelling6.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = dwelling6.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingMageGuild.GetArea() ) && buildingMageGuild.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = buildingMageGuild.getBuilding();
-            return ConstructionDialogResult::Build;
-        }
-        if ( !isSkipTavernInteraction && le.isMouseCursorPosInArea( buildingTavern.GetArea() ) && buildingTavern.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = ( Race::NECR == _race ? BUILD_SHRINE : BUILD_TAVERN );
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingThievesGuild.GetArea() ) && buildingThievesGuild.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_THIEVESGUILD;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingShipyard.GetArea() ) && buildingShipyard.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_SHIPYARD;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingStatue.GetArea() ) && buildingStatue.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_STATUE;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingMarketplace.GetArea() ) && buildingMarketplace.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_MARKETPLACE;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingWell.GetArea() ) && buildingWell.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_WELL;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingWel2.GetArea() ) && buildingWel2.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_WEL2;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingSpec.GetArea() ) && buildingSpec.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_SPEC;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingLTurret.GetArea() ) && buildingLTurret.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_LEFTTURRET;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingRTurret.GetArea() ) && buildingRTurret.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_RIGHTTURRET;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingMoat.GetArea() ) && buildingMoat.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_MOAT;
-            return ConstructionDialogResult::Build;
-        }
-        if ( le.isMouseCursorPosInArea( buildingCaptain.GetArea() ) && buildingCaptain.QueueEventProcessing( buttonExit ) ) {
-            dwellingTobuild = BUILD_CAPTAIN;
-            return ConstructionDialogResult::Build;
-        }
-        if ( hero1 && le.MouseClickLeft( rectHero1 ) && recruitHeroDialog( hero1 ) ) {
-            return ConstructionDialogResult::RecruitHero;
-        }
-        if ( hero2 && le.MouseClickLeft( rectHero2 ) && recruitHeroDialog( hero2 ) ) {
-            return ConstructionDialogResult::RecruitHero;
+        if ( le.isMouseCursorPosInArea( resActiveArea ) ) {
+            message = _( "Show Income" );
         }
 
-        const bool isCaptainBuilt = isBuild( BUILD_CAPTAIN );
-
-        if ( isCaptainBuilt ) {
-            if ( le.MouseClickLeft( rectSpreadArmyFormat ) && !_army.isSpreadFormation() ) {
-                cursorFormat.setPosition( pointSpreadArmyFormat.x, pointSpreadArmyFormat.y );
-                display.render( armyFormatRenderRect );
-                _army.SetSpreadFormation( true );
+        // Build castle hotkey and tile click
+        if ( !isCastle() ) {
+            if ( HotKeyPressEvent( Game::HotKeyEvent::TOWN_CONSTRUCTION )
+                 || le.MouseClickLeft( buildingCastle.GetArea() ) ) {
+                const auto buildStatus = CheckBuyBuilding( BUILD_CASTLE );
+                if ( buildStatus == BuildingStatus::ALLOW_BUILD
+                     || buildStatus == BuildingStatus::LACK_RESOURCES ) {
+                    const fheroes2::ButtonRestorer exitRestorer( buttonExit );
+                    if ( buildingCastle.DialogBuyBuilding( true ) ) {
+                        dwellingToBuild = BUILD_CASTLE;
+                        return ConstructionDialogResult::Build;
+                    }
+                }
             }
-            else if ( le.MouseClickLeft( rectGroupedArmyFormat ) && _army.isSpreadFormation() ) {
-                cursorFormat.setPosition( pointGroupedArmyFormat.x, pointGroupedArmyFormat.y );
-                display.render( armyFormatRenderRect );
-                _army.SetSpreadFormation( false );
+            else if ( le.isMouseRightButtonPressedInArea( buildingCastle.GetArea() ) ) {
+                buildingCastle.DialogBuyBuilding( false );
             }
-            else if ( le.isMouseRightButtonPressedInArea( rectSpreadArmyFormat ) ) {
-                fheroes2::showStandardTextMessage( _( "Spread Formation" ), descriptionSpreadArmyFormat, Dialog::ZERO );
-            }
-            else if ( le.isMouseRightButtonPressedInArea( rectGroupedArmyFormat ) ) {
-                fheroes2::showStandardTextMessage( _( "Grouped Formation" ), descriptionGroupedArmyFormat, Dialog::ZERO );
+            if ( le.isMouseCursorPosInArea( buildingCastle.GetArea() ) ) {
+                std::string buildingMessage = buildingCastle.GetConditionDescription();
+                if ( !buildingMessage.empty() ) {
+                    message = std::move( buildingMessage );
+                }
             }
         }
 
-        // Right click
-        if ( hero1 && le.isMouseRightButtonPressedInArea( rectHero1 ) ) {
-            LocalEvent::Get().reset();
-            hero1->OpenDialog( true, true, false, false, false, false, fheroes2::getLanguageFromAbbreviation( conf.getGameLanguage() ) );
-
-            // Use half fade if game resolution is not 640x480.
-            fheroes2::fadeInDisplay( restorer.rect(), !display.isDefaultSize() );
-        }
-        else if ( hero2 && le.isMouseRightButtonPressedInArea( rectHero2 ) ) {
-            LocalEvent::Get().reset();
-            hero2->OpenDialog( true, true, false, false, false, false, fheroes2::getLanguageFromAbbreviation( conf.getGameLanguage() ) );
-
-            // Use half fade if game resolution is not 640x480.
-            fheroes2::fadeInDisplay( restorer.rect(), !display.isDefaultSize() );
-        }
-        else if ( le.isMouseRightButtonPressedInArea( buttonNextCastle.area() ) ) {
-            fheroes2::showStandardTextMessage( _( "Show next town" ), _( "Click to show the next town." ), Dialog::ZERO );
-        }
-        else if ( le.isMouseRightButtonPressedInArea( buttonPrevCastle.area() ) ) {
-            fheroes2::showStandardTextMessage( _( "Show previous town" ), _( "Click to show the previous town." ), Dialog::ZERO );
+        // Building clicks
+        for ( const BuildingInfo & building : buildings ) {
+            const uint32_t buildingId = building.getBuilding();
+            if ( buildingId != BUILD_NOTHING  // skip necromancer tavern when applicable
+                 && le.isMouseCursorPosInArea( building.GetArea() ) ) {
+                if ( building.QueueEventProcessing( buttonExit ) ) {
+                    dwellingToBuild = buildingId;
+                    return ConstructionDialogResult::Build;
+                }
+                std::string buildingMessage = building.GetConditionDescription();
+                if ( !buildingMessage.empty() ) {
+                    message = std::move( buildingMessage );
+                }
+                break;
+            }
         }
 
-        updateStatusBar();
+        // Heroes
+        for ( const HeroTile & hero : heroes ) {
+            if ( !hero.hero ) continue;
+            if ( le.MouseClickLeft( hero.rect ) ) {
+                const fheroes2::ButtonRestorer exitRestorer( buttonExit );
+                if ( Dialog::OK == DialogBuyHero( hero.hero ) ) {
+                    RecruitHero( hero.hero );
+                    return ConstructionDialogResult::RecruitHero;
+                }
+            }
+            else if ( le.isMouseRightButtonPressedInArea( hero.rect ) ) {
+                LocalEvent::Get().reset();
+                hero.hero->OpenDialog( true, true, false, false, false, false, fheroes2::getLanguageFromAbbreviation( conf.getGameLanguage() ) );
+                // Use half fade if game resolution is not 640x480.
+                fheroes2::fadeInDisplay( restorer.rect(), !display.isDefaultSize() );
+                break;
+            }
+            if ( le.isMouseCursorPosInArea( hero.rect ) ) {
+                message = hero.status;
+            }
+        }
+
+        // Captain status and formation controls
+        if ( isBuild( BUILD_CAPTAIN ) ) {
+            if ( le.MouseClickLeft( rectArmySpread ) && !_army.isSpreadFormation() ) {
+                positionFormationMarker( true, true );
+            } else if ( le.MouseClickLeft( rectArmyGrouped ) && _army.isSpreadFormation() ) {
+                positionFormationMarker( false, true );
+            } else if ( le.isMouseRightButtonPressedInArea( rectArmySpread ) ) {
+                fheroes2::showStandardTextMessage( _( "Spread Formation" ),
+                    _("'Spread' combat formation spreads the castle's units from the top to the bottom of the battlefield, with at least one empty space between each unit."), Dialog::ZERO );
+            } else if ( le.isMouseRightButtonPressedInArea( rectArmyGrouped ) ) {
+                fheroes2::showStandardTextMessage( _( "Grouped Formation" ),
+                    _("'Grouped' combat formation bunches the castle's units together in the center of the castle's side of the battlefield."), Dialog::ZERO );
+            }
+            if ( le.isMouseCursorPosInArea( rectArmySpread ) ) {
+                message = _( "Set garrison combat formation to 'Spread'" );
+            } else if ( le.isMouseCursorPosInArea( rectArmyGrouped ) ) {
+                message = _( "Set garrison combat formation to 'Grouped'" );
+            }
+        }
+
+        // Hover
+        statusBar.ShowMessage( message );
     }
 
     return ConstructionDialogResult::DoNothing;
