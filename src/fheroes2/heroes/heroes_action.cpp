@@ -4164,7 +4164,7 @@ namespace
 
             bool needRedraw = false;
 
-            if ( boatFrame <= boatMoveFrames && Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) ) {
+            if ( Game::validateAnimationDelay( Game::DelayType::HEROES_FADE_DELAY ) && boatFrame <= boatMoveFrames ) {
                 ++boatFrame;
                 needRedraw = true;
 
