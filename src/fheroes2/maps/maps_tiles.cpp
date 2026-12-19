@@ -620,7 +620,7 @@ int32_t Maps::Tile::getTileIndependentPassability() const
                 return DIRECTION_ALL ^ DIRECTION_BOTTOM_LEFT_CORNER;
             }
 
-            // If you are hitting this assertion then the object has invalid indecies.
+            // If you are hitting this assertion then the object has invalid indices.
             assert( 0 );
         }
 
