@@ -169,9 +169,8 @@ msgstr "Letzte Truppe kann nicht umgestellt werden"
 msgid "Move the %{name}"
 msgstr "%{name} umstellen"
 
-#, fuzzy
 msgid "Set %{monster} Count:"
-msgstr "Setze %{monster} Anzahl"
+msgstr "%{monster}-Anzahl festlegen:"
 
 msgid "%{name} destroys half the enemy troops!"
 msgid_plural "%{name} destroy half the enemy troops!"
@@ -221,13 +220,11 @@ msgstr ""
 "die Verteidigungsfertigkeit von Truppen, die sich in ihm befinden, um %"
 "{count}."
 
-#, fuzzy
 msgid "battleAnimation|Speed: %{speed}"
-msgstr "Geschw.: %{speed}"
+msgstr "Tempo: %{speed}"
 
-#, fuzzy
 msgid "battleAnimation|Speed"
-msgstr "Animation"
+msgstr "Tempo"
 
 msgid "Interface"
 msgstr "Anzeige"
@@ -759,9 +756,8 @@ msgstr "Bewegungs-schatten"
 msgid "Shadow Cursor"
 msgstr "Zeiger-schatten"
 
-#, fuzzy
 msgid "Movement Area"
-msgstr "Heldenbewegung"
+msgstr "Bewegungsreichweite"
 
 msgid "Hit Points"
 msgstr "Trefferpunkte"
@@ -795,7 +791,7 @@ msgstr ""
 "Bewegungsfeld visualisiert."
 
 msgid "Toggle showing the movement area of a highlighted creature on or off."
-msgstr ""
+msgstr "Die Bewegungsreichweite einer ausgewählten Kreatur ein-/ausblenden."
 
 msgid ""
 "Toggle the hit points bar above each troop counter. The bar shows the "
@@ -850,17 +846,17 @@ msgstr ""
 msgid "Please select another hero."
 msgstr "Bitte wählt einen anderen Helden aus."
 
-#, fuzzy
 msgid "Click to select a hero."
-msgstr "Klickt, um die Farbe auszuwählen."
+msgstr "Klickt, um einen Helden auszuwählen."
 
 msgid "Hero"
 msgstr "Held"
 
-#, fuzzy
 msgid ""
 "If this checkbox is checked, the defending hero is going be human-controlled."
-msgstr "Klickt, dass dieser Held menschgesteuert ist."
+msgstr ""
+"Wenn dieses Kontrollkästchen aktiviert ist, wird der verteidigende Held von "
+"einem Menschen gesteuert."
 
 msgid "%{race1} %{name1} vs %{race2} %{name2}"
 msgstr "%{race1} %{name1} gegen %{race2} %{name2}"
@@ -2968,9 +2964,8 @@ msgstr ""
 msgid "About"
 msgstr "Über"
 
-#, fuzzy
 msgid "Click to read notes from the map creator."
-msgstr "Klicken, um zum Hauptmenü zurückzukehren."
+msgstr "Klickt, um Notizen des Kartenerstellers einzusehen."
 
 msgid "Map Description"
 msgstr "Kartenbeschreibung"
@@ -3056,9 +3051,8 @@ msgstr ""
 msgid "Show extra information such as FPS and current time."
 msgstr "Zusätzliche Informationen wie die FPS und die aktuelle Zeit anzeigen."
 
-#, fuzzy
 msgid "hotkeys|All Categories"
-msgstr "Kampfoptionen"
+msgstr "Alle Kategorien"
 
 msgid "Hotkey: "
 msgstr "Hotkey: "
@@ -3072,15 +3066,11 @@ msgstr "Ereignis: "
 msgid "Hot Keys:"
 msgstr "Hotkeys:"
 
-#, fuzzy
 msgid "Click here to select:\n"
-msgstr ""
-"Klickt, um\n"
-"ein Monster auszuwählen."
+msgstr "Klickt hier, um auszuwählen:\n"
 
-#, fuzzy
 msgid "Select hotkeys category"
-msgstr "Monster auswählen:"
+msgstr "Hotkey-Kategorie auswählen"
 
 msgid "Hide"
 msgstr "Ausblenden"
@@ -3325,29 +3315,23 @@ msgstr "Unerforschtes Land"
 msgid "Random Map Generator"
 msgstr "Zufallskartengenerator"
 
-#, fuzzy
 msgid "rmg|Player count:"
 msgstr "Spieleranzahl"
 
-#, fuzzy
 msgid "rmg|Map layout:"
-msgstr "Kartentyp"
+msgstr "Kartenlayout:"
 
-#, fuzzy
 msgid "rmg|Water percentage:"
 msgstr "Wasseranteil"
 
-#, fuzzy
 msgid "rmg|Monster strength:"
-msgstr "Monsterstärke"
+msgstr "Monsterstärke:"
 
-#, fuzzy
 msgid "rmg|Resource availability:"
-msgstr "Ressourcenverfügbarkeit"
+msgstr "Ressourcenverfügbarkeit:"
 
-#, fuzzy
 msgid "rmg|Map seed:"
-msgstr "Kartenursprung"
+msgstr "Karten-Seed:"
 
 msgid "Click to generate a new map."
 msgstr "Klickt, um eine neue Karte zu generieren."
@@ -3545,9 +3529,8 @@ msgstr "Held auswählen:"
 msgid "Select Monsters:"
 msgstr "Monster auswählen:"
 
-#, fuzzy
 msgid "Select Artifacts:"
-msgstr "Artefakt auswählen:"
+msgstr "Artefakte auswählen:"
 
 msgid "race|Random"
 msgstr "Zufällig"
@@ -3573,9 +3556,8 @@ msgstr "Wählt den Schatz:"
 msgid "Select Ocean Object:"
 msgstr "Wählt das Ozeanobjekt:"
 
-#, fuzzy
 msgid "Castle/town placing:"
-msgstr "Burg-/Stadtplatzierung"
+msgstr "Burg-/Stadtplatzierung:"
 
 msgid "doubleLinedRace|Neutral"
 msgstr "Neutral"
@@ -3607,9 +3589,8 @@ msgstr "Behausung auswählen:"
 msgid "Select Landscape Object:"
 msgstr "Landschaftsobjekt auswählen:"
 
-#, fuzzy
 msgid "Mine placing:"
-msgstr "Minenplatzierung"
+msgstr "Minenplatzierung:"
 
 msgid ""
 "Resource\n"
@@ -3642,9 +3623,8 @@ msgstr "Verbesserungsobjekt wählen:"
 msgid "Select Adventure Object:"
 msgstr "Abenteuerobjekt wählen:"
 
-#, fuzzy
 msgid "Select color:"
-msgstr "Farbe auswählen"
+msgstr "Farbe auswählen:"
 
 msgid "Players Icon"
 msgstr "Spielerikone"
@@ -3917,7 +3897,6 @@ msgstr "Persönlichkeit:"
 msgid "Best Monster:"
 msgstr "Bestes Monster:"
 
-#, fuzzy
 msgid "Select monster:"
 msgstr "Monster auswählen:"
 
@@ -3967,16 +3946,14 @@ msgstr "Burgarmee"
 msgid "Town Army"
 msgstr "Stadtarmee"
 
-#, fuzzy
 msgid "You have unsaved changes. Do you wish to proceed?"
-msgstr "Wie viele Truppen sollen verlegt werden?"
+msgstr "Ihr habt ungespeicherte Änderungen. Möchtet Ihr fortfahren?"
 
 msgid "Click to change the Castle name."
 msgstr "Klickt, um den Burgnamen zu ändern."
 
-#, fuzzy
 msgid "Enter Castle name:"
-msgstr "Burgnamen eingeben"
+msgstr "Burgnamen eingeben:"
 
 msgid "Reset the Castle name."
 msgstr "Den Burgnamen zurücksetzen."
@@ -4051,9 +4028,8 @@ msgstr ""
 "Wenn dieses Kästchen aktiviert ist, wird dieses Ereignis für den Spieler %"
 "{color} ausgelöst, wenn dieser vom Computer gesteuert wird."
 
-#, fuzzy
 msgid "Set %{resource-type} Count:"
-msgstr "Setze %{resource-type} Anzahl"
+msgstr "%{resource-type}-Anzahl festlegen:"
 
 msgid "Message:"
 msgstr "Nachricht:"
@@ -4079,9 +4055,8 @@ msgstr "Text der Ereignismeldung"
 msgid "Day: %{day}"
 msgstr "Tag: %{day}"
 
-#, fuzzy
 msgid "Daily events:"
-msgstr "Tägliche Ereignisse"
+msgstr "Tägliche Ereignisse:"
 
 msgid "Click to save the events."
 msgstr "Klickt, um die Ereignisse zu speichern."
@@ -4113,9 +4088,8 @@ msgstr "Computerfarben, die das Ereignis erhalten dürfen:"
 msgid "Cancel event after first visit"
 msgstr "Ereignis nach erstem Besuch abbrechen"
 
-#, fuzzy
 msgid "Set Experience value:"
-msgstr "Erfahrungswert setzen"
+msgstr "Erfahrungswert festlegen:"
 
 msgid "Artifact"
 msgstr "Artefakt"
@@ -4141,13 +4115,11 @@ msgstr "Sekundärfertigkeit löschen"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Sekundärfertigkeit aus dem Ereignis löschen."
 
-#, fuzzy
 msgid "Delete Monsters"
-msgstr "Monster auswählen:"
+msgstr "Monster entfernen:"
 
-#, fuzzy
 msgid "Delete the monsters from the event."
-msgstr "Sekundärfertigkeit aus dem Ereignis löschen."
+msgstr "Die Monster aus dem Ereignis löschen."
 
 msgid "No resources will be part of this event."
 msgstr "Resourcen werden nicht Teil des Ereignisses sein."
@@ -4164,9 +4136,8 @@ msgstr ""
 "Wenn nicht aktiviert, wird das Ereignis jedes Mal ausgelöst, wenn einer der "
 "angegebenen Spieler das Ereignisfeld betritt."
 
-#, fuzzy
 msgid "No monster will be given by the event."
-msgstr "Das Ereignis vergibt kein Artefakt."
+msgstr "Dieses Ereignis vergibt keine Monster."
 
 msgid "Click to make selection."
 msgstr "Klickt, um die Auswahl zu treffen."
@@ -4187,9 +4158,8 @@ msgstr ""
 msgid "%{objects} must be placed on water."
 msgstr "%{objects} muss/müssen auf Wasser platziert werden."
 
-#, fuzzy
 msgid "Action objects cannot be placed outside the map."
-msgstr "Objekte können nicht außerhalb der Karte platziert werden."
+msgstr "Aktionsobjekte können nicht außerhalb der Karte platziert werden."
 
 msgid "Action objects must be placed on clear tiles."
 msgstr "Aktionsobjekte müssen auf freien Feldern platziert werden."
@@ -4296,13 +4266,11 @@ msgstr "Zum Hauptmenü zurückkehren."
 msgid "Leave the Editor and play the map in the Standard Game mode."
 msgstr "Den Editor verlassen und die Karte im standard Spielmodus spielen."
 
-#, fuzzy
 msgid "Input %{object} text:"
-msgstr "Text für %{object} eingeben"
+msgstr "Text für %{object} eingeben:"
 
-#, fuzzy
 msgid "Set Random Ultimate Artifact Radius:"
-msgstr "Radius für \"Zufälliges ultimatives Artefakt\" festlegen"
+msgstr "Radius für zufälliges ultimatives Artefakt festlegen:"
 
 msgid "%{object} has no properties to change."
 msgstr "%{object} hat keine Eigenschaften, die geändert werden können."
@@ -4351,9 +4319,8 @@ msgstr ""
 msgid "A maximum of %{count} obelisks can be placed on the map."
 msgstr "Es können maximal %{count} Obelisken auf der Karte platziert werden."
 
-#, fuzzy
 msgid "The same object exists on the tile."
-msgstr "Diese Antwort existiert bereits in der Liste."
+msgstr "Dasselbe Objekt existiert bereits auf diesem Feld."
 
 msgid "The map is corrupted."
 msgstr "Die Karte ist beschädigt."
@@ -4462,33 +4429,26 @@ msgstr "Helden"
 msgid "Towns"
 msgstr "Städte"
 
-#, fuzzy
 msgid "editorDetailMode|Edit"
-msgstr "Detail-Modus"
+msgstr "Ändern"
 
-#, fuzzy
 msgid "editorDetailMode|Move"
-msgstr "Detail-Modus"
+msgstr "Verschieben"
 
-#, fuzzy
 msgid "editorDetailMode|Copy"
-msgstr "Detail-Modus"
+msgstr "Kopieren"
 
-#, fuzzy
 msgid "editorErasure|Mountains"
-msgstr "Monster"
+msgstr "Berge"
 
-#, fuzzy
 msgid "editorErasure|Rocks"
-msgstr "Straßen"
+msgstr "Felsen"
 
-#, fuzzy
 msgid "editorErasure|Trees"
-msgstr "Helden"
+msgstr "Bäume"
 
-#, fuzzy
 msgid "editorErasure|Miscellaneous and Water landscape objects"
-msgstr "Landschaftsobjekte"
+msgstr "Sonstige und Wasser-Landschaftsobjekte"
 
 msgid "editorErasure|Adventure non pickable objects"
 msgstr "Abenteuer-Objekte (nicht aufnehmbar)"
@@ -4610,9 +4570,8 @@ msgstr ""
 msgid "Detail Mode"
 msgstr "Detail-Modus"
 
-#, fuzzy
 msgid "Used for moving or customizing objects."
-msgstr "Wird für die spezielle Bearbeitung von Aktionsobjekten verwendet."
+msgstr "Wird zum Verschieben oder Anpassen von Objekten verwendet."
 
 msgid "Adventure Objects Mode"
 msgstr "Abenteuerobjekte-Modus"
@@ -4696,9 +4655,8 @@ msgid "View the editor system options, which let you customize the editor."
 msgstr ""
 "Editor-Systemoptionen anzeigen, mit denen der Editor angepasst werden kann."
 
-#, fuzzy
 msgid "Supported languages:"
-msgstr "Verfügbare Sprachen"
+msgstr "Verfügbare Sprachen:"
 
 msgid "Language"
 msgstr "Sprache"
@@ -4884,19 +4842,15 @@ msgstr "EREIGN."
 msgid "LANGUAGE"
 msgstr "SPRACHE"
 
-#, fuzzy
 msgid "map|ABOUT"
 msgstr "ÜBER"
 
-#, fuzzy
 msgid "Change Map Name:"
-msgstr "Kartennamen ändern"
+msgstr "Kartennamen ändern:"
 
-#, fuzzy
 msgid "Change Map Description:"
-msgstr "Kartenbeschreibung ändern"
+msgstr "Kartenbeschreibung ändern:"
 
-#, fuzzy
 msgid "map|About"
 msgstr "Über"
 
@@ -4971,9 +4925,8 @@ msgstr ""
 "%{object}\n"
 "(Spieler %{color})"
 
-#, fuzzy
 msgid "Random hero"
-msgstr "Zufällige Stadt"
+msgstr "Zufälliger Held"
 
 msgid "Animation"
 msgstr "Animation"
@@ -4987,9 +4940,8 @@ msgstr "Animation der Objekte ein-/ausschalten."
 msgid "Toggle display of objects' passability."
 msgstr "Anzeige der Begehbarkeit von Objekten ein-/ausschalten."
 
-#, fuzzy
 msgid "Rumors:"
-msgstr "Gerüchte"
+msgstr "Gerüchte:"
 
 msgid "Rumor:"
 msgstr "Gerücht:"
@@ -5483,9 +5435,8 @@ msgstr[1] ""
 msgid " playthrough(s) reached the specified time limit"
 msgstr ""
 
-#, fuzzy
 msgid "Click to close the dialog."
-msgstr "Klickt, um die Farbe auszuwählen."
+msgstr "Klickt, um das Dialogfenster zu schließen."
 
 msgid "%{color} player"
 msgstr "Spieler %{color}"
@@ -5512,7 +5463,6 @@ msgstr ""
 msgid "autoPlaytest|Last day of playthrough:"
 msgstr ""
 
-#, fuzzy
 msgid "autoPlaytest|Animation"
 msgstr "Animation"
 
