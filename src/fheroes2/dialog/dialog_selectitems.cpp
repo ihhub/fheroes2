@@ -1181,8 +1181,7 @@ Artifact Dialog::selectArtifact( const int32_t artifactId, const bool isForVicto
             continue;
         }
 
-        // TODO: allow Resurrection artifacts but only for POL editions.
-        if ( Artifact( id ).Level() == Artifact::ART_TYPE_RESURRECTION ) {
+        if ( !isPriceofLoyaltyArtifactAllowed && ( Artifact( id ).Level() == Artifact::ART_TYPE_RESURRECTION ) ) {
             continue;
         }
 
