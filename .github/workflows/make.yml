@@ -185,6 +185,10 @@ jobs:
     - name: Build (MacOS)
       if: ${{ contains( matrix.on, github.event_name ) && startsWith( matrix.os, 'macos-' ) }}
       run: |
+        if [[ "${{ matrix.arch }}" == x86_64 ]]; then
+            # Homebrew uses /opt/homebrew for Apple Silicon packages and /usr/local for x86_64 packages
+            export PATH=/usr/local/bin:$PATH
+        fi
         make -j "$(sysctl -n hw.logicalcpu)"
       env: ${{ matrix.env }}
     - name: Create packages
