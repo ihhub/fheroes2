@@ -3993,7 +3993,7 @@ namespace
                 StringReplace( text, "%{monsters}", troop.GetMultiName() );
                 StringReplace( text, "%{artifact}", artifact.GetName() );
 
-                const fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
+                fheroes2::Text body{ std::move( text ), fheroes2::FontType::normalWhite() };
 
                 const fheroes2::TroopDialogElement monsterUi( troop, troop.GetCount() );
                 const fheroes2::ArtifactDialogElement artifactUi( artifact );
@@ -4003,6 +4003,18 @@ namespace
 
                 if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
                     reward = Reward::MONSTERS;
+
+                    text = _( "You may make the creatures join your army as repayment for saving them, or grant them freedom in exchange for experience." );
+                    body = fheroes2::Text{ std::move( text ), fheroes2::FontType::normalWhite() };
+
+                    const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
+
+                    selectionElements.clear();
+                    selectionElements.emplace_back( &monsterUi );
+                    selectionElements.emplace_back( &experienceUi );
+                    if ( fheroes2::showSelectionMessage( header, body, selectionElements ) != 0 ) {
+                        reward = Reward::EXPERIENCE;
+                    }
                 }
                 else {
                     reward = Reward::ARTIFACT;
