@@ -4722,6 +4722,10 @@ msgstr ""
 msgid "editor|%{count} %{resource}"
 msgstr "%{resource} sayısını seç:"
 
+#, fuzzy
+msgid "Random hero"
+msgstr "Yapılan Büyü"
+
 msgid "Animation"
 msgstr ""
 

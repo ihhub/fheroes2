@@ -4713,6 +4713,10 @@ msgid "editor|%{count} %{resource}"
 msgstr ""
 
 #, fuzzy
+msgid "Random hero"
+msgstr "Aleatorie"
+
+#, fuzzy
 msgid "Animation"
 msgstr "Anexare"
 

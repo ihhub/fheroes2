@@ -68,12 +68,11 @@ namespace
     }
 
 #if defined( WITH_IMAGE )
-    bool SaveImage( const fheroes2::Image & image, const std::string & path )
+    bool SaveImage( const fheroes2::Image & image, const std::string & path, const std::array<fheroes2::RGB, fheroes2::paletteSize> & palette )
 #else
-    bool SaveImage( const fheroes2::Image & image, std::string path )
+    bool SaveImage( const fheroes2::Image & image, std::string path, const std::array<fheroes2::RGB, fheroes2::paletteSize> & palette )
 #endif
     {
-        const std::array<fheroes2::RGB, fheroes2::paletteSize> & palette = fheroes2::getNormalizedRGBGamePalette();
         const fheroes2::RGB * currentPalette = palette.data();
 
         const int32_t width = image.width();
@@ -98,7 +97,11 @@ namespace
             col.a = 255;
         }
 
-        SDL_SetPaletteColors( surface->format->palette, paletteSDL.data(), 0, fheroes2::paletteSize );
+        const int returnCode = SDL_SetPaletteColors( surface->format->palette, paletteSDL.data(), 0, fheroes2::paletteSize );
+        if ( returnCode != 0 ) {
+            ERROR_LOG( "Error code " << returnCode << " while setting palette colors for " << path << ". Error " << SDL_GetError() )
+            return false;
+        }
 
         if ( surface->pitch != width ) {
             const uint8_t * imageIn = image.image();
@@ -128,7 +131,7 @@ namespace
         const int res = SDL_SaveBMP( surface.get(), System::encLocalToUTF8( path ).c_str() );
 #endif
 
-        return res == 0;
+        return ( res == 0 );
     }
 }
 
@@ -144,15 +147,37 @@ namespace fheroes2
 
         Blit( image, temp );
 
-        return SaveImage( temp, path );
+        return SaveImage( temp, path, fheroes2::getNormalizedRGBGamePalette() );
     }
 
     bool Save( const Image & image, const std::string & path )
     {
-        if ( image.empty() || path.empty() )
+        if ( image.empty() || path.empty() ) {
             return false;
+        }
 
-        return SaveImage( image, path );
+        return SaveImage( image, path, fheroes2::getNormalizedRGBGamePalette() );
+    }
+
+    bool Save( const Image & image, const std::string & path, const std::vector<uint8_t> & palette )
+    {
+        if ( image.empty() || path.empty() ) {
+            return false;
+        }
+
+        if ( palette.size() != fheroes2::paletteSize * 3 ) {
+            return false;
+        }
+
+        std::array<RGB, paletteSize> gamePalette;
+
+        for ( size_t i = 0; i < fheroes2::paletteSize; ++i ) {
+            gamePalette[i].r = palette[3 * i];
+            gamePalette[i].g = palette[3 * i + 1];
+            gamePalette[i].b = palette[3 * i + 2];
+        }
+
+        return SaveImage( image, path, gamePalette );
     }
 
     bool Load( const std::string & path, Image & image )

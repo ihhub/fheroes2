@@ -5018,6 +5018,10 @@ msgstr "Joueur %{color}"
 msgid "editor|%{count} %{resource}"
 msgstr "Sélectionner %{resource} :"
 
+#, fuzzy
+msgid "Random hero"
+msgstr "Village aléatoire"
+
 msgid "Animation"
 msgstr "Animation"
 

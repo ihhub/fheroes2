@@ -36,6 +36,7 @@
 #include "dir.h"
 #include "game_delays.h"
 #include "game_video_type.h"
+#include "image_palette.h"
 #include "localevent.h"
 #include "logging.h"
 #include "math_tools.h"
@@ -178,17 +179,47 @@ namespace Video
         // Hide mouse cursor.
         const CursorRestorer cursorRestorer( false );
 
-        display.fill( 0 );
-        display.updateNextRenderRoi( { 0, 0, display.width(), display.height() } );
-
         std::vector<uint8_t> currPalette;
         std::vector<uint8_t> prevPalette;
 
         // Render the first frame.
+        //
+        // Every video has its own palette and there is no guarantee that color number 0 would correspond to a fully black pixel.
+        // To avoid this problem we read video palette first and use the color closest to black to fill display.
+        bool hasDisplayFilled{ false };
+
         for ( auto & [state, video] : sequences ) {
             video->resetFrame();
 
             if ( state.control & VideoControl::PLAY_VIDEO ) {
+                if ( !hasDisplayFilled ) {
+                    prevPalette = video->getCurrentPalette();
+
+                    assert( prevPalette.size() == ( fheroes2::paletteSize * 3 ) );
+
+                    // Run through all colors to find the best matching one.
+                    const uint8_t * palValue = prevPalette.data();
+
+                    int bestColorValue{ 255 * 255 * 3 };
+                    size_t bestColorId{ 0 };
+
+                    for ( size_t i = 0; i < 256; ++i, ++palValue ) {
+                        int value = ( *palValue ) * ( *palValue );
+                        ++palValue;
+                        value += ( *palValue ) * ( *palValue );
+                        ++palValue;
+                        value += ( *palValue ) * ( *palValue );
+
+                        if ( bestColorValue < value ) {
+                            bestColorValue = value;
+                            bestColorId = i;
+                        }
+                    }
+
+                    display.fill( static_cast<uint8_t>( bestColorId ) );
+                    hasDisplayFilled = true;
+                }
+
                 video->getNextFrame( display, state.area.x, state.area.y, state.area.width, state.area.height, prevPalette );
             }
             else {
@@ -198,6 +229,12 @@ namespace Video
 
             state.nextFrameInMs -= minDelayInMs;
         }
+
+        if ( !hasDisplayFilled ) {
+            display.fill( 0 );
+        }
+
+        display.updateNextRenderRoi( { 0, 0, display.width(), display.height() } );
 
         // Render subtitles on the first frame.
         for ( const Subtitle & subtitle : subtitles ) {
