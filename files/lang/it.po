@@ -4905,6 +4905,10 @@ msgid "editor|%{count} %{resource}"
 msgstr "Scegli quantità di %{resource}:"
 
 #, fuzzy
+msgid "Random hero"
+msgstr "Città casuale"
+
+#, fuzzy
 msgid "Animation"
 msgstr "Navigazione"
 
