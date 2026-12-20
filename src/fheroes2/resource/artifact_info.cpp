@@ -580,7 +580,7 @@ namespace
                   {},
                   {} },
                 // Resurrection artifacts.
-                { gettext_noop( "Steaming Scroll" ), gettext_noop( "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) with no casting cost." ), gettext_noop( "You meet an old sea captain who lost his ship to the abyss. Upon hearing your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam drifts out from its seaweed parchment." ), {}, {} },
+                { gettext_noop( "Scroll of the Depths" ), gettext_noop( "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) with no casting cost." ), gettext_noop( "You meet an old sea captain who lost his ship to the abyss. Upon hearing your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam drifts out from its seaweed parchment." ), {}, {} },
             };
 
         assert( artifactData.size() == ( Artifact::ARTIFACT_COUNT ) );
@@ -817,7 +817,7 @@ namespace
 
         // Resurrection artifacts.
         // Free Summon Water Elementals spell for 5 times.
-        artifactData[Artifact::STEAMING_SCROLL].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
+        artifactData[Artifact::SCROLL_OF_DEPTHS].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
 
         for ( const fheroes2::ArtifactData & artifact : artifactData ) {
             if ( artifact.bonuses.empty() && artifact.curses.empty() ) {

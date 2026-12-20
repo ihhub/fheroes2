@@ -4401,12 +4401,13 @@ namespace
                     _icnVsSprite[id][173].setPosition( 2, _icnVsSprite[id][173].y() );
                 }
 
-                // Make a map sprite for the Magic Book artifact (indices 206 and 207) and Steaming Scroll (last two indices).
+                // Make a map sprite for the Magic Book artifact (indices 206 and 207) and Scroll of the Depths (last two indices).
                 _icnVsSprite[id].resize( 210 );
 
                 // Add new Resurrection artifacts.
 
-                // 206-207: Steaming Scroll artifact.
+                // 206-207: Scroll of the Depths artifact.
+                // TODO: rename steaming scroll.
                 fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-shadow.image", _icnVsSprite[id][206] );
                 fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-main.image", _icnVsSprite[id][207] );
 

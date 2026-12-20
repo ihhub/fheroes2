@@ -213,6 +213,7 @@ namespace
         "sleeping_hero_icon_small_good.image",
         "sleeping_hero_icon_small_evil.image",
         "sorceress_castle_captain_quarter_left_side.image",
+        // TODO: rename steaming scroll.
         "steaming-scroll-artifact.image",
         "steaming-scroll-artifact-small.image",
         "steaming-scroll-adv-artifact-main.image",
