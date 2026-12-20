@@ -3967,7 +3967,7 @@ namespace
 
         // Give an extra reward for the battle.
         const Troop troop( monsterType, monsterCount );
-        const Artifact artifact( Artifact::SCROLL_OF_DEPTHS );
+        const Artifact artifact( Artifact::SCROLL_OF_THE_DEPTHS );
         const uint32_t experienceValue = 500 * monsterCount;
 
         const bool canGrabArtifact{ !hero.IsFullBagArtifacts() };

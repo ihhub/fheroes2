@@ -817,7 +817,7 @@ namespace
 
         // Resurrection artifacts.
         // Free Summon Water Elementals spell for 5 times.
-        artifactData[Artifact::SCROLL_OF_DEPTHS].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
+        artifactData[Artifact::SCROLL_OF_THE_DEPTHS].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
 
         for ( const fheroes2::ArtifactData & artifact : artifactData ) {
             if ( artifact.bonuses.empty() && artifact.curses.empty() ) {
