@@ -332,20 +332,6 @@ namespace
 
         return true;
     }
-
-    void updateObjectIcnIndex( Maps::Tile & tile, const uint32_t objectUid, const uint8_t indexOffset )
-    {
-        if ( tile.getMainObjectPart()._uid == objectUid ) {
-            tile.getMainObjectPart().icnIndex = indexOffset;
-            return;
-        }
-        for ( auto & part : tile.getGroundObjectParts() ) {
-            if ( part._uid == objectUid ) {
-                part.icnIndex = indexOffset;
-                return;
-            }
-        }
-    }
 }
 
 namespace Maps
@@ -2385,15 +2371,16 @@ namespace Maps
         // Update the top row.
         if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
             const int32_t topLeftIndex = mainActiveTileIndex - world.w();
-            updateObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, 37 );
+
+            Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, 37 );
             if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
-                updateObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, 50 );
+                Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, 50 );
             }
         }
         // Update the bottom row.
-        updateObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, 89 );
+        Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, 89 );
         if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
-            updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, 102 );
+            Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, 102 );
         }
     }
 
@@ -2418,15 +2405,15 @@ namespace Maps
         // Update the top row.
         if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
             const int32_t topLeftIndex = mainActiveTileIndex - world.w();
-            updateObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, icnIndex );
+            Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, icnIndex );
             if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
-                updateObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount );
+                Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount );
             }
         }
         // Update the bottom row.
-        updateObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, icnIndex + maelstromCloseAnimationCount * 2 );
+        Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, icnIndex + maelstromCloseAnimationCount * 2 );
         if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
-            updateObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount * 3 );
+            Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount * 3 );
         }
     }
 
