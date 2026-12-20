@@ -216,7 +216,7 @@ namespace
         StringReplace( playthroughTimeLimitString, "%{days}", playtest.getMaxDaysInPlaythrough() );
         StringReplace( playthroughTimeLimitString, "%{date}", Game::getDateDescription( playtest.getMaxDaysInPlaythrough() ) );
 
-        std::string playthroughReachedString = std::to_string( playthroughByTimeLimit ) + _( " playthrough(s) reached the specified time limit" );
+        const std::string playthroughReachedString = std::to_string( playthroughByTimeLimit ) + _( " playthrough(s) reached the specified time limit" );
 
         text.set( playthroughCountString + "\n\n" + playthroughTimeLimitString + "\n\n" + playthroughReachedString, fheroes2::FontType::normalWhite() );
         text.draw( activeArea.x, offsetY, activeArea.width, display );
