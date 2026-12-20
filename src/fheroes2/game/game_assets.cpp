@@ -4335,6 +4335,14 @@ namespace
                 // This fixes "Golden Bow" (#63) small artifact icon glowing yellow pixel
                 Copy( _icnVsSprite[id][63], 12, 17, _icnVsSprite[id][63], 16, 12, 1, 1 );
             }
+
+            if ( _icnVsSprite[id].size() == 103 ) {
+                // Add new Resurrection artifacts.
+                _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
+
+                fheroes2::h2d::readImage( "steaming-scroll-artifact-small.image", _icnVsSprite[id][103] );
+            }
+
             break;
         case ICN::ARTIFACT:
             if ( _icnVsSprite[id].size() > 99 ) {
@@ -4365,9 +4373,27 @@ namespace
                     replacePOLAssetWithSW( id, assetIndex );
                 }
             }
+
+            if ( _icnVsSprite[id].size() == 104 ) {
+                // Add new Resurrection artifacts.
+                _icnVsSprite[id].resize( _icnVsSprite[id].size() + 1 );
+
+                fheroes2::h2d::readImage( "steaming-scroll-artifact.image", _icnVsSprite[id][104] );
+            }
+
             break;
         case ICN::OBJNARTI:
             if ( _icnVsSprite[id].size() == 206 ) {
+                // Ultimate Artifact object has 2 major flaws:
+                // - no shadow
+                // - some leftovers from Random Artifact object
+                //
+                // So, let's fix both of them.
+                ApplyPalette( _icnVsSprite[id][164], PAL::GetPalette( PAL::PaletteType::PURPLE ) );
+
+                copyTransformLayer( _icnVsSprite[id][163], _icnVsSprite[id][164] );
+                _icnVsSprite[id][165] = _icnVsSprite[id][162];
+
                 // These are the Price of Loyalty assets.
 
                 // Spell Scroll has an invalid offset by X axis.
@@ -4375,10 +4401,20 @@ namespace
                     _icnVsSprite[id][173].setPosition( 2, _icnVsSprite[id][173].y() );
                 }
 
-                // Make a map sprite for the Magic Book artifact.
-                _icnVsSprite[id].resize( 208 );
+                // Make a map sprite for the Magic Book artifact (indices 206 and 207) and Scroll of the Depths (last two indices).
+                _icnVsSprite[id].resize( 210 );
 
-                // Magic book sprite shadow.
+                // Add new Resurrection artifacts.
+
+                // 206-207: Scroll of the Depths artifact.
+                // TODO: rename steaming scroll.
+                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-shadow.image", _icnVsSprite[id][206] );
+                fheroes2::h2d::readImage( "steaming-scroll-adv-artifact-main.image", _icnVsSprite[id][207] );
+
+                // Add extra Magic Book sprites for the adventure map in Editor.
+                // Warning: these extra Magic Book sprites must be the last two sprites in the vector.
+
+                // Magic Book sprite shadow.
                 fheroes2::Sprite shadow = _icnVsSprite[id][162];
                 FillTransform( shadow, 0, 0, 5, 1, 1U );
                 FillTransform( shadow, 0, 1, 2, 1, 1U );
@@ -4413,24 +4449,17 @@ namespace
 
                 const int32_t shadowOffset = ( 32 - body.width() ) / 2;
 
-                _icnVsSprite[id][206].resize( shadow.width() - shadowOffset, shadow.height() );
-                Copy( shadow, 0, 0, _icnVsSprite[id][206], 0, 0, shadow.width(), shadow.height() );
-                _icnVsSprite[id][206].setPosition( shadow.x() + shadowOffset, shadow.y() );
+                const size_t magicBookShadowIndex = _icnVsSprite[id].size() - 2;
+                const size_t magicBookSpriteIndex = _icnVsSprite[id].size() - 1;
 
-                _icnVsSprite[id][207].resize( 21 + shadowOffset, 32 );
-                _icnVsSprite[id][207].reset();
-                Copy( shadow, shadow.width() - shadowOffset, 0, _icnVsSprite[id][207], 0, shadow.y(), shadowOffset, shadow.height() );
-                Copy( body, 0, 0, _icnVsSprite[id][207], shadowOffset, 0, body.width(), body.height() );
+                _icnVsSprite[id][magicBookShadowIndex].resize( shadow.width() - shadowOffset, shadow.height() );
+                Copy( shadow, 0, 0, _icnVsSprite[id][magicBookShadowIndex], 0, 0, shadow.width(), shadow.height() );
+                _icnVsSprite[id][magicBookShadowIndex].setPosition( shadow.x() + shadowOffset, shadow.y() );
 
-                // Ultimate Artifact object has 2 major flaws:
-                // - no shadow
-                // - some leftovers from Random Artifact object
-                //
-                // So, let's fix both of them.
-                ApplyPalette( _icnVsSprite[id][164], PAL::GetPalette( PAL::PaletteType::PURPLE ) );
-
-                copyTransformLayer( _icnVsSprite[id][163], _icnVsSprite[id][164] );
-                _icnVsSprite[id][165] = _icnVsSprite[id][162];
+                _icnVsSprite[id][magicBookSpriteIndex].resize( 21 + shadowOffset, 32 );
+                _icnVsSprite[id][magicBookSpriteIndex].reset();
+                Copy( shadow, shadow.width() - shadowOffset, 0, _icnVsSprite[id][magicBookSpriteIndex], 0, shadow.y(), shadowOffset, shadow.height() );
+                Copy( body, 0, 0, _icnVsSprite[id][magicBookSpriteIndex], shadowOffset, 0, body.width(), body.height() );
             }
             break;
         case ICN::TWNSDW_5:
@@ -5391,6 +5420,48 @@ namespace
 
             break;
         }
+        case ICN::OBJNWAT2: {
+            auto & images = _icnVsSprite[id];
+            if ( images.size() == 24 ) {
+                // Expand the existing set of Adventure Map objects:
+                // - 1 "Maelstrom" object that has: main (empty) image + 12 animation images divided to 4 horizontal and 2 vertical tiles.
+                // - 2 "Maelstrom" close animation that has: 7 animation images divided to 2 horizontal and 2 vertical tiles.
+
+                constexpr size_t maelstromAnimations = 12;
+                constexpr size_t maelstromCloseAnimations = 7;
+                constexpr size_t maelstromPartsX = 4;
+                constexpr size_t maelstromClosePartsX = 2;
+                constexpr size_t maelstromPartsY = 2;
+                constexpr size_t maelstromAnimationImages = ( maelstromAnimations + 1 ) * maelstromPartsX * maelstromPartsY;
+                constexpr size_t maelstromCloseAnimationImages = maelstromCloseAnimations * maelstromClosePartsX * maelstromPartsY;
+
+                // Maelstrom.
+                size_t imageNumber = images.size();
+                // Object has only animation images but for compatibility we need to have the main image (+1).
+                // The "close" animation is played by a special function and does not need the main image.
+                images.resize( images.size() + maelstromAnimationImages + maelstromCloseAnimationImages );
+
+                auto loadMaelstromSprites = [&]( std::string const & namePrefix, const size_t animationsCount, const size_t partsCountX, const bool skipMainImage ) {
+                    for ( size_t y = 0; y < maelstromPartsY; ++y ) {
+                        for ( size_t x = 0; x < partsCountX; ++x ) {
+                            if ( skipMainImage ) {
+                                ++imageNumber;
+                            }
+                            for ( size_t i = 0; i < animationsCount; ++i ) {
+                                fheroes2::h2d::readImage( namePrefix + std::to_string( i ) + "_x" + std::to_string( x ) + "_y" + std::to_string( y ) + ".image",
+                                                          images[imageNumber] );
+                                ++imageNumber;
+                            }
+                        }
+                    }
+                };
+
+                loadMaelstromSprites( "maelstrom_animation_", maelstromAnimations, maelstromPartsX, true );
+                loadMaelstromSprites( "maelstrom_close_animation_", maelstromCloseAnimations, maelstromClosePartsX, false );
+            }
+
+            break;
+        }
         case ICN::SCENIBKG_EVIL: {
             const int32_t originalId = ICN::SCENIBKG;
             loadICN( originalId );
@@ -5659,6 +5730,12 @@ namespace
             }
             break;
         }
+        case ICN::SHIP_BATTLEFIELD_UNDERWATER_BUBBLES:
+            _icnVsSprite[id].resize( 24 );
+            for ( size_t i = 0; i < _icnVsSprite[id].size(); ++i ) {
+                fheroes2::h2d::readImage( "underwater_battlefield_bubbles_" + std::to_string( i + 1 ) + ".image", _icnVsSprite[id][i] );
+            }
+            break;
         case ICN::CSTLKNGT:
             if ( _icnVsSprite[id].size() > 30 ) {
                 // Knight castle construction images for Archery are swapped.
