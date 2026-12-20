@@ -4254,6 +4254,10 @@ msgstr "Ten artefakt"
 msgid "The total number of obelisks is %{count}."
 msgstr "Na mapie znajduje się %{count} obelisków."
 
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Ustaw promień patrolu w kwadratach:"
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Na mapie nie ma graczy, więc nikt nie może posiadać tego obiektu."
 
@@ -4864,6 +4868,14 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} gracz)"
 
 #, fuzzy
 msgid "Random hero"
@@ -8676,6 +8688,40 @@ msgstr ""
 "Oczarowany, pochylasz się, ale on gryzie cię i ucieka. Na szczęście śmiech z "
 "twojego niefortunnego losu poprawia morale twoich oddziałów."
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Nie posiadasz Księgi Zaklęć."
 
@@ -10186,6 +10232,9 @@ msgstr "Czarny kot"
 
 msgid "Barrel"
 msgstr "Beczka"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "Stworzenia 1. poz."
@@ -12283,6 +12332,23 @@ msgstr ""
 "przedmiotu odkrywasz, że jest to zaklęty szpadel Grabarzy, zaginiony dawno "
 "temu."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"Ten %{name} daje bohaterowi możliwość rzucania zaklęcia %{spell} jeśli "
+"bohater posiada Księgę Zaklęć."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "wybranego przez użytkownika"
 
@@ -12865,6 +12931,9 @@ msgid ""
 msgstr ""
 "Zmienia dotknięte stworzenie w kamień. Skamieniała jednostka otrzymuje "
 "połowę obrażeń z ataku wręcz."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Nie posiadasz Księgi Zaklęć, więc nie możesz rzucić zaklęcia."
