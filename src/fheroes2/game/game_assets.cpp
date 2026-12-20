@@ -5440,7 +5440,7 @@ namespace
                 // The "close" animation is played by a special function and does not need the main image.
                 images.resize( images.size() + maelstromAnimationImages + maelstromCloseAnimationImages );
 
-                auto loadmaelstromSprites = [&]( std::string const & namePrefix, const size_t animationsCount, const size_t partsCountX, const bool skipMainImage ) {
+                auto loadMaelstromSprites = [&]( std::string const & namePrefix, const size_t animationsCount, const size_t partsCountX, const bool skipMainImage ) {
                     for ( size_t y = 0; y < maelstromPartsY; ++y ) {
                         for ( size_t x = 0; x < partsCountX; ++x ) {
                             if ( skipMainImage ) {
@@ -5455,8 +5455,8 @@ namespace
                     }
                 };
 
-                loadmaelstromSprites( "maelstrom_animation_", maelstromAnimations, maelstromPartsX, true );
-                loadmaelstromSprites( "maelstrom_close_animation_", maelstromCloseAnimations, maelstromClosePartsX, false );
+                loadMaelstromSprites( "maelstrom_animation_", maelstromAnimations, maelstromPartsX, true );
+                loadMaelstromSprites( "maelstrom_close_animation_", maelstromCloseAnimations, maelstromClosePartsX, false );
             }
 
             break;
