@@ -11579,7 +11579,7 @@ msgid ""
 "affect damage received from Turrets or Ballistae."
 msgstr ""
 "Înjumătațeste dauna primită de atacurile de la distanță pentru toate unitațile "
-"tale. Nu afectează daune cauzate de turnuri sau Baliste."
+"tale. Nu afectează daune cauzate de turnuri sau baliste."
 
 msgid "Summon Earth Elemental"
 msgstr "Adu elementali de pământ"
