@@ -11578,7 +11578,7 @@ msgid ""
 "Halves damage received from ranged attacks for all of your units. Does not "
 "affect damage received from Turrets or Ballistae."
 msgstr ""
-"Înjumătațeste dauna primită de atacurile de la distanță pentru toate unitațile '
+"Înjumătațeste dauna primită de atacurile de la distanță pentru toate unitațile "
 "tale. Nu afectează daune cauzate de turnuri sau Baliste."
 
 msgid "Summon Earth Elemental"
@@ -11685,7 +11685,7 @@ msgid ""
 "by you."
 msgstr ""
 "Întoarce eroul la satul sau castelul ales, cu condiția ca acesta să fie"
-"controlat de tine.
+"controlat de tine."
 
 msgid "Visions"
 msgstr "Viziuni"
