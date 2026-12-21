@@ -663,6 +663,8 @@ void Resource::BoxSprite::Redraw() const
     }
 }
 
+// !!! WARNING !!!
+// Do not change these functions as they will break map format.
 OStreamBase & operator<<( OStreamBase & stream, const Funds & res )
 {
     return stream << res.wood << res.mercury << res.ore << res.sulfur << res.crystal << res.gems << res.gold;

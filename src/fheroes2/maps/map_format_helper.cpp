@@ -978,8 +978,8 @@ namespace Maps
         for ( const IndexedObjectInfo & info : incorrectObjects ) {
             if ( info.info->id != uid ) {
                 uid = info.info->id;
-                if ( map.resourceMetadata.find( uid ) != map.resourceMetadata.end() ) {
-                    VERBOSE_LOG( "`resourceMetadata` belongs to many objects with same UID: " << uid )
+                if ( map.valueMetadata.find( uid ) != map.valueMetadata.end() ) {
+                    VERBOSE_LOG( "`valueMetadata` belongs to many objects with same UID: " << uid )
                 }
                 if ( map.castleMetadata.find( uid ) != map.castleMetadata.end() ) {
                     VERBOSE_LOG( "`castleMetadata` belongs to many objects with same UID: " << uid )
@@ -1181,6 +1181,14 @@ namespace Maps
                 (void)isMetadataEmplaced;
 #endif
             }
+            else if ( objectType == MP2::OBJ_MAELSTROM ) {
+                const auto [dummy, isMetadataEmplaced] = map.valueMetadata.try_emplace( uid );
+                assert( isMetadataEmplaced );
+
+#ifdef NDEBUG
+                (void)isMetadataEmplaced;
+#endif
+            }
         }
         else if ( group == ObjectGroup::ADVENTURE_ARTIFACTS ) {
             assert( index < getObjectsByGroup( group ).size() );
@@ -1191,6 +1199,20 @@ namespace Maps
 #ifdef NDEBUG
             (void)isMetadataEmplaced;
 #endif
+        }
+        else if ( group == Maps::ObjectGroup::ADVENTURE_TREASURES ) {
+            const auto & objects = getObjectsByGroup( group );
+
+            assert( index < objects.size() );
+            const auto objectType = objects[index].objectType;
+            if ( objectType == MP2::OBJ_RESOURCE ) {
+                const auto [dummy, isMetadataEmplaced] = map.valueMetadata.try_emplace( uid );
+                assert( isMetadataEmplaced );
+
+#ifdef NDEBUG
+                (void)isMetadataEmplaced;
+#endif
+            }
         }
     }
 
