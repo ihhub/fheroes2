@@ -238,7 +238,7 @@ namespace
 
         // For positive height the arc top will be y = 0, for negative - arc will be flipped for 'y' coordinate.
         // TODO: consider height offset from previous arc part.
-        const int32_t y0 = std::min( height : 0 );
+        const int32_t y0 = std::min( height, 0 );
 
         // Coefficients for multipliers of 'pow1' and 'pow2' degrees.
         const double k1 = ( height * ( 1 - pow2Ratio ) ) / std::pow( width, pow1 );
