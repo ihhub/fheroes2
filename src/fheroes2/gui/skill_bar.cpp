@@ -176,8 +176,7 @@ void PrimarySkillsBar::RedrawItem( int & skill, const fheroes2::Rect & pos, fher
             skillValueText = _isEditMode ? prepareEditModeText( _hero->getPowerBaseValue(), _hero->GetPowerModifier() ) : std::to_string( _hero->GetPower() );
             break;
         case Skill::Primary::KNOWLEDGE:
-            skillValueText
-                = _isEditMode ? prepareEditModeText( _hero->getKnowledgeBaseValue(), _hero->GetKnowledgeModifier() ) : std::to_string( _hero->GetKnowledge() );
+            skillValueText = _isEditMode ? prepareEditModeText( _hero->getKnowledgeBaseValue(), _hero->GetKnowledgeModifier() ) : std::to_string( _hero->GetKnowledge() );
             break;
         default:
             // Your primary skill is different. Make sure that the logic is correct!
