@@ -701,7 +701,7 @@ void AIWorldPathfinder::processWorldMap()
         assert( castleIndex != _pathStart && _cache[castleIndex]._from == -1 );
 
         const uint32_t cost = spell.movePoints();
-        const uint32_t remaining = std::max<uint32_t>( 0,  _remainingMovePoints - cost );
+        const uint32_t remaining = std::max<uint32_t>( 0, _remainingMovePoints - cost );
 
         _cache[castleIndex].update( _pathStart, cost, remaining );
 
