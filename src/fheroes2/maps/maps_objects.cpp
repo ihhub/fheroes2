@@ -372,8 +372,8 @@ IStreamBase & operator>>( IStreamBase & stream, MapEvent & obj )
         stream >> obj.secondarySkill >> obj.experience;
     }
 
-    static_assert( LAST_SUPPORTED_FORMAT_VERSION < FORMAT_VERSION_1190_RELEASE, "Remove the logic below." );
-    if ( Game::GetVersionOfCurrentSaveFile() < FORMAT_VERSION_1190_RELEASE ) {
+    static_assert( LAST_SUPPORTED_FORMAT_VERSION < FORMAT_VERSION_PRE1_1190_RELEASE, "Remove the logic below." );
+    if ( Game::GetVersionOfCurrentSaveFile() < FORMAT_VERSION_PRE1_1190_RELEASE ) {
         obj.troop = {};
     }
     else {

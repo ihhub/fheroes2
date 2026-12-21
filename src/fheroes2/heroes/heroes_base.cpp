@@ -597,7 +597,9 @@ bool HeroBase::CanCastSpell( const Spell & spell, std::string * res /* = nullptr
 
 void HeroBase::SpellCasted( const Spell & spell )
 {
-    _spellPoints -= std::min( spell.spellPoints( this ), _spellPoints );
+    const uint32_t spellPointsToRemove{ spell.spellPoints( this ) };
+
+    _spellPoints -= std::min( spellPointsToRemove, _spellPoints );
 
     const uint32_t requiredMovePoints{ spell.movePoints() };
 
@@ -606,6 +608,28 @@ void HeroBase::SpellCasted( const Spell & spell )
     if ( requiredMovePoints > 0 ) {
         // A sleeping hero cannot move so wake him up.
         ResetModes( Heroes::SLEEPER );
+    }
+
+    const fheroes2::ArtifactBonus freeSpellBonus{ fheroes2::ArtifactBonusType::ADD_FREE_SPELL };
+
+    for ( auto & artifact : GetBagArtifacts() ) {
+        if ( !artifact.isValid() ) {
+            continue;
+        }
+
+        const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( artifact.GetID() ).bonuses;
+        auto iter = std::find( bonuses.begin(), bonuses.end(), freeSpellBonus );
+        if ( ( iter != bonuses.end() ) && ( artifact.getSpellId() == spell.GetID() ) ) {
+            // Make sure that no spell points are being used.
+            assert( spellPointsToRemove == 0 );
+
+            artifact.decreaseUsageCount();
+            if ( artifact.getUsageCount() == 0 ) {
+                GetBagArtifacts().RemoveArtifact( artifact );
+            }
+
+            break;
+        }
     }
 }
 

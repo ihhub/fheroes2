@@ -33,7 +33,7 @@
 
 namespace
 {
-    // This container was chosen intentionally to support future modding.
+    // This container type was chosen intentionally to support future modding.
     std::vector<fheroes2::ArtifactData> artifactData;
 
     void populateArtifactData()
@@ -579,6 +579,8 @@ namespace
                       "A dirty shovel has been thrust into a dirt mound nearby. Upon investigation, you discover it to be the enchanted shovel of the Gravediggers, long thought lost by mortals." ),
                   {},
                   {} },
+                // Resurrection artifacts.
+                { gettext_noop( "Scroll of the Depths" ), gettext_noop( "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) with no casting cost." ), gettext_noop( "You meet an old sea captain who lost his ship to the abyss. Upon hearing your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam drifts out from its seaweed parchment." ), {}, {} },
             };
 
         assert( artifactData.size() == ( Artifact::ARTIFACT_COUNT ) );
@@ -813,6 +815,10 @@ namespace
 
         artifactData[Artifact::SPADE_NECROMANCY].bonuses.emplace_back( fheroes2::ArtifactBonusType::NECROMANCY_SKILL, 10 );
 
+        // Resurrection artifacts.
+        // Free Summon Water Elementals spell for 5 times.
+        artifactData[Artifact::SCROLL_OF_THE_DEPTHS].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
+
         for ( const fheroes2::ArtifactData & artifact : artifactData ) {
             if ( artifact.bonuses.empty() && artifact.curses.empty() ) {
                 // Artifact info is not populated properly. An artifact with no effects cannot exist.
@@ -821,6 +827,10 @@ namespace
 
             for ( const fheroes2::ArtifactBonus & bonus : artifact.bonuses ) {
                 if ( bonus.value < 0 ) {
+                    assert( 0 );
+                }
+
+                if ( bonus.extraValue < 0 ) {
                     assert( 0 );
                 }
             }
@@ -946,7 +956,7 @@ namespace fheroes2
         return false;
     }
 
-    std::string ArtifactData::getDescription( const int extraParameter ) const
+    std::string ArtifactData::getDescription( const int32_t value, const int32_t extraValue ) const
     {
         std::string description( _( untranslatedBaseDescription ) );
 
@@ -955,27 +965,35 @@ namespace fheroes2
         std::vector<ArtifactBonus>::const_iterator foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_SPELL ) );
         if ( foundBonus != bonuses.end() ) {
             if ( foundBonus->value == Spell::NONE ) {
-                if ( extraParameter == Spell::NONE ) {
+                if ( value == Spell::NONE ) {
                     // This is a case when artifact description is viewed from list in Battle Only mode or in Editor.
                     StringReplace( description, "%{spell}", _( "spellBonus|selected by user" ) );
                 }
                 else {
-                    StringReplace( description, "%{spell}", Spell( extraParameter ).GetName() );
+                    StringReplace( description, "%{spell}", Spell( value ).GetName() );
                 }
             }
             else {
                 StringReplace( description, "%{spell}", Spell( foundBonus->value ).GetName() );
             }
         }
-        else if ( !bonuses.empty() ) {
-            StringReplace( description, "%{count}", bonuses.front().value );
-        }
-        else if ( !curses.empty() ) {
-            StringReplace( description, "%{count}", curses.front().value );
-        }
         else {
-            // An artifact that does nothing? Check your logic!
-            assert( 0 );
+            foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_FREE_SPELL ) );
+            if ( foundBonus != bonuses.end() ) {
+                // Extra parameter is a dynamic in-game value and should be set during the gameplay.
+                StringReplace( description, "%{spell}", Spell( ( value > 0 ) ? value : foundBonus->value ).GetName() );
+                StringReplace( description, "%{count}", ( extraValue > 0 ) ? extraValue : foundBonus->extraValue );
+            }
+            else if ( !bonuses.empty() ) {
+                StringReplace( description, "%{count}", bonuses.front().value );
+            }
+            else if ( !curses.empty() ) {
+                StringReplace( description, "%{count}", curses.front().value );
+            }
+            else {
+                // An artifact that does nothing? Check your logic!
+                assert( 0 );
+            }
         }
 
         return description;

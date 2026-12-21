@@ -56,10 +56,12 @@ namespace fheroes2
         AREA_REVEAL_DISTANCE,
         ADD_SPELL,
         NECROMANCY_SKILL,
+        ADD_FREE_SPELL,
 
         // These bonuses are unique per artifact type but the effect is multiplied with different artifact types.
         SURRENDER_COST_REDUCTION_PERCENT,
 
+        // TODO: use a single bonus type and store spell ID for checks.
         CURSE_SPELL_COST_REDUCTION_PERCENT,
         BLESS_SPELL_COST_REDUCTION_PERCENT,
         SUMMONING_SPELL_COST_REDUCTION_PERCENT,
@@ -78,6 +80,7 @@ namespace fheroes2
         SUMMONING_SPELL_EXTRA_EFFECTIVENESS_PERCENT,
 
         // All bonuses below are unique per hero. They do not require any extra values. Only one artifact with such bonus will be used.
+        // TODO: use a single bonus type and store spell ID for checks.
         CURSE_SPELL_IMMUNITY,
         HYPNOTIZE_SPELL_IMMUNITY,
         DEATH_SPELL_IMMUNITY,
@@ -118,6 +121,7 @@ namespace fheroes2
         explicit ArtifactBonus( const ArtifactBonusType type_ )
             : type( type_ )
             , value( 0 )
+            , extraValue( 0 )
         {
             // Do nothing.
         }
@@ -125,6 +129,15 @@ namespace fheroes2
         ArtifactBonus( const ArtifactBonusType type_, const int32_t value_ )
             : type( type_ )
             , value( value_ )
+            , extraValue( 0 )
+        {
+            // Do nothing.
+        }
+
+        ArtifactBonus( const ArtifactBonusType type_, const int32_t value_, const int32_t extraValue_ )
+            : type( type_ )
+            , value( value_ )
+            , extraValue( extraValue_ )
         {
             // Do nothing.
         }
@@ -137,6 +150,7 @@ namespace fheroes2
         ArtifactBonusType type;
 
         int32_t value;
+        int32_t extraValue;
     };
 
     struct ArtifactCurse
@@ -191,7 +205,7 @@ namespace fheroes2
         std::vector<ArtifactBonus> bonuses;
         std::vector<ArtifactCurse> curses;
 
-        std::string getDescription( const int extraParameter ) const;
+        std::string getDescription( const int32_t value, const int32_t extraValue = 0 ) const;
     };
 
     const ArtifactData & getArtifactData( const int artifactId );
