@@ -248,8 +248,7 @@ namespace
         combined.reset();
 
         fheroes2::Copy( original, 0, 0, combined, 0, 0, original.width(), original.height() );
-        fheroes2::Blit( digit, 0, 0, combined, original.width() + offset.x, combined.height() - digit.height() + std::min( 0, offset.y ), digit.width(),
-                        digit.height() );
+        fheroes2::Blit( digit, 0, 0, combined, original.width() + offset.x, combined.height() - digit.height() + std::min( 0, offset.y ), digit.width(), digit.height() );
 
         return combined;
     }
