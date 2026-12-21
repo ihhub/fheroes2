@@ -74,7 +74,7 @@
 
 namespace
 {
-    const int32_t ultimateArtifactOffset = 9;
+    constexpr int32_t ultimateArtifactOffset{ 9 };
 
     Artifact getUltimateArtifact()
     {
@@ -760,7 +760,7 @@ bool World::loadResurrectionMap( const std::string & filename )
     const auto & monsterObjects = Maps::getObjectsByGroup( Maps::ObjectGroup::MONSTERS );
 
 #if defined( WITH_DEBUG )
-    std::set<uint32_t> resourceMetadataUIDs;
+    std::set<uint32_t> valueMetadataUIDs;
     std::set<uint32_t> castleMetadataUIDs;
     std::set<uint32_t> heroMetadataUIDs;
     std::set<uint32_t> sphinxMetadataUIDs;
@@ -1147,6 +1147,19 @@ bool World::loadResurrectionMap( const std::string & filename )
 
                     map_objects.add( std::move( signObject ) );
                 }
+                else if ( waterObjects[object.index].objectType == MP2::OBJ_MAELSTROM ) {
+#if defined( WITH_DEBUG )
+                    valueMetadataUIDs.emplace( object.id );
+#endif
+                    std::array<uint32_t, 3> & tileData = vec_tiles[static_cast<int32_t>( tileId )].metadata();
+
+                    tileData[0] = map.valueMetadata[object.id].count;
+
+                    // Set random monsters of level 6.
+                    const std::vector<int> monsters{ Monster::GIANT, Monster::PHOENIX, Monster::CYCLOPS };
+                    tileData[1] = static_cast<uint32_t>( Rand::Get( monsters ) );
+                    tileData[2] = Rand::Get( 1, 3 );
+                }
             }
             else if ( object.group == Maps::ObjectGroup::ADVENTURE_ARTIFACTS ) {
 #if defined( WITH_DEBUG )
@@ -1218,16 +1231,16 @@ bool World::loadResurrectionMap( const std::string & filename )
                 assert( object.index < treasuresObjects.size() );
                 const auto & objectInfo = treasuresObjects[object.index];
 
-                if ( objectInfo.objectType == MP2::OBJ_RESOURCE && map.resourceMetadata.find( object.id ) != map.resourceMetadata.end() ) {
+                if ( objectInfo.objectType == MP2::OBJ_RESOURCE && map.valueMetadata.find( object.id ) != map.valueMetadata.end() ) {
                     // Some maps might be corrupted or broken due to issues in the older versions of the Editor.
 #if defined( WITH_DEBUG )
-                    resourceMetadataUIDs.emplace( object.id );
+                    valueMetadataUIDs.emplace( object.id );
 #endif
 
                     std::array<uint32_t, 3> & tileData = vec_tiles[static_cast<int32_t>( tileId )].metadata();
 
                     tileData[0] = objectInfo.metadata[0];
-                    tileData[1] = map.resourceMetadata[object.id].count;
+                    tileData[1] = map.valueMetadata[object.id].count;
                 }
             }
             else if ( object.group == Maps::ObjectGroup::ADVENTURE_POWER_UPS ) {
@@ -1283,7 +1296,7 @@ bool World::loadResurrectionMap( const std::string & filename )
     }
 
 #if defined( WITH_DEBUG )
-    assert( resourceMetadataUIDs.size() == map.resourceMetadata.size() );
+    assert( valueMetadataUIDs.size() == map.valueMetadata.size() );
     assert( castleMetadataUIDs.size() == map.castleMetadata.size() );
     assert( heroMetadataUIDs.size() == map.heroMetadata.size() );
     assert( sphinxMetadataUIDs.size() == map.sphinxMetadata.size() );
@@ -1293,8 +1306,8 @@ bool World::loadResurrectionMap( const std::string & filename )
     assert( monsterMetadataUIDs.size() == map.monsterMetadata.size() );
     assert( artifactMetadataUIDs.size() == map.artifactMetadata.size() );
 
-    for ( const uint32_t uid : resourceMetadataUIDs ) {
-        assert( map.resourceMetadata.find( uid ) != map.resourceMetadata.end() );
+    for ( const uint32_t uid : valueMetadataUIDs ) {
+        assert( map.valueMetadata.find( uid ) != map.valueMetadata.end() );
     }
 
     for ( const uint32_t uid : castleMetadataUIDs ) {
@@ -1455,7 +1468,7 @@ bool World::ProcessNewMP2Map( const std::string & filename, const bool checkPoLO
     }
 
     // Set up Ultimate Artifact.
-    setUltimateArtifact();
+    setUltimateArtifact( true );
 
     PostLoad( true, false );
 
@@ -1484,7 +1497,7 @@ bool World::_processNewResurrectionMap( const std::string & filename )
     }
 
     // Set up Ultimate Artifact.
-    setUltimateArtifact();
+    setUltimateArtifact( false );
 
     PostLoad( true, false );
 
@@ -1621,6 +1634,10 @@ bool World::updateTileMetadata( Maps::Tile & tile, const MP2::MapObjectType obje
         break;
     }
 
+    case MP2::OBJ_MAELSTROM:
+        // The Maelstrom metadata is set on map load and used directly in hero actions code. Metadata should not be reset here!
+        break;
+
     default:
         // Remove any metadata from other objects.
         resetObjectMetadata( tile );
@@ -1630,7 +1647,7 @@ bool World::updateTileMetadata( Maps::Tile & tile, const MP2::MapObjectType obje
     return true;
 }
 
-void World::setUltimateArtifact()
+void World::setUltimateArtifact( const bool isOriginalMap )
 {
     int32_t tileId = -1;
     int32_t radius = 0;
@@ -1684,11 +1701,22 @@ void World::setUltimateArtifact()
         std::vector<int32_t> pool;
         pool.reserve( vec_tiles.size() / 2 );
 
-        for ( const Maps::Tile & tile : vec_tiles ) {
-            const int32_t idx = tile.GetIndex();
+        if ( isOriginalMap ) {
+            for ( const Maps::Tile & tile : vec_tiles ) {
+                const int32_t idx = tile.GetIndex();
 
-            if ( checkTileForSuitabilityForUltArt( idx ) ) {
-                pool.push_back( idx );
+                if ( checkTileForSuitabilityForUltArt( idx ) ) {
+                    pool.push_back( idx );
+                }
+            }
+        }
+        else {
+            for ( const Maps::Tile & tile : vec_tiles ) {
+                const int32_t idx = tile.GetIndex();
+
+                if ( getTile( idx ).isSuitableForUltimateArtifact() ) {
+                    pool.push_back( idx );
+                }
             }
         }
 
@@ -1718,12 +1746,14 @@ void World::setUltimateArtifact()
         assert( std::find( pool.begin(), pool.end(), tileId ) == pool.end() );
         pool.push_back( tileId );
 
-        pool.erase( std::remove_if( pool.begin(), pool.end(),
-                                    [&checkTileForSuitabilityForUltArt]( const int32_t idx ) { return !checkTileForSuitabilityForUltArt( idx ); } ),
-                    pool.end() );
+        if ( isOriginalMap ) {
+            pool.erase( std::remove_if( pool.begin(), pool.end(),
+                                        [&checkTileForSuitabilityForUltArt]( const int32_t idx ) { return !checkTileForSuitabilityForUltArt( idx ); } ),
+                        pool.end() );
+        }
 
         // If this assertion blows up then the map is corrupted.
-        // The Editor has the same Ultimate Artifact placement conditions as the game.
+        // The Original Editor limits the placement of the Ultimate Artifact (See ultimateArtifactOffset). The fheroes2 Editor does not have the same limits.
         assert( !pool.empty() );
 
         if ( !pool.empty() ) {

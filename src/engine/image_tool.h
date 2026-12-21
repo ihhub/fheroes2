@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2020 - 2025                                             *
+ *   Copyright (C) 2020 - 2026                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -35,6 +35,8 @@ namespace fheroes2
 
     // Save an image into file. 'background' represents palette index from the original palette. Recommended value is 23.
     bool Save( const Image & image, const std::string & path, const uint8_t background );
+
+    bool Save( const Image & image, const std::string & path, const std::vector<uint8_t> & palette );
 
     bool Load( const std::string & path, Image & image );
 

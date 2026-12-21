@@ -4232,6 +4232,10 @@ msgstr "Цей артефакт"
 msgid "The total number of obelisks is %{count}."
 msgstr "Загальна кількість обелісків - %{count}."
 
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Встановити радіус патрулювання в стільниках:"
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr "На мапі немає гравців, тому ніхто не може володіти цим об'єктом."
 
@@ -4850,6 +4854,18 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} гравець)"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Випадкове Місто"
 
 msgid "Animation"
 msgstr "Анімація"
@@ -8680,6 +8696,40 @@ msgstr ""
 "Зачаровані, ви простягаєте руку, але він кусає вас і тікає. Принаймні, сміх "
 "над вашою невдачею піднімає дух ваших солдатів."
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Відсутня книга магії."
 
@@ -10183,6 +10233,9 @@ msgstr "Чорний Кіт"
 
 msgid "Barrel"
 msgstr "Бочка"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "істоти 1-го рівня"
@@ -12249,6 +12302,23 @@ msgstr ""
 "Брудна лопата стирчить з кургану неподалік. Обстеживши її, ви зрозуміли, що "
 "це зачарована лопата Гробарів, яку смертні давно вважали втраченою."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"Цей %{name} дозволяє герою використовувати закляття %{spell}, якщо він має "
+"Книгу Магії."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "вибирає користувач"
 
@@ -12815,6 +12885,9 @@ msgid ""
 msgstr ""
 "Обертає уражену істоту на камінь. Скам'яніла істота отримує половину "
 "ушкоджень від безпосередньої атаки."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "У вас немає Книги Магії, то ж ви не можете вичаклувати закляття."

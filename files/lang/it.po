@@ -4246,6 +4246,9 @@ msgstr "con 1 artefatto."
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
+msgid "Set Maelstrom Radius:"
+msgstr ""
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
 
@@ -4903,6 +4906,16 @@ msgstr "Giocatore %{color}"
 #, fuzzy
 msgid "editor|%{count} %{resource}"
 msgstr "Scegli quantità di %{resource}:"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr "Giocatore %{color}"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Città casuale"
 
 #, fuzzy
 msgid "Animation"
@@ -8274,6 +8287,40 @@ msgid ""
 "misfortune lifts your troops' spirits."
 msgstr ""
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 #, fuzzy
 msgid "No spell book is present."
 msgstr "Nessuna magia disponibile."
@@ -9719,6 +9766,9 @@ msgstr "La Perla Nera"
 #, fuzzy
 msgid "Barrel"
 msgstr "Barriera"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr ""
@@ -11521,6 +11571,20 @@ msgid ""
 "lost by mortals."
 msgstr ""
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr ""
 
@@ -12099,6 +12163,9 @@ msgid ""
 msgstr ""
 "Trasforma la creatura colpita in pietra. Una creatura impietrita subisce "
 "metà dei danni da un attacco diretto."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr ""

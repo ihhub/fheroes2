@@ -4368,6 +4368,9 @@ msgstr "với 1 bảo vật."
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
+msgid "Set Maelstrom Radius:"
+msgstr ""
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
 
@@ -5047,6 +5050,16 @@ msgstr "người chơi mầu %{color}"
 #, fuzzy
 msgid "editor|%{count} %{resource}"
 msgstr "Chọn số lượng %{resource}:"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr "người chơi mầu %{color}"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Ngẫu nhiên Thị trấn"
 
 #, fuzzy
 msgid "Animation"
@@ -8906,6 +8919,40 @@ msgid ""
 "misfortune lifts your troops' spirits."
 msgstr ""
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Không có cuốn sách thần chú nào hiện diện."
 
@@ -10430,6 +10477,9 @@ msgstr "Ngọc trai Đen"
 #, fuzzy
 msgid "Barrel"
 msgstr "Rào chắn"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr ""
@@ -12599,6 +12649,23 @@ msgstr ""
 "phát hiện ra đó là chiếc xẻng bị phù phép của Gravediggers, người phàm tưởng "
 "đã thất lạc từ lâu."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"%{name} này cung cấp cho tướng của ngươi khả năng sử dụng phép thuật %"
+"{spell} nếu cho tướng của ngươi có Sách Phép."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "chọn bởi người dùng"
 
@@ -13170,6 +13237,9 @@ msgid ""
 msgstr ""
 "Biến sinh vật bị ảnh hưởng thành đá. Một sinh vật hóa đá nhận một nửa sát "
 "thương từ đòn tấn công trực tiếp."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Ngươi không có Sách Phép, nên ngươi không thể niệm chú một phép."
