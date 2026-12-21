@@ -4194,6 +4194,9 @@ msgstr "Bu eser"
 msgid "The total number of obelisks is %{count}."
 msgstr "Toplam dikilitaş sayısı %{count}."
 
+msgid "Set Maelstrom Radius:"
+msgstr ""
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Haritada oyuncu yok, dolayısıyla bu nesneye kimse sahip olamaz."
 
@@ -4813,6 +4816,16 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr "%{resource} sayısını seç:"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Yapılan Büyü"
 
 msgid "Animation"
 msgstr "Animasyon"
@@ -8572,6 +8585,57 @@ msgstr ""
 " olarak eğilirsiniz ama sizi ısırır ve kaçar. En azından talihsizliğinize "
 "gülen gülüşler askerlerinizin moralini yükseltir."
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+"Anafor önünüzde ağzını açıyor, karanlık suları bilinmeyen derinliklere doğru "
+"dökülüyor. Aşağıda neyin beklediğini göremiyorsunuz.\n"
+"Derinlerde ne yattığını keşfetmeye cesaret ediyor musunuz?"
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+"Geminin güvertesinden, kabarcıkların içine hapsolmuş bir grup %{monsters} ve "
+"bir %{artifact} fark ediyorsunuz; ancak geminiz yeniden su yüzüne çıkmadan "
+"önce yalnızca biri için vaktiniz var.\n"
+"Yaratıkları mı kurtaracaksınız yoksa eseri mi kapacaksınız?"
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+"Yaratıkları, kurtarılmalarının karşılığı olarak ordunuza katabilir ya da "
+"deneyim karşılığında onlara özgürlüklerini bahşedebilirsiniz."
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+"Geminin güvertesinden, bir kabarcığın içine hapsolmuş bir grup %{monsters} "
+"fark ediyorsunuz. Son anda yaratıkları kurtarıyorsunuz."
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+"Geminin güvertesinden, kabarcıkların içine hapsolmuş bir grup %{monsters} ve "
+"bir %{artifact} fark ediyorsunuz; ancak geminiz yeniden su yüzüne çıkmadan "
+"önce yalnızca biri için vaktiniz var.\n"
+"Yaratıkları kurtarıp %{value} deneyimle mi ödüllendirileceksiniz yoksa eseri "
+"mi kapacaksınız?"
+
+msgid "For this noble act you gain %{value} experience."
+msgstr "Bu soylu davranışınız için %{value} deneyim kazandınız."
+
+#, fuzzy
 msgid "No spell book is present."
 msgstr "Büyü kitabı mevcut değil."
 
@@ -10059,6 +10123,9 @@ msgstr "Kara Kedi"
 
 msgid "Barrel"
 msgstr "Fıçı"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "seviye 1 yaratıkları"
@@ -12131,6 +12198,20 @@ msgstr ""
 " ölümlüler tarafından uzun süredir kayıp zannedilen Mezarcıların büyülü "
 "küreği olduğunu keşfedersiniz."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "kullanıcı tarafından seçildi"
 
@@ -12701,6 +12782,9 @@ msgid ""
 msgstr ""
 "Etkilenen yaratığı taşa çevirir. Taşlaştırılmış bir yaratık doğrudan "
 "saldırıdan yarı hasar alır."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Büyü Kitabınız yok, bu yüzden büyü yapamazsınız."

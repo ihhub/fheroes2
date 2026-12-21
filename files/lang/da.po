@@ -4302,6 +4302,10 @@ msgstr "Dette artefakt"
 msgid "The total number of obelisks is %{count}."
 msgstr "Det samlede antal obelisker er %{count}."
 
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Indstil patruljeradius i feltantal:"
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Der er ingen spillere på kortet, så ingen kan eje dette objekt."
 
@@ -4919,6 +4923,18 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} player)"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Tilfældig by"
 
 msgid "Animation"
 msgstr "Animation"
@@ -8734,6 +8750,40 @@ msgstr ""
 "Charmeret bøjer du dig ned, men den bider dig og flygter. I det mindste "
 "løfter latteren over din uheldige situation dine troppers humør."
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Der er ingen magibog at finde."
 
@@ -10216,6 +10266,9 @@ msgstr "Sort Kat"
 
 msgid "Barrel"
 msgstr "Tønde"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "niveau 1 væsener"
@@ -12291,6 +12344,23 @@ msgstr ""
 "søgen opdager du, at det er dødgravernes fortryllede skovl, som man længe "
 "har troet var gået tabt for dødelige."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"%{name} giver helten mulighed for at kaste besværgelsen %{spell}, hvis denne "
+"har en magibog."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "Valgt af bruger"
 
@@ -12902,6 +12972,9 @@ msgid ""
 msgstr ""
 "Forvandler den berørte trop til sten. En forstenet trop får halv skade fra "
 "et direkte angreb."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Du har ingen magibog, så du kan ikke kaste magi."

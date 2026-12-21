@@ -192,8 +192,8 @@ namespace fheroes2
         case ActionType::ARTIFACT_METADATA:
             _action = std::make_unique<MetadataMapAction<Maps::Map_Format::ArtifactMetadata>>( mapFormat.artifactMetadata );
             break;
-        case ActionType::RESOURCE_METADATA:
-            _action = std::make_unique<MetadataMapAction<Maps::Map_Format::ResourceMetadata>>( mapFormat.resourceMetadata );
+        case ActionType::VALUE_METADATA:
+            _action = std::make_unique<MetadataMapAction<Maps::Map_Format::ValueMetadata>>( mapFormat.valueMetadata );
             break;
         default:
             // Did you add a new action type? Add the missing logic!
