@@ -11715,154 +11715,160 @@ msgid "Random Spell"
 msgstr "Vrajă aleatorie"
 
 msgid "Randomly selected spell of any level."
-msgstr ""
+msgstr "Vrajă de orice nivel selectată aleator."
 
 msgid "Random 1st Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 1."
 
 msgid "Randomly selected 1st level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 1 selectată aleator."
 
 msgid "Random 2nd Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 2."
 
 msgid "Randomly selected 2nd level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 2 selectată aleator."
 
 msgid "Random 3rd Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 3."
 
 msgid "Randomly selected 3rd level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 3 selectată aleator."
 
 msgid "Random 4th Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 4."
 
 msgid "Randomly selected 4th level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 4 selectată aleator."
 
 msgid "Random 5th Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 5."
 
 msgid "Randomly selected 5th level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 5 selectată aleator."
 
 msgid "Petrification"
-msgstr ""
+msgstr "Pietrificare"
 
 msgid ""
 "Turns the affected creature into stone. A petrified creature receives half "
 "damage from a direct attack."
-msgstr ""
+msgstr "Transformă creatura afectată în piatră. O creatura împietrita primeste"
+"jumatate de daună de la un atac direct."
 
 msgid "spellCast|%{count} use(s)"
-msgstr ""
+msgstr "Folosire(i) spellCast|%{count}"
 
 msgid "You have no Magic Book, so you cannot cast a spell."
-msgstr ""
+msgstr "Nu deții o Carte de Vrăji, asa ca nu poți arunca o vrajă."
 
 msgid "No spell to cast."
 msgstr "Nicio vrajă disponibilă."
 
 msgid "Your hero has %{sp} spell points remaining out of %{max}."
-msgstr ""
+msgstr "Eroul tau mai are %{sp} puncte de vrajă rămase din cele %{max}."
 
 msgid "View Adventure Spells"
-msgstr ""
+msgstr "Vezi Vrăjile de Aventură"
 
 msgid "View Combat Spells"
-msgstr ""
+msgstr "Vezi Vrajile de Luptă"
 
 msgid "View previous page"
-msgstr ""
+msgstr "Vezi pagina precedentă."
 
 msgid "View next page"
-msgstr ""
+msgstr "Vezi pagina următoare."
 
 msgid "Close Spellbook"
-msgstr ""
+msgstr "Închide cartea de vrăji."
 
 msgid "View %{spell}"
-msgstr ""
+msgstr "Vezi %{spell}"
 
 msgid "This spell does %{damage} points of damage."
-msgstr ""
+msgstr "Această vrajă loveste %{damage} de puncte de viată."
 
 msgid ""
 "This spell summons\n"
 "%{count} %{monster}."
 msgstr ""
+"Această vrajă aduce \n"
+"%{count} %{monster}."
+
 
 msgid "This spell restores %{hp} HP."
-msgstr ""
+msgstr "Această vrajă reface %{hp} HP."
 
 msgid "This spell summons %{count} %{monster} to guard the mine."
-msgstr ""
+msgstr "Această vrajă aduce %{count} %{monster} să apere mina."
 
 msgid "The nearest town is %{town}."
-msgstr ""
+msgstr "Cel mai apropiat sat este %{town}."
 
 msgid "This town is occupied by your hero %{hero}."
-msgstr ""
+msgstr "Acest sat este ocupat de eroul tau, %{hero}."
 
 msgid ""
 "This spell controls up to\n"
 "%{hp} HP."
 msgstr ""
+"Această vrajă controleaza pana la \n"
+"%{hp} HP."
 
 msgid "The ultimate artifact is really the %{name}."
-msgstr ""
+msgstr "Artefactul suprem este, de fapt, %{name}."
 
 msgid "The ultimate artifact may be found in the %{name} regions of the world."
-msgstr ""
+msgstr "Artefactul suprem poate să fie găsit în regiunile %{name} ale lumii."
 
 msgid "north-west"
-msgstr ""
+msgstr "nord-vest"
 
 msgid "north"
-msgstr ""
+msgstr "nord"
 
 msgid "north-east"
-msgstr ""
+msgstr "nord-est"
 
 msgid "west"
-msgstr ""
+msgstr "vest"
 
 msgid "center"
-msgstr ""
+msgstr "centru"
 
 msgid "east"
-msgstr ""
+msgstr "est"
 
 msgid "south-west"
-msgstr ""
+msgstr "sud-vest"
 
 msgid "south"
-msgstr ""
+msgstr "sud"
 
 msgid "south-east"
-msgstr ""
+msgstr "sud-est"
 
 msgid "The truth is out there."
-msgstr ""
+msgstr "Adevărul este undeva acolo."
 
 msgid "The dark side is stronger."
-msgstr ""
+msgstr "Tabăra întunecată este mai puterincă."
 
 msgid "The end of the world is near."
-msgstr ""
+msgstr "Sfarsitul lumii este aproape."
 
 msgid "The bones of Lord Slayer are buried in the foundation of the arena."
-msgstr ""
+msgstr "Oasele Ucigasului de Lorzi sunt îngropate in fundația arenei."
 
 msgid "A Black Dragon will take out a Titan any day of the week."
-msgstr ""
+msgstr "Un Dragon Negru poate să doboare un Titan în orice zi a săptămânii."
 
 msgid "He told her: Yada yada yada... and then she said: Blah, blah, blah..."
-msgstr ""
+msgstr "El i-a spus: Yada yaha yada... si ea i-a spus: Bla, bla, bla..."
 
 msgid "An unknown force is being resurrected..."
-msgstr ""
+msgstr "O fortă necunoscută este reinviată..."
 
 #, fuzzy
 #~ msgid "Conditions:"
