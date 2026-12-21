@@ -11810,7 +11810,7 @@ msgid ""
 "This spell summons\n"
 "%{count} %{monster}."
 msgstr ""
-"Această vrajă aduce \n"
+"Această vrajă aduce\n"
 "%{count} %{monster}."
 
 
@@ -11830,7 +11830,7 @@ msgid ""
 "This spell controls up to\n"
 "%{hp} HP."
 msgstr ""
-"Această vrajă controleaza pana la \n"
+"Această vrajă controleaza până la\n"
 "%{hp} HP."
 
 msgid "The ultimate artifact is really the %{name}."
