@@ -1156,7 +1156,7 @@ bool World::loadResurrectionMap( const std::string & filename )
                     tileData[0] = map.valueMetadata[object.id].count;
 
                     // Set random monsters of level 6.
-                    const std::vector<int> monsters{ Monster::GIANT, Monster::PHOENIX, Monster::CYCLOPS };
+                    const std::vector<int> monsters{ Monster::GIANT, Monster::BONE_DRAGON, Monster::CYCLOPS };
                     tileData[1] = static_cast<uint32_t>( Rand::Get( monsters ) );
                     tileData[2] = Rand::Get( 1, 3 );
                 }
