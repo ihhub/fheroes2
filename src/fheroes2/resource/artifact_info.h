@@ -33,7 +33,7 @@ namespace fheroes2
         // These bonuses are cumulative meaning each copy of an artifact having it will add to the total value.
         KNOWLEDGE_SKILL,
         ATTACK_SKILL,
-        DEFENCE_SKILL,
+        DEFENSE_SKILL,
         SPELL_POWER_SKILL,
         GOLD_INCOME,
         WOOD_INCOME,

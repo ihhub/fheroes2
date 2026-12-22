@@ -8047,13 +8047,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
@@ -11550,101 +11556,109 @@ msgid "Resurrects creatures from a damaged or dead undead unit permanently."
 msgstr ""
 
 msgid "Mirror Image"
-msgstr ""
+msgstr "Imagine oglindită"
 
 msgid ""
 "Creates an illusionary unit that duplicates one of your existing units. This "
 "illusionary unit does the same damages as the original, but will vanish if "
 "it takes any damage."
 msgstr ""
+"Crează o unitate iluzionară ce duplică una din unitățile tale existente. "
+"Această unitate iluzionară cauzeaza aceleasi daune ca originalul, dar va "
+"dispărea dacă primeste orice fel de daună."
 
 msgid "Shield"
-msgstr ""
+msgstr "Scut"
 
 msgid ""
 "Halves damage received from ranged attacks for a single unit. Does not "
 "affect damage received from Turrets or Ballistae."
 msgstr ""
+"Înjumătațeste dauna primită de atacurile de la distanță pentru una din "
+"unitațile tale. Nu afectează daune cauzate de turnuri sau baliste."
 
 msgid "Mass Shield"
-msgstr ""
+msgstr "Scut în masă"
 
 msgid ""
 "Halves damage received from ranged attacks for all of your units. Does not "
 "affect damage received from Turrets or Ballistae."
 msgstr ""
+"Înjumătațeste dauna primită de atacurile de la distanță pentru toate "
+"unitațile tale. Nu afectează daune cauzate de turnuri sau baliste."
 
 msgid "Summon Earth Elemental"
-msgstr ""
+msgstr "Adu elementali de pământ"
 
 msgid "Summons Earth Elementals to fight for your army."
-msgstr ""
+msgstr "Aduce elementali de pământ să se alăture armatei tale."
 
 msgid "Summon Air Elemental"
-msgstr ""
+msgstr "Adu elementali de aer"
 
 msgid "Summons Air Elementals to fight for your army."
-msgstr ""
+msgstr "Aduce elementali de aer să se alăture armatei tale."
 
 msgid "Summon Fire Elemental"
-msgstr ""
+msgstr "Adu elementali de foc"
 
 msgid "Summons Fire Elementals to fight for your army."
-msgstr ""
+msgstr "Aduce elementali de foc să se alăture armatei tale."
 
 msgid "Summon Water Elemental"
-msgstr ""
+msgstr "Adu elementali de apă"
 
 msgid "Summons Water Elementals to fight for your army."
-msgstr ""
+msgstr "Aduce elementali de apă să se alăture armatei tale."
 
 msgid "Damages castle walls."
-msgstr ""
+msgstr "Dăunează zidurilor castelului."
 
 msgid "Earthquake"
-msgstr ""
+msgstr "Cutremur"
 
 msgid "Causes all mines across the land to become visible."
-msgstr ""
+msgstr "Face ca toate minele de pe tărâm sa devină vizibile."
 
 msgid "View Mines"
-msgstr ""
+msgstr "Vezi minele"
 
 msgid "Causes all resources across the land to become visible."
-msgstr ""
+msgstr "Face ca toate resursele de pe tărâm să devină vizibile."
 
 msgid "View Resources"
-msgstr ""
+msgstr "Vezi resursele"
 
 msgid "Causes all artifacts across the land to become visible."
-msgstr ""
+msgstr "Face ca toate artefactele de pe tărâm să devină vizibile."
 
 msgid "View Artifacts"
-msgstr ""
+msgstr "Vezi artefactele"
 
 msgid "Causes all towns and castles across the land to become visible."
-msgstr ""
+msgstr "Face ca toate satele și castelele de pe tărâm să devină vizibile."
 
 msgid "View Towns"
-msgstr ""
+msgstr "Vezi satele"
 
 msgid "Causes all Heroes across the land to become visible."
-msgstr ""
+msgstr "Face ca toți eroii de pe tărâm să devină vizibili."
 
 msgid "View Heroes"
-msgstr ""
+msgstr "Vezi eroii"
 
 msgid "Causes the entire land to become visible."
-msgstr ""
+msgstr "Face ca întregul tărâm să fie vizibil."
 
 msgid "View All"
-msgstr ""
+msgstr "Vezi tot"
 
 msgid "Allows the caster to view detailed information on enemy Heroes."
 msgstr ""
+"Ofera autorului vrăjii să vadă informații detaliate despre eroii inamici."
 
 msgid "Summon Boat"
-msgstr ""
+msgstr "Adu barcă"
 
 msgid ""
 "Summons the nearest unoccupied boat that is either friendly or neutral to an "
@@ -11652,217 +11666,237 @@ msgid ""
 "the most recent player to occupy. A neutral boat is one which no player has "
 "yet occupied."
 msgstr ""
+"Aduce cea mai apropiată barcă neocupată, ce este fie prietenoasă sau neutră, "
+"spre un spațiu adiacent la țărm. O barcă prietenoasă este una construită de "
+"tine sau care a fost ocupată ultima oară de tine. O barcă neutră este una ce "
+"nu a fost ocupată încă de niciun jucător."
 
 msgid "Allows the caster to magically transport to a nearby location."
-msgstr ""
+msgstr "Oferă autorului vrăjii să se transporte magic întro locație apropiată."
 
 msgid "Dimension Door"
-msgstr ""
+msgstr "Ușă dimensională"
 
 msgid "Town Gate"
-msgstr ""
+msgstr "Poartă la sat"
 
 msgid ""
 "Returns the caster to the nearest town or castle currently owned. This spell "
 "cannot be cast if the hero is already in a town or a castle."
 msgstr ""
+"Întoarce autorul vrăjii la cel mai apropiat sat sau castel deținut. Această "
+"vrajă nu se poate folosi dacă eroul este deja intrun sat sau castel."
 
 msgid ""
 "Returns the hero to the town or castle of choice, provided it is controlled "
 "by you."
 msgstr ""
+"Întoarce eroul la satul sau castelul ales, cu condiția ca acesta să fie "
+"controlat de tine."
 
 msgid "Visions"
-msgstr ""
+msgstr "Viziuni"
 
 msgid ""
 "Visions predicts the likely outcome of an encounter with a neutral army camp."
-msgstr ""
+msgstr "Viziunile prezic o posibilă întâlnire cu tabara unei armate neutre."
 
 msgid "Haunt"
-msgstr ""
+msgstr "Bântuie"
 
 msgid ""
 "Haunts a mine you control with Ghosts. This mine stops producing resources. "
 "(If I can't keep it, nobody will!)"
 msgstr ""
+"Bântuie cu fantome o mină controlată de tine. Mina nu va mai produce "
+"resurse. (Dacă nu poate rămâne a mea, nu o va avea nimeni!)"
 
 msgid "Set Earth Guardian"
-msgstr ""
+msgstr "Setează gardieni de pamânt"
 
 msgid "Sets Earth Elementals to guard a mine against enemy armies."
 msgstr ""
+"Setează elementali de pamânt să apere o mină împotriva unei armate inamice."
 
 msgid "Set Air Guardian"
-msgstr ""
+msgstr "Setează gardieni de aer"
 
 msgid "Sets Air Elementals to guard a mine against enemy armies."
 msgstr ""
+"Setează elementali de aer să apere o mină împotriva unei armate inamice."
 
 msgid "Set Fire Guardian"
-msgstr ""
+msgstr "Setează gardieni de foc"
 
 msgid "Sets Fire Elementals to guard a mine against enemy armies."
 msgstr ""
+"Setează elementali de foc să apere o mină împotriva unei armate inamice."
 
 msgid "Set Water Guardian"
-msgstr ""
+msgstr "Setează gardieni de apă."
 
 msgid "Sets Water Elementals to guard a mine against enemy armies."
 msgstr ""
+"Setează elementali de apă să apere o mină împotriva unei armate inamice."
 
 msgid "Random Spell"
 msgstr "Vrajă aleatorie"
 
 msgid "Randomly selected spell of any level."
-msgstr ""
+msgstr "Vrajă de orice nivel selectată aleator."
 
 msgid "Random 1st Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 1."
 
 msgid "Randomly selected 1st level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 1 selectată aleator."
 
 msgid "Random 2nd Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 2."
 
 msgid "Randomly selected 2nd level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 2 selectată aleator."
 
 msgid "Random 3rd Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 3."
 
 msgid "Randomly selected 3rd level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 3 selectată aleator."
 
 msgid "Random 4th Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 4."
 
 msgid "Randomly selected 4th level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 4 selectată aleator."
 
 msgid "Random 5th Level Spell"
-msgstr ""
+msgstr "Vrajă aleatorie de nivelul 5."
 
 msgid "Randomly selected 5th level spell."
-msgstr ""
+msgstr "Vrajă de nivelul 5 selectată aleator."
 
 msgid "Petrification"
-msgstr ""
+msgstr "Pietrificare"
 
 msgid ""
 "Turns the affected creature into stone. A petrified creature receives half "
 "damage from a direct attack."
 msgstr ""
+"Transformă creatura afectată în piatră. O creatură împietrită "
+"primeștejumatate de daună de la un atac direct."
 
 msgid "spellCast|%{count} use(s)"
-msgstr ""
+msgstr "%{count} folosire(i)"
 
 msgid "You have no Magic Book, so you cannot cast a spell."
-msgstr ""
+msgstr "Nu deții o carte de vrăji, asa ca nu poți arunca o vrajă."
 
 msgid "No spell to cast."
 msgstr "Nicio vrajă disponibilă."
 
 msgid "Your hero has %{sp} spell points remaining out of %{max}."
-msgstr ""
+msgstr "Eroul tău mai are %{sp} puncte de vrajă rămase din %{max}."
 
 msgid "View Adventure Spells"
-msgstr ""
+msgstr "Vezi vrăjile de aventură"
 
 msgid "View Combat Spells"
-msgstr ""
+msgstr "Vezi vrăjile de luptă"
 
 msgid "View previous page"
-msgstr ""
+msgstr "Vezi pagina precedentă."
 
 msgid "View next page"
-msgstr ""
+msgstr "Vezi pagina următoare."
 
 msgid "Close Spellbook"
-msgstr ""
+msgstr "Închide cartea de vrăji."
 
 msgid "View %{spell}"
-msgstr ""
+msgstr "Vezi %{spell}"
 
 msgid "This spell does %{damage} points of damage."
-msgstr ""
+msgstr "Această vrajă loveste cu %{damage} de puncte de daună."
 
 msgid ""
 "This spell summons\n"
 "%{count} %{monster}."
 msgstr ""
+"Această vrajă aduce\n"
+"%{count} %{monster}."
 
 msgid "This spell restores %{hp} HP."
-msgstr ""
+msgstr "Această vrajă reface %{hp} HP."
 
 msgid "This spell summons %{count} %{monster} to guard the mine."
-msgstr ""
+msgstr "Această vrajă aduce %{count} %{monster} să apere mina."
 
 msgid "The nearest town is %{town}."
-msgstr ""
+msgstr "Cel mai apropiat sat este %{town}."
 
 msgid "This town is occupied by your hero %{hero}."
-msgstr ""
+msgstr "Acest sat este ocupat de eroul tau, %{hero}."
 
 msgid ""
 "This spell controls up to\n"
 "%{hp} HP."
 msgstr ""
+"Această vrajă controleaza până la\n"
+"%{hp} HP."
 
 msgid "The ultimate artifact is really the %{name}."
-msgstr ""
+msgstr "Artefactul suprem este, de fapt, %{name}."
 
 msgid "The ultimate artifact may be found in the %{name} regions of the world."
-msgstr ""
+msgstr "Artefactul suprem poate să fie găsit în regiunile %{name} ale lumii."
 
 msgid "north-west"
-msgstr ""
+msgstr "nord-vest"
 
 msgid "north"
-msgstr ""
+msgstr "nord"
 
 msgid "north-east"
-msgstr ""
+msgstr "nord-est"
 
 msgid "west"
-msgstr ""
+msgstr "vest"
 
 msgid "center"
-msgstr ""
+msgstr "centru"
 
 msgid "east"
-msgstr ""
+msgstr "est"
 
 msgid "south-west"
-msgstr ""
+msgstr "sud-vest"
 
 msgid "south"
-msgstr ""
+msgstr "sud"
 
 msgid "south-east"
-msgstr ""
+msgstr "sud-est"
 
 msgid "The truth is out there."
-msgstr ""
+msgstr "Adevărul este undeva acolo."
 
 msgid "The dark side is stronger."
-msgstr ""
+msgstr "Tabăra întunecată este mai puterincă."
 
 msgid "The end of the world is near."
-msgstr ""
+msgstr "Sfarsitul lumii este aproape."
 
 msgid "The bones of Lord Slayer are buried in the foundation of the arena."
-msgstr ""
+msgstr "Oasele lordului Slayer sunt îngropate in fundația arenei."
 
 msgid "A Black Dragon will take out a Titan any day of the week."
-msgstr ""
+msgstr "Un dragon negru poate să doboare un titan în orice zi a săptămânii."
 
 msgid "He told her: Yada yada yada... and then she said: Blah, blah, blah..."
-msgstr ""
+msgstr "El i-a spus: Yada yaha yada... si ea i-a spus: Bla, bla, bla..."
 
 msgid "An unknown force is being resurrected..."
-msgstr ""
+msgstr "O fortă necunoscută este reinviată..."
 
 #, fuzzy
 #~ msgid "Conditions:"

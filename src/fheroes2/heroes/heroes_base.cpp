@@ -247,10 +247,10 @@ int HeroBase::GetDefenseModifier( std::string * strs ) const
 {
     int modifier = 0;
     if ( strs == nullptr ) {
-        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENCE_SKILL );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENSE_SKILL );
     }
     else {
-        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENCE_SKILL, *strs );
+        modifier += _bagArtifacts.getTotalArtifactEffectValue( fheroes2::ArtifactBonusType::DEFENSE_SKILL, *strs );
     }
 
     // check castle modifier

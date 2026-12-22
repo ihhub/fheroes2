@@ -4004,7 +4004,8 @@ namespace
                 if ( fheroes2::showSelectionMessage( header, body, selectionElements ) == 0 ) {
                     reward = Reward::MONSTERS;
 
-                    text = _( "You may make the creatures join your army as repayment for saving them, or grant them freedom in exchange for experience." );
+                    text = _(
+                        "Grateful for being saved, the creatures wish to join your army. You may accept their offer or release them from any sense of obligation, earning experience for your kindness." );
                     body = fheroes2::Text{ std::move( text ), fheroes2::FontType::normalWhite() };
 
                     const fheroes2::ExperienceDialogElement experienceUi( static_cast<int32_t>( experienceValue ), true );
