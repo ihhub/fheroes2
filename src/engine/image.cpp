@@ -900,7 +900,7 @@ namespace fheroes2
                     }
                     else if ( *transformOutX > 1 && *transformOutX < 6 ) {
                         // Out image transform layer already has shadow data. We add the shadow strength by subtract the 'transformTableId', limited to 2.
-                        *transformOutX = std::max( 2, *transformOutX - transformTableId );
+                        *transformOutX = ( *transformOutX < 2 + transformTableId ) ? 2 : ( *transformOutX - transformTableId );
                     }
                     else {
                         *transformOutX = transformTableId;
