@@ -1,5 +1,21 @@
 version 1.1.19 (23 December 2026)
-
+- shorten too long German translation for "EVENTS" in the Editor
+- update the Romanian translation
+- add the Scroll of the Depths artifact
+- add the Maelstrom object
+- add support for extended quick info popup window for the Adventure Map objects
+- fix non-black background for some videos
+- apply 9-tile rule only for the original map while placing an Ultimate Artifact
+- update the Spanish translation
+- add monsters into Adventure Map events
+- allow to switch brush types for Terrain and Erase modes using mouse wheel
+- improve the Summon Boat Spell Description
+- wake up sleeping hero when casting a spell that requires movement points
+- update the Russian translation
+- update the Belarusian translation
+- update the Hungarian translation
+- add proper icons for sleeping heroes
+- generate all buttons in the Main Menu and the Editor for Czech language
 
 version 1.1.18 (08 November 2026)
 - add "Eternal Winter" map to the fheroes2 bundle
