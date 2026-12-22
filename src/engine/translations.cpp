@@ -633,6 +633,8 @@ const char * Translation::getNonTranslated( const char * str )
 const char * Translation::ngettext( const char * str, const char * plural, const size_t n )
 {
     if ( current ) {
+        size_t pluralForm = 0;
+
         switch ( current->getLocale() ) {
         case LocaleType::LOCALE_AF:
         case LocaleType::LOCALE_BG:
@@ -653,38 +655,58 @@ const char * Translation::ngettext( const char * str, const char * plural, const
         case LocaleType::LOCALE_NL:
         case LocaleType::LOCALE_SV:
         case LocaleType::LOCALE_TR:
-            return current->ngettext( str, ( n != 1 ) );
+            pluralForm = n != 1;
+            break;
         case LocaleType::LOCALE_EL:
         case LocaleType::LOCALE_FR:
         case LocaleType::LOCALE_PT:
-            return current->ngettext( str, ( n > 1 ) );
+            pluralForm = n > 1;
+            break;
         case LocaleType::LOCALE_AR:
-            return current->ngettext( str, ( n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5 ) );
+            pluralForm = n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5;
+            break;
         case LocaleType::LOCALE_RO:
-            return current->ngettext( str, ( n == 1 ? 0 : n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
+            pluralForm = n == 1 ? 0 : n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2;
+            break;
         case LocaleType::LOCALE_SL:
-            return current->ngettext( str, ( n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : n % 100 == 3 || n % 100 == 4 ? 2 : 3 ) );
+            pluralForm = n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : n % 100 == 3 || n % 100 == 4 ? 2 : 3;
+            break;
         case LocaleType::LOCALE_SR:
-            return current->ngettext( str, ( n == 1 ? 3 : n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+            pluralForm = n == 1 ? 3 : n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2;
+            break;
         case LocaleType::LOCALE_CS:
         case LocaleType::LOCALE_SK:
-            return current->ngettext( str, ( ( n == 1 ) ? 0 : ( n >= 2 && n <= 4 ) ? 1 : 2 ) );
+            pluralForm = ( n == 1 ) ? 0 : ( n >= 2 && n <= 4 ) ? 1 : 2;
+            break;
         case LocaleType::LOCALE_HR:
         case LocaleType::LOCALE_LV:
         case LocaleType::LOCALE_RU:
-            return current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+            pluralForm = n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2;
+            break;
         case LocaleType::LOCALE_LT:
-            return current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+            pluralForm = n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2;
+            break;
         case LocaleType::LOCALE_MK:
-            return current->ngettext( str, ( n == 1 || n % 10 == 1 ? 0 : 1 ) );
+            pluralForm = n == 1 || n % 10 == 1 ? 0 : 1;
+            break;
         case LocaleType::LOCALE_PL:
-            return current->ngettext( str, ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+            pluralForm = n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2;
+            break;
         case LocaleType::LOCALE_BE:
         case LocaleType::LOCALE_UK:
-            return current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2 ) );
-        default:
+            pluralForm = n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2;
             break;
+        default:
+            return stripContext( n == 1 ? str : plural );
         }
+
+        const char * translatedString = current->ngettext( str, pluralForm );
+        const char * untranslatedString = stripContext( str );
+        if ( translatedString == untranslatedString ) {
+            return n == 1 ? untranslatedString : stripContext( plural );
+        }
+
+        return translatedString;
     }
 
     return stripContext( n == 1 ? str : plural );
