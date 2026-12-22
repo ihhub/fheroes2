@@ -262,7 +262,6 @@ namespace
         "wizard_bay_diff_to_twnzdock_animation_2.image",
         "wizard_bay_diff_to_twnzdock_animation_3.image",
         "wizard_bay_diff_to_twnzdock_animation_4.image",
-		
     };
 
     fheroes2::H2DReader reader;
