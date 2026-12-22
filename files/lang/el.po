@@ -7730,13 +7730,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
