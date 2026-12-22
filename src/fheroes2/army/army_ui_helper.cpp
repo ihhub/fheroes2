@@ -20,6 +20,7 @@
 
 #include "army_ui_helper.h"
 
+#include <algorithm>
 #include <cassert>
 #include <cstddef>
 #include <string>
