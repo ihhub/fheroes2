@@ -1,3 +1,6 @@
+version 1.1.19 (23 December 2026)
+
+
 version 1.1.18 (08 November 2026)
 - add "Eternal Winter" map to the fheroes2 bundle
 - add a dedicated hotkey for item deletion
