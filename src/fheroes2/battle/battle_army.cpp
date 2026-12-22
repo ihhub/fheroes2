@@ -293,13 +293,13 @@ uint32_t Battle::Force::calculateExperienceBasedOnLosses() const
 {
     uint32_t result = 0;
 
-    _applyActionToTroopsFromOriginalArmy( [&result]( const Troop &, const Unit & unit ) { result += unit.Monster::GetHitPoints() * std::min( unit.GetInitialCount(), unit.GetDead() ); } );
+    _applyActionToTroopsFromOriginalArmy(
+        [&result]( const Troop &, const Unit & unit ) { result += unit.Monster::GetHitPoints() * std::min( unit.GetInitialCount(), unit.GetDead() ); } );
 
     return result;
 }
 
 void Battle::Force::syncOriginalArmy() const
 {
-    _applyActionToTroopsFromOriginalArmy(
-        []( Troop & troop, const Unit & unit ) { troop.SetCount( std::max<uint32_t>( 0, unit.GetMaxCount() - unit.GetDead() ) ); } );
+    _applyActionToTroopsFromOriginalArmy( []( Troop & troop, const Unit & unit ) { troop.SetCount( std::max<uint32_t>( 0, unit.GetMaxCount() - unit.GetDead() ) ); } );
 }
