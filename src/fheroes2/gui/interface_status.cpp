@@ -23,6 +23,7 @@
 
 #include "interface_status.h"
 
+#include <algorithm>
 #include <cassert>
 #include <string>
 #include <utility>
