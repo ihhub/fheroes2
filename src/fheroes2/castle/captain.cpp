@@ -23,6 +23,7 @@
 
 #include "captain.h"
 
+#include <algorithm>
 #include <cassert>
 
 #include "artifact.h"
