@@ -511,12 +511,14 @@ $body-font: "Asul";
     .heading-anchor {
       opacity: 0;
       font-size: min(1em, 24px);
+      width: 1em;
       margin-left: 0.5em;
       text-decoration: none;
       vertical-align: middle;
       transition: all 0.3s ease;
       color: lighten(map-get($theme-map, header-color), 10%);
       display: inline-block;
+      white-space: nowrap;
       cursor: copy;
 
       &:hover {

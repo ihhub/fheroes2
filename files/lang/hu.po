@@ -4224,6 +4224,10 @@ msgstr "Ez a varázstárgy"
 msgid "The total number of obelisks is %{count}."
 msgstr "Az obeliszkek száma összesen: %{count}."
 
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Járőrözési sugár beállítása:"
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr "A pályán nincs játékos, ezért ez az objektum senkié sem lehet."
 
@@ -4842,6 +4846,14 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} játékos)"
 
 #, fuzzy
 msgid "Random hero"
@@ -8625,6 +8637,46 @@ msgstr ""
 "Elbűvölten lehajolsz, hogy megsimogasd, de megharap és elszalad. Katonáid "
 "jót nevetnek a balszerencsétlenkedéseden, ami felvidítja őket."
 
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Nincs varázskönyved."
 
@@ -10116,6 +10168,9 @@ msgstr "Fekete macska"
 
 msgid "Barrel"
 msgstr "Hordó"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "1. szintű lények"
@@ -12198,6 +12253,23 @@ msgstr ""
 "és felismered, hogy ez a Sírásók ásólapátja, melyről régóta azt hitték, hogy "
 "elvesztették a halandók."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"A %{name} lehetővé teszi a hősnek a(z) %{spell} varázslat használatát, ha "
+"van varázskönyve."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "kiválasztva"
 
@@ -12750,6 +12822,9 @@ msgid ""
 msgstr ""
 "Kővé dermeszti az érintett lényt. A kővé vált egység fele sebzést szenved "
 "el, ha közvetlenül támadják."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Nincs varázskönyved, így nem tudsz varázsolni."

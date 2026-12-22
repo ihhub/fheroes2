@@ -38,12 +38,14 @@
 #include "dialog.h"
 #include "dialog_selectitems.h"
 #include "game_assets.h"
+#include "game_io.h"
 #include "heroes.h"
 #include "icn.h"
 #include "logging.h"
 #include "maps_fileinfo.h"
 #include "mp2.h"
 #include "rand.h"
+#include "save_format_version.h"
 #include "serialize.h"
 #include "settings.h"
 #include "skill.h"
@@ -86,6 +88,19 @@ namespace
             }
 
             ++iter;
+        }
+    }
+}
+
+Artifact::Artifact( int32_t art )
+    : id( art > UNKNOWN && art < ARTIFACT_COUNT ? art : UNKNOWN )
+{
+    const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( id ).bonuses;
+    for ( const fheroes2::ArtifactBonus & bonus : bonuses ) {
+        if ( bonus.type == fheroes2::ArtifactBonusType::ADD_FREE_SPELL ) {
+            extraInfo[0] = bonus.value;
+            extraInfo[1] = bonus.extraValue;
+            break;
         }
     }
 }
@@ -259,6 +274,10 @@ int Artifact::Level() const
         return ( version == GameVersion::PRICE_OF_LOYALTY || version == GameVersion::RESURRECTION ) ? ART_LOYALTY | LoyaltyLevel() : ART_LOYALTY;
     }
 
+    case SCROLL_OF_THE_DEPTHS: {
+        return ART_TYPE_RESURRECTION;
+    }
+
     default:
         break;
     }
@@ -321,6 +340,7 @@ double Artifact::getArtifactValue() const
         case fheroes2::ArtifactBonusType::VIEW_MONSTER_INFORMATION:
         case fheroes2::ArtifactBonusType::ADD_SPELL:
         case fheroes2::ArtifactBonusType::EXTRA_CATAPULT_SHOTS:
+        case fheroes2::ArtifactBonusType::ADD_FREE_SPELL:
             artifactValue += 1;
             break;
         case fheroes2::ArtifactBonusType::MAXIMUM_MORALE:
@@ -330,7 +350,7 @@ double Artifact::getArtifactValue() const
             break;
         case fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL:
         case fheroes2::ArtifactBonusType::ATTACK_SKILL:
-        case fheroes2::ArtifactBonusType::DEFENCE_SKILL:
+        case fheroes2::ArtifactBonusType::DEFENSE_SKILL:
         case fheroes2::ArtifactBonusType::SPELL_POWER_SKILL:
         case fheroes2::ArtifactBonusType::MORALE:
         case fheroes2::ArtifactBonusType::LUCK:
@@ -381,7 +401,7 @@ double Artifact::getArtifactValue() const
     return artifactValue;
 }
 
-void Artifact::SetSpell( const int v )
+void Artifact::SetSpell( const int spellId )
 {
     if ( id != SPELL_SCROLL ) {
         // This method must be called only for Spell Scroll artifact.
@@ -389,27 +409,27 @@ void Artifact::SetSpell( const int v )
         return;
     }
 
-    switch ( v ) {
+    switch ( spellId ) {
     case Spell::RANDOM:
-        ext = Spell::getRandomSpell( static_cast<int>( Rand::Get( 1, 5 ) ) ).GetID();
+        extraInfo[0] = Spell::getRandomSpell( static_cast<int>( Rand::Get( 1, 5 ) ) ).GetID();
         break;
     case Spell::RANDOM1:
-        ext = Spell::getRandomSpell( 1 ).GetID();
+        extraInfo[0] = Spell::getRandomSpell( 1 ).GetID();
         break;
     case Spell::RANDOM2:
-        ext = Spell::getRandomSpell( 2 ).GetID();
+        extraInfo[0] = Spell::getRandomSpell( 2 ).GetID();
         break;
     case Spell::RANDOM3:
-        ext = Spell::getRandomSpell( 3 ).GetID();
+        extraInfo[0] = Spell::getRandomSpell( 3 ).GetID();
         break;
     case Spell::RANDOM4:
-        ext = Spell::getRandomSpell( 4 ).GetID();
+        extraInfo[0] = Spell::getRandomSpell( 4 ).GetID();
         break;
     case Spell::RANDOM5:
-        ext = Spell::getRandomSpell( 5 ).GetID();
+        extraInfo[0] = Spell::getRandomSpell( 5 ).GetID();
         break;
     default:
-        ext = v;
+        extraInfo[0] = spellId;
         break;
     }
 }
@@ -421,14 +441,48 @@ int32_t Artifact::getSpellId() const
         if ( bonus.type == fheroes2::ArtifactBonusType::ADD_SPELL ) {
             int32_t spellId = bonus.value;
             if ( spellId == Spell::NONE ) {
-                spellId = ext;
+                spellId = extraInfo[0];
             }
+            assert( spellId > Spell::NONE && spellId < Spell::SPELL_COUNT );
+            return spellId;
+        }
+
+        if ( bonus.type == fheroes2::ArtifactBonusType::ADD_FREE_SPELL ) {
+            const int32_t spellId = extraInfo[0];
             assert( spellId > Spell::NONE && spellId < Spell::SPELL_COUNT );
             return spellId;
         }
     }
 
     return Spell::NONE;
+}
+
+int32_t Artifact::getUsageCount() const
+{
+    const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( id ).bonuses;
+    for ( const fheroes2::ArtifactBonus & bonus : bonuses ) {
+        if ( bonus.type == fheroes2::ArtifactBonusType::ADD_FREE_SPELL ) {
+            return extraInfo[1];
+        }
+    }
+
+    return 0;
+}
+
+void Artifact::decreaseUsageCount()
+{
+    const std::vector<fheroes2::ArtifactBonus> & bonuses = fheroes2::getArtifactData( id ).bonuses;
+    for ( const fheroes2::ArtifactBonus & bonus : bonuses ) {
+        if ( bonus.type == fheroes2::ArtifactBonusType::ADD_FREE_SPELL ) {
+            if ( extraInfo[1] <= 0 ) {
+                // This artifact must be removed!
+                assert( extraInfo[1] > 0 );
+                return;
+            }
+
+            --extraInfo[1];
+        }
+    }
 }
 
 int32_t Artifact::Rand( ArtLevel lvl )
@@ -464,13 +518,16 @@ int32_t Artifact::Rand( ArtLevel lvl )
 Artifact Artifact::getArtifactFromMapSpriteIndex( const uint32_t index )
 {
     // Add 1 to all values to properly convert from the old map format.
-    if ( ( index < 162 ) || ( Settings::Get().isPriceOfLoyaltySupported() && index > 171 && index < 206 ) ) {
+    constexpr uint32_t lastArtifactSpriteIndex = Artifact::ARTIFACT_COUNT * 2 - 2;
+    if ( ( index < 162 ) || ( Settings::Get().isPriceOfLoyaltySupported() && index > 171 && index < lastArtifactSpriteIndex ) ) {
         return { static_cast<int32_t>( index - 1 ) / 2 + 1 };
     }
 
     // The original game does not have the Magic Book adventure map sprite. But it uses the ID that is taken for "Dummy" sprite.
     // The Resurrection map format allows to place a Magic Book and it has its own sprite that does not correlate with the original Magic Book artifact ID.
-    if ( Settings::Get().getCurrentMapInfo().version == GameVersion::RESURRECTION && index == 207 ) {
+    // Extra Magic Book sprite index is the next one after the last artifact.
+    constexpr size_t magicBookSpriteIndex = Artifact::ARTIFACT_COUNT * 2 - 1;
+    if ( Settings::Get().getCurrentMapInfo().version == GameVersion::RESURRECTION && index == magicBookSpriteIndex ) {
         return { MAGIC_BOOK };
     }
 
@@ -506,12 +563,26 @@ const char * Artifact::getDiscoveryDescription( const Artifact & art )
 
 OStreamBase & operator<<( OStreamBase & stream, const Artifact & art )
 {
-    return stream << art.id << art.ext;
+    return stream << art.id << art.extraInfo;
 }
 
 IStreamBase & operator>>( IStreamBase & stream, Artifact & art )
 {
-    return stream >> art.id >> art.ext;
+    stream >> art.id;
+
+    static_assert( LAST_SUPPORTED_FORMAT_VERSION < FORMAT_VERSION_1190_RELEASE, "Remove the logic below." );
+    if ( Game::GetVersionOfCurrentSaveFile() < FORMAT_VERSION_1190_RELEASE ) {
+        int32_t temp;
+        stream >> temp;
+
+        art.extraInfo[0] = temp;
+        art.extraInfo[1] = 0;
+    }
+    else {
+        stream >> art.extraInfo;
+    }
+
+    return stream;
 }
 
 BagArtifacts::BagArtifacts()
@@ -994,6 +1065,8 @@ void BagArtifacts::exchangeArtifacts( Heroes & taker, Heroes & giver )
                 continue;
             }
 
+            // TODO: add logic for limited usage artifacts.
+
             if ( !giverBag.PushArtifact( *iter ) ) {
                 // The bag is full. No need to proceed further.
                 break;
@@ -1056,6 +1129,11 @@ std::string BagArtifacts::String() const
     }
 
     return output;
+}
+
+bool BagArtifacts::hasUsageLimitedArtifacts() const
+{
+    return std::any_of( cbegin(), cend(), []( const Artifact & artifact ) { return artifact.getUsageCount() > 0; } );
 }
 
 uint32_t BagArtifacts::Count( const Artifact & art ) const
