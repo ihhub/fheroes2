@@ -4873,7 +4873,7 @@ msgid "RUMORS"
 msgstr "GERÜCHTE"
 
 msgid "EVENTS"
-msgstr "EREIGNISSE"
+msgstr "EREIGN."
 
 msgid "LANGUAGE"
 msgstr "SPRACHE"
