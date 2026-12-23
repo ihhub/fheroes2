@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: fheroes2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-10 08:09+0000\n"
-"PO-Revision-Date: 2026-09-15 22:06+0200\n"
+"PO-Revision-Date: 2026-12-26 11:30+0100\n"
 "Last-Translator: fheroes2 team <fhomm2@gmail.com>\n"
 "Language-Team: Czech <george.king@seznam.cz>\n"
 "Language: cs\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Launchpad-Export-Date: 2010-05-27 09:12+0000\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 msgid "Warrior"
 msgstr "Válečník"
@@ -392,7 +392,7 @@ msgid ""
 "round is reset when every creature has had a turn."
 msgstr ""
 "Seslat magické kouzlo. Můžeš seslat pouze jedno kouzlo za kolo. Nové kolo "
-"začne, až když všechna stvoření provedou svůj tah."
+"začne, až když všechny jednotky provedou svůj tah."
 
 msgid ""
 "Retreat your hero, abandoning your creatures. Your hero will be available "
@@ -793,6 +793,8 @@ msgid ""
 "Toggle the hit points bar above each troop counter. The bar shows the "
 "remaining hit points of the top creature in the stack."
 msgstr ""
+"Zobrazí pruh s životy nad každou jednotkou. Pruh zobrazuje zbývající životy "
+"horní jednotky ze stohu jednotek."
 
 msgid ""
 "Through eagle-eyed observation, %{name} is able to learn the magic spell %"
@@ -859,7 +861,7 @@ msgid "Monsters"
 msgstr "Monstra"
 
 msgid "N/A"
-msgstr "N/A"
+msgstr "Není"
 
 msgid "Left Turret"
 msgstr "Levá věž"
@@ -2424,8 +2426,8 @@ msgid ""
 "The Marketplace can be used to convert one type of resource into another. "
 "The more marketplaces you control, the better the exchange rate."
 msgstr ""
-"Tržnice slouží ke směně surovin. Čím více tržnic kontroluješ, tím lepší bude "
-"směnný kurz."
+"Tržnice slouží ke směně jedné suroviny za jinou. Čím více tržnic vlastníš, "
+"tím lepší je směnný kurz."
 
 msgid ""
 "The Moat slows and weakens attacking units. Any walking unit entering the "
@@ -2984,9 +2986,8 @@ msgstr ""
 msgid "Show extra information such as FPS and current time."
 msgstr "Zobrazit extra informace jako snímky za sekundu a místní čas."
 
-#, fuzzy
 msgid "hotkeys|All Categories"
-msgstr "Možnosti bitvy"
+msgstr "Všech. kategorie"
 
 msgid "Hotkey: "
 msgstr "Klávesová zkratka: "
@@ -3000,15 +3001,11 @@ msgstr "Událost: "
 msgid "Hot Keys:"
 msgstr "Klávesové zkratky:"
 
-#, fuzzy
 msgid "Click here to select:\n"
-msgstr ""
-"Klikni zde pro\n"
-"výběr jednotky."
+msgstr "Kliknutím se vybere:\n"
 
-#, fuzzy
 msgid "Select hotkeys category"
-msgstr "Vybrat jednotku:"
+msgstr "Vybrat kategorii klávesové zkratky"
 
 msgid "Hide"
 msgstr "Skrýt"
@@ -3091,31 +3088,31 @@ msgid "Learn %{secondary-skill}"
 msgstr "Naučit se %{secondary-skill}"
 
 msgid "n/a"
-msgstr "n/a"
+msgstr "nelze"
 
 msgid ""
 "The Trading Post provides exchange rates equivalent to %{count} marketplaces."
-msgstr ""
+msgstr "Směnárna nabízí směnné kurzy odpovídající %{count} tržnicím."
 
-#, fuzzy
 msgid ""
 "You currently control 1 marketplace. The more marketplaces you control, the "
 "better the exchange rate."
 msgstr ""
-"Tržnice slouží ke směně surovin. Čím více tržnic kontroluješ, tím lepší bude "
-"směnný kurz."
+"Aktuálně vlastníš 1 tržnici. Čím více tržnic vlastníš, tím lepší je směnný "
+"kurz."
 
 msgid ""
 "You currently control enough marketplaces that the exchange rate has peaked. "
 "Controlling additional marketplaces will not improve the exchange rate."
 msgstr ""
+"Aktuálně vlastníš dostatek tržnic k získání nejvýhodnějšího směnného kurzu. "
+"Další tržnice ti již kurz nevylepší."
 
-#, fuzzy
 msgid ""
 "You currently control %{count} marketplaces. The more marketplaces you "
 "control, the better the exchange rate."
 msgstr ""
-"Tržnice slouží ke směně surovin. Čím více tržnic kontroluješ, tím lepší bude "
+"Aktuálně vlastníš %{count} tržnice. Čím více tržnic vlastníš, tím lepší je "
 "směnný kurz."
 
 msgid ""
@@ -3154,7 +3151,7 @@ msgid "Available Trades"
 msgstr "Možno zaměnit"
 
 msgid "Exchange Rate"
-msgstr ""
+msgstr "Směnný kurz"
 
 msgid "guarded by %{count} %{monster}"
 msgstr "hlídají %{monster} (%{count} jednotek)"
@@ -3824,7 +3821,6 @@ msgstr "Osobnost:"
 msgid "Best Monster:"
 msgstr "Nejlepší jednotka:"
 
-#, fuzzy
 msgid "Select monster:"
 msgstr "Vybrat jednotku:"
 
@@ -4040,13 +4036,11 @@ msgstr "Odstranit sekundární dovednost"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Odstranit sekundární dovednost z události."
 
-#, fuzzy
 msgid "Delete Monsters"
-msgstr "Vybrat jednotky:"
+msgstr "Odstranit jednotky"
 
-#, fuzzy
 msgid "Delete the monsters from the event."
-msgstr "Odstranit sekundární dovednost z události."
+msgstr "Odstranit jednotky z události."
 
 msgid "No resources will be part of this event."
 msgstr "Žádné suroviny nebudou součástí této události."
@@ -4063,9 +4057,8 @@ msgstr ""
 "jednou. Pokud není zaškrtnuto, událost se spustí pokaždé, když některý z "
 "uvedených hráčů překročí políčko s událostí."
 
-#, fuzzy
 msgid "No monster will be given by the event."
-msgstr "Událost neposkytne žádný artefakt."
+msgstr "Událost neposkytne žádnou jednotku."
 
 msgid "Click to make selection."
 msgstr "Kliknutím proveď výběr."
@@ -4135,7 +4128,7 @@ msgstr ""
 "mapě budou ztraceny.)"
 
 msgid "Main Menu"
-msgstr "Hlavní menu"
+msgstr "Hlavní nabídka"
 
 msgid ""
 "Do you wish to return to the game's Main Menu? (Any unsaved changes to the "
@@ -4204,9 +4197,8 @@ msgstr "Tento artefakt"
 msgid "The total number of obelisks is %{count}."
 msgstr "Celkový počet obelisků je %{count}."
 
-#, fuzzy
 msgid "Set Abyss Radius:"
-msgstr "Nastavit hlídkový poloměr v polích:"
+msgstr "Nastavit poloměr propasti:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Na mapě nejsou žádní hráči, takže nikdo nemůže vlastnit tento objekt."
@@ -4821,17 +4813,15 @@ msgstr ""
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
 
-#, fuzzy
 msgid ""
 "editor|%{object}\n"
 "Radius %{radius}"
 msgstr ""
 "%{object}\n"
-"(%{color} hráč)"
+"Poloměr %{radius}"
 
-#, fuzzy
 msgid "Random hero"
-msgstr "Náhodné město"
+msgstr "Náhodný hrdina"
 
 msgid "Animation"
 msgstr "Animace"
@@ -5347,20 +5337,17 @@ msgstr "Příprava mapy pro automatické odehrání se nezdařila."
 msgid "autoPlaytest|Number of playthroughs:"
 msgstr "Počet průchodů:"
 
-#, fuzzy
 msgid "Set the number of playthroughs."
-msgstr "Počet průchodů:"
+msgstr "Nastavit počet průchodů."
 
 msgid "autoPlaytest|Max days per playthrough:"
 msgstr "Maximum dní na průchod:"
 
-#, fuzzy
 msgid "Set the maximum number of days that each playthrough is run for."
-msgstr "Počet průchodů:"
+msgstr "Nastavit maximální počet dní, po které je každý průchod spuštěn."
 
-#, fuzzy
 msgid "autoPlaytest|Last day of playthrough:"
-msgstr "Maximum dní na průchod:"
+msgstr "Poslední den průchodu:"
 
 msgid "autoPlaytest|Animation"
 msgstr "Animace"
@@ -5369,7 +5356,7 @@ msgid "autoPlaytest|Animation speed:"
 msgstr "Rychlost animací:"
 
 msgid "Set animation speed during playthrough."
-msgstr ""
+msgstr "Nastavit rychlost animací během průchodu."
 
 msgid "autoPlaytest|Sound Effects"
 msgstr "Zvukové efekty"
@@ -5389,12 +5376,11 @@ msgstr ""
 msgid "Click to run an automated map playtest."
 msgstr "Klikni pro spuštění automatického odehrání mapy."
 
-#, fuzzy
 msgid "Toggle animation during playthroughs."
-msgstr "Přepnout animaci objektů."
+msgstr "Přepnout animace během průchodů."
 
 msgid "Toggle sound effects during playthroughs."
-msgstr ""
+msgstr "Přepnout zvukové efekty během průchodů."
 
 msgid ""
 "Auto playtest\n"
@@ -5711,20 +5697,19 @@ msgid "hotkey|default cancel event"
 msgstr "Výchozí zrušení události"
 
 msgid "hotkey|default left"
-msgstr "Vlevo"
+msgstr "Klávesa vlevo"
 
 msgid "hotkey|default right"
-msgstr "Vpravo"
+msgstr "Klávesa vpravo"
 
 msgid "hotkey|default up"
-msgstr "Nahoru"
+msgstr "Klávesa nahoru"
 
 msgid "hotkey|default down"
-msgstr "Dolů"
+msgstr "Klávesa dolů"
 
-#, fuzzy
 msgid "hotkey|default delete"
-msgstr "Vlevo"
+msgstr "Klávesa pro smazání"
 
 msgid "hotkey|toggle fullscreen"
 msgstr "Přepnout na celou obrazovku"
@@ -5733,7 +5718,7 @@ msgid "hotkey|toggle text support mode"
 msgstr "Přepnout režim podpory textu"
 
 msgid "hotkey|toggle developer mode"
-msgstr "přepnout režim vývojáře"
+msgstr "Přepnout režim vývojáře"
 
 msgid "hotkey|quit"
 msgstr "Ukončit"
@@ -5751,7 +5736,7 @@ msgid "hotkey|credits"
 msgstr "Autoři"
 
 msgid "hotkey|standard game"
-msgstr "Standadní hra"
+msgstr "Standardní hra"
 
 msgid "hotkey|campaign game"
 msgstr "Kampaň"
@@ -5820,16 +5805,16 @@ msgid "hotkey|toggle passability"
 msgstr "Přepnout průchodnost"
 
 msgid "hotkey|auto playtest"
-msgstr "automatické odehrání"
+msgstr "Automatické odehrání"
 
 msgid "hotkey|re-generate random map"
-msgstr "přegenerovat náhodnou mapu"
+msgstr "Přegenerovat náhodnou mapu"
 
 msgid "hotkey|re-configure random map"
-msgstr "přenastavit náhodnou mapu"
+msgstr "Přenastavit náhodnou mapu"
 
 msgid "hotkey|output all text"
-msgstr "vypisovat všechen text"
+msgstr "Vypisovat všechen text"
 
 msgid "hotkey|roland campaign"
 msgstr "Rolandova kampaň"
@@ -5895,7 +5880,7 @@ msgid "hotkey|save game"
 msgstr "Uložit hru"
 
 msgid "hotkey|quick save"
-msgstr "rychlé uložení"
+msgstr "Rychlé uložení"
 
 msgid "hotkey|next hero"
 msgstr "Následující hrdina"
@@ -5904,8 +5889,7 @@ msgid "hotkey|change to hero under cursor"
 msgstr "Přejít na hrdinu pod kurzorem"
 
 msgid "hotkey|hold and left click to move hero portrait to top of list"
-msgstr ""
-"podržením a levým kliknutím přesunout portrét hrdiny na začátek seznamu"
+msgstr "Přesunout hrdinu na začátek seznamu (stisknutí + levý klik)"
 
 msgid "hotkey|start hero movement"
 msgstr "Zahájit pohyb hrdiny"
@@ -5929,7 +5913,7 @@ msgid "hotkey|adventure options"
 msgstr "Možnosti dobrodružství"
 
 msgid "hotkey|puzzle map"
-msgstr "Skládanka"
+msgstr "Hádanka"
 
 msgid "hotkey|scenario information"
 msgstr "Informace o scénáři"
@@ -5992,7 +5976,7 @@ msgid "hotkey|toggle auto combat mode"
 msgstr "Přepnout režim automatického boje"
 
 msgid "hotkey|quick combat"
-msgstr "rychlý boj"
+msgstr "Rychlý boj"
 
 msgid "hotkey|battle options"
 msgstr "Možnosti bitvy"
@@ -6004,7 +5988,7 @@ msgid "hotkey|cast battle spell"
 msgstr "Seslat bojové kouzlo"
 
 msgid "hotkey|toggle display of battle turn order"
-msgstr "přepnout zobrazení pořadí tahů v bitvě"
+msgstr "Přepnout zobrazení pořadí tahů v bitvě"
 
 msgid "hotkey|dwelling level 1"
 msgstr "Obydlí úrovně 1"
@@ -6049,10 +6033,10 @@ msgid "hotkey|buy all monsters in well"
 msgstr "Koupit všechny jednotky ve studni"
 
 msgid "hotkey|merge troops with hero"
-msgstr "sloučit jednotky s hrdinou"
+msgstr "Sloučit jednotky s hrdinou"
 
 msgid "hotkey|merge troops with garrison"
-msgstr "sloučit jednotky s posádkou"
+msgstr "Sloučit jednotky s posádkou"
 
 msgid "hotkey|split stack by half"
 msgstr "Rozdělit jednotku napůl"
@@ -6070,7 +6054,7 @@ msgid "hotkey|dismiss hero or troop"
 msgstr "Propustit hrdinu nebo jednotku"
 
 msgid "hotkey|exchange all troops"
-msgstr "vyměnit všechny jednotky"
+msgstr "Vyměnit všechny jednotky"
 
 msgid ""
 "Do you want to regain control from AI? The effect will take place only on "
@@ -6083,10 +6067,10 @@ msgid ""
 msgstr "Chceš předat kontrolu AI? Změna se projeví až v příštím tahu."
 
 msgid "Default Actions"
-msgstr "Výchozí akce"
+msgstr "Výchozí interakce"
 
 msgid "Global Actions"
-msgstr "Globální akce"
+msgstr "Globální interakce"
 
 msgid "World Map"
 msgstr "Mapa světa"
@@ -6890,9 +6874,8 @@ msgstr "Přepíná mezi jednotlivými typy klávesnice."
 msgid "Keyboard|SPACE"
 msgstr "Mezerník"
 
-#, fuzzy
 msgid "Keyboard|ENTER"
-msgstr "Mezerník"
+msgstr "Enter"
 
 msgid "Change language"
 msgstr "Změnit jazyk"
@@ -8199,7 +8182,7 @@ msgstr ""
 
 msgid ""
 "The monsters cannot join your full army. Insulted by this, they run away."
-msgstr ""
+msgstr "Jednotky se nemohou přidat k tvé plné armádě. Uraženě odcházejí."
 
 msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
@@ -8572,6 +8555,9 @@ msgid ""
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
+"Zeje před tebou mořská propast, jejíž temné vody se propadají do neznámých "
+"hlubin. Nedohlédneš, co na tebe dole čeká.\n"
+"Troufáš si prozkoumat, co se nachází na dně?"
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
@@ -8579,22 +8565,33 @@ msgid ""
 "resurfaces.\n"
 "Will you rescue the creatures or grab the artifact?"
 msgstr ""
+"Při rozhlížení z paluby lodi tvoji pozornost upoutají %{monsters} a %"
+"{artifact}, obojí lapené v bublinách. Než se tvá loď vynoří, tak se stihneš "
+"přiblížit pouze k jednomu z nich.\n"
+"Chceš zachránit stvoření nebo vylovit artefakt?"
 
 msgid ""
 "Grateful for being saved, the creatures wish to join your army. You may "
 "accept their offer or release them from any sense of obligation, earning "
 "experience for your kindness."
 msgstr ""
+"Vděčné za zachránění, stvoření se chtějí přidat k tvé armádě. Můžeš jejich "
+"nabídku přijmout, nebo z nich tento závazek sejmout a za svoji vlídnost "
+"získat zkušenosti."
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
 msgstr ""
+"Při rozhlížení z paluby lodi tvoji pozornost upoutají %{monsters}, které "
+"uvěznila bublina. Na poslední chvíli stvoření zachráníš."
 
 msgid ""
 "You may make the creatures join your army as repayment for saving them, or "
 "grant them freedom in exchange for experience."
 msgstr ""
+"Můžeš po stvořeních požadovat vstup do své armády na oplátku za svoji "
+"záchranu, nebo je propustit výměnou za zkušenosti."
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
@@ -8603,9 +8600,14 @@ msgid ""
 "Will you rescue the creatures and be rewarded with %{value} experience or "
 "grab the artifact?"
 msgstr ""
+"Při rozhlížení z paluby lodi tvoji pozornost upoutají %{monsters} a %"
+"{artifact}, obojí lapené v bublinách. Než se tvá loď vynoří, tak se stihneš "
+"přiblížit pouze k jednomu z nich.\n"
+"Chceš zachránit stvoření a získat tak %{value} zkušeností, nebo vylovit "
+"artefakt?"
 
 msgid "For this noble act you gain %{value} experience."
-msgstr ""
+msgstr "Za tento ušlechtilý čin získáváš %{value} zkušeností."
 
 msgid "No spell book is present."
 msgstr "Nemáš knihu kouzel."
@@ -8756,15 +8758,17 @@ msgstr "Nastavit počet bodů magie:"
 msgid "View Spell Points Info"
 msgstr "Zobrazit informace o bodech magie"
 
-#, fuzzy
 msgid "Sleep Mode"
-msgstr "Režim řek"
+msgstr "Režim spánku"
 
 msgid ""
 "The Hero is currently in sleep mode. When a Hero is in sleep mode, the "
 "player will not be reminded of any remaining movement points for this Hero "
 "when ending their turn."
 msgstr ""
+"Hrdina je aktuálně v režimu spánku. Když je hrdina v režimu spánku, hráč "
+"nebude upozorňován na zbývající pohybové body tohoto hrdiny na konci svého "
+"kola."
 
 msgid "Set patrol radius in tiles:"
 msgstr "Nastavit hlídkový poloměr v polích:"
@@ -10080,7 +10084,6 @@ msgstr "Černá kočka"
 msgid "Barrel"
 msgstr "Sud"
 
-#, fuzzy
 msgid "Abyss"
 msgstr "Propast"
 
@@ -11131,7 +11134,7 @@ msgid "Evil Eye"
 msgstr "Oko zla"
 
 msgid "The %{name} reduces the casting cost of curse spells by half."
-msgstr "%{name} snižuje náklady na vyvolání kleteb o polovinu."
+msgstr "%{name} snižuje náklady na seslání kleteb o polovinu."
 
 msgid ""
 "While venturing into a decrepit hut you find the Skeleton of a long dead "
@@ -11162,7 +11165,7 @@ msgid "Gold Watch"
 msgstr "Zlaté hodinky"
 
 msgid "The %{name} doubles the effectiveness of the hero's hypnotize spells."
-msgstr "%{name} zdvojnásobují účinnost hrdinových hypnotizačních kouzel."
+msgstr "%{name} zdvojnásobují účinnost hrdinových kouzel hypnózy."
 
 msgid ""
 "In reward for helping his cart out of a ditch, a traveling potion salesman "
@@ -11387,8 +11390,7 @@ msgid "Pendant of Free Will"
 msgstr "Medailon svobodné vůle"
 
 msgid "The %{name} makes all of the hero's troops immune to hypnotize spells."
-msgstr ""
-"%{name} činí všechny hrdinovy jednotky imunní vůči hypnotizačním kouzlům."
+msgstr "%{name} činí všechny hrdinovy jednotky imunní vůči kouzlům hypnózy."
 
 msgid ""
 "Responding to cries for help, you find river Sprites making a sport of "
@@ -12120,21 +12122,23 @@ msgstr ""
 "že jde o kouzelný hrobníkův rýč, který byl považován za dávno ztracený."
 
 msgid "Scroll of the Depths"
-msgstr ""
+msgstr "Svitek hlubin"
 
-#, fuzzy
 msgid ""
 "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
 "with no casting cost."
 msgstr ""
-"%{name} dává hrdinovi schopnost vyvolat kouzlo %{spell}, pokud má hrdina "
-"knihu kouzel."
+"%{name} dává hrdinovi schopnost %{count}x vyvolat kouzlo %{spell} bez "
+"spotřeby bodů magie."
 
 msgid ""
 "You meet an old sea captain who lost his ship to the abyss. Upon hearing "
 "your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
 "drifts out from its seaweed parchment."
 msgstr ""
+"Setkáváš se se starým mořským kapitánem, který svou loď ztratil v propasti. "
+"Po vyslechnutí tvého příběhu ti věnoval svitek usazený v azurovém tubusu. Z "
+"chaluhového pergamenu je cítit sůl a pára."
 
 msgid "spellBonus|selected by user"
 msgstr "vybrané uživatelem"
@@ -12570,16 +12574,16 @@ msgstr "Umožní zobrazit podrobné informace o nepřátelských hrdinech."
 msgid "Summon Boat"
 msgstr "Přivolat loď"
 
-#, fuzzy
 msgid ""
 "Summons the nearest unoccupied boat that is either friendly or neutral to an "
 "adjacent shore location. A friendly boat is one which you just built or were "
 "the most recent player to occupy. A neutral boat is one which no player has "
 "yet occupied."
 msgstr ""
-"Přivolá nejbližší neobsazenou přátelskou loď na přilehlé místo na pobřeží. "
-"Přátelská loď je tvá aktuálně postavená loď, nebo loď naposledy použitá tvým "
-"hrdinou."
+"Přivolá nejbližší neobsazenou přátelskou nebo neutrální loď na přilehlé "
+"místo na pobřeží. Přátelská loď je tvá čerstvě postavená loď, nebo loď "
+"naposledy použitá tvým hrdinou. Neutrální loď je loď, kterou zatím nepoužil "
+"žádný hráč."
 
 msgid "Allows the caster to magically transport to a nearby location."
 msgstr "Umožní hrdinovi magicky se přenést na místo poblíž."
@@ -12695,7 +12699,7 @@ msgstr ""
 "pouze poloviční poškození."
 
 msgid "spellCast|%{count} use(s)"
-msgstr ""
+msgstr "%{count} použití"
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Nemáš knihu kouzel, bez ní nemůžeš kouzlit."
