@@ -1041,12 +1041,12 @@ namespace
                      if ( isMultiLineText ) {
                          return CursorPosition::PrevLine;
                      }
-                     return { CursorPosition::BegOfText };
+                     return CursorPosition::BegOfText;
                  case fheroes2::Key::KEY_DOWN:
                      if ( isMultiLineText ) {
                          return CursorPosition::NextLine;
                      }
-                     return { CursorPosition::EndOfText };
+                     return CursorPosition::EndOfText;
                  case fheroes2::Key::KEY_HOME:
                      return CursorPosition::BegOfText;
                  case fheroes2::Key::KEY_END:
