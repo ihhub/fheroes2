@@ -44,15 +44,36 @@
 #include "ui_button.h"
 #include "ui_dialog.h"
 #include "ui_window.h"
+#include "world.h"
 
 namespace
 {
     bool isRestartAvailable( const Settings & config )
     {
         if ( !config.isCampaignGameType() ) {
-            // As of now we support only campaign scenarios.
-            return false;
+            const size_t humanPlayerCount{ PlayerColorsVector( Players::HumanColors() ).size() };
+
+            if ( humanPlayerCount == 0 ) {
+                return false;
+            }
+
+            MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
+            if ( maps.empty() ) {
+                return false;
+            }
+
+            const auto & mapInfo = config.getCurrentMapInfo();
+            const auto iter = std::find_if( maps.begin(), maps.end(), [&mapInfo]( const Maps::FileInfo & info ) {
+                return info.name == mapInfo.name && info.filename == mapInfo.filename;
+            } );
+
+            if ( iter == maps.end() ) {
+                return false;
+            }
+
+            return true;
         }
+
 
         const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
         const int chosenCampaignID = campaignSaveData.getCampaignID();
@@ -186,7 +207,7 @@ fheroes2::GameMode Dialog::FileOptions()
 
 bool Dialog::restartGame( fheroes2::GameMode & mode )
 {
-    const Settings & config = Settings::Get();
+    Settings & config = Settings::Get();
 
     if ( !isRestartAvailable( config ) ) {
         return false;
@@ -202,8 +223,65 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
         return true;
     }
 
-    // TODO: restart the normal scenarios here.
-    fheroes2::showStandardTextMessage( _( "Restart Game" ), "This option is under construction.", Dialog::OK );
-    mode = fheroes2::GameMode::CANCEL;
-    return true;
+    const size_t humanPlayerCount{ PlayerColorsVector( Players::HumanColors() ).size() };
+    if ( humanPlayerCount == 0 ) {
+        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map does not contain human players." ), Dialog::OK );
+        return false;
+    }
+
+    MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
+    if ( maps.empty() ) {
+        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is not found." ), Dialog::OK );
+        return false;
+    }
+
+    const auto & mapInfo = config.getCurrentMapInfo();
+    const auto iter = std::find_if( maps.begin(), maps.end(), [&mapInfo]( const Maps::FileInfo & info ) {
+        return info.name == mapInfo.name && info.filename == mapInfo.filename;
+    } );
+
+    if ( iter == maps.end() ) {
+        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is not found." ), Dialog::OK );
+        return false;
+    }
+
+    Players & players = config.GetPlayers();
+
+    std::vector<Player> currentPlayers;
+    for ( const auto * player : players ) {
+        currentPlayers.emplace_back( *player );
+    }
+
+    config.setCurrentMapInfo( *iter );
+
+    assert( players.size() == currentPlayers.size() );
+    for ( size_t i = 0; i < players.size(); ++i ) {
+        players[i]->SetRace( currentPlayers[i].GetRace() );
+        players[i]->SetControl( currentPlayers[i].GetControl() );
+        players[i]->SetFriends( currentPlayers[i].GetFriends() );
+        players[i]->SetName( currentPlayers[i].GetName() );
+        players[i]->setHandicapStatus( currentPlayers[i].getHandicapStatus() );
+    }
+
+    config.GetPlayers().SetStartGame();
+    config.SetGameType( config.GameType() & ( ~Game::TYPE_LOADFILE) );
+
+    if ( mapInfo.version == GameVersion::SUCCESSION_WARS || mapInfo.version == GameVersion::PRICE_OF_LOYALTY ) {
+        if ( world.LoadMapMP2( mapInfo.filename, ( mapInfo.version == GameVersion::SUCCESSION_WARS ) ) ) {
+            mode = fheroes2::GameMode::START_GAME;
+            return true;
+        }
+
+        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is corrupted or doesn't exist." ), Dialog::OK );
+        return false;
+    }
+
+    assert( mapInfo.version == GameVersion::RESURRECTION );
+    if ( world.loadResurrectionMap( mapInfo.filename ) ) {
+        mode = fheroes2::GameMode::START_GAME;
+        return true;
+    }
+
+    fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is corrupted or doesn't exist." ), Dialog::OK );
+    return false;
 }
