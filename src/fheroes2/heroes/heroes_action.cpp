@@ -4166,8 +4166,7 @@ namespace
         // The animation for moving the boat out of the center of the Abyss object while it is closing.
         frame = 0;
         uint8_t boatFrame = 0;
-        while ( frame <= closeAbyssAnimationFrames
-                && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY, Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+        while ( frame <= closeAbyssAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY, Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
                 hero.resetHeroSprite();
                 hero.Move2Dest( finalDestIndex );
