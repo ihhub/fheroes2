@@ -83,8 +83,8 @@ namespace Maps::Map_Format
     OStreamBase & operator<<( OStreamBase & stream, const ArtifactMetadata & metadata );
     IStreamBase & operator>>( IStreamBase & stream, ArtifactMetadata & metadata );
 
-    OStreamBase & operator<<( OStreamBase & stream, const ResourceMetadata & metadata );
-    IStreamBase & operator>>( IStreamBase & stream, ResourceMetadata & metadata );
+    OStreamBase & operator<<( OStreamBase & stream, const ValueMetadata & metadata );
+    IStreamBase & operator>>( IStreamBase & stream, ValueMetadata & metadata );
 
     OStreamBase & operator<<( OStreamBase & stream, const TranslationSphinxMetadata & metadata );
     IStreamBase & operator>>( IStreamBase & stream, TranslationSphinxMetadata & metadata );
@@ -107,7 +107,7 @@ namespace
     constexpr uint16_t minimumSupportedVersion{ 2 };
 
     // Change the version when there is a need to expand map format functionality.
-    constexpr uint16_t currentSupportedVersion{ 13 };
+    constexpr uint16_t currentSupportedVersion{ 14 };
 
     void convertFromV2ToV3( Maps::Map_Format::MapFormat & map )
     {
@@ -259,7 +259,7 @@ namespace
 
         map.monsterMetadata = {};
         map.artifactMetadata = {};
-        map.resourceMetadata = {};
+        map.valueMetadata = {};
 
         const auto & artifactObjects = Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_ARTIFACTS );
         const auto & treasuresObjects = Maps::getObjectsByGroup( Maps::ObjectGroup::ADVENTURE_TREASURES );
@@ -294,7 +294,7 @@ namespace
                     const auto & objectInfo = treasuresObjects[object.index];
 
                     if ( objectInfo.objectType == MP2::OBJ_RESOURCE ) {
-                        map.resourceMetadata[object.id].count = standardMetadata[object.id].metadata[0];
+                        map.valueMetadata[object.id].count = standardMetadata[object.id].metadata[0];
                     }
                 }
             }
@@ -435,6 +435,29 @@ namespace
         }
     }
 
+    void convertFromV13ToV14( Maps::Map_Format::MapFormat & map )
+    {
+        static_assert( minimumSupportedVersion <= 13, "Remove this function." );
+
+        if ( map.version > 13 ) {
+            return;
+        }
+
+        for ( Maps::Map_Format::TileInfo & tileInfo : map.tiles ) {
+            for ( Maps::Map_Format::TileObjectInfo & objInfo : tileInfo.objects ) {
+                if ( objInfo.group == Maps::ObjectGroup::ADVENTURE_POWER_UPS ) {
+                    // Shift the objects in the Miscellaneous group because of new Witch Doctor's Hut and Mercenary Camp variants.
+                    if ( objInfo.index == 13 ) {
+                        objInfo.index += 1;
+                    }
+                    else if ( objInfo.index > 13 ) {
+                        objInfo.index += 2;
+                    }
+                }
+            }
+        }
+    }
+
     bool saveToStream( OStreamBase & stream, const Maps::Map_Format::BaseMapFormat & map )
     {
         stream << currentSupportedVersion << map.isCampaign << map.difficulty << map.availablePlayerColors << map.humanPlayerColors << map.computerPlayerColors
@@ -494,7 +517,7 @@ namespace
 
         compressed << map.additionalInfo << map.tiles << map.dailyEvents << map.rumors << map.castleMetadata << map.heroMetadata << map.sphinxMetadata << map.signMetadata
                    << map.adventureMapEventMetadata << map.selectionObjectMetadata << map.capturableObjectsMetadata << map.monsterMetadata << map.artifactMetadata
-                   << map.resourceMetadata << map.translationInfo;
+                   << map.valueMetadata << map.translationInfo;
 
         const std::vector<uint8_t> temp = Compression::zipData( compressed.data(), compressed.size(), false );
 
@@ -564,7 +587,7 @@ namespace
         convertFromV7ToV8( map );
 
         if ( map.version > 9 ) {
-            decompressed >> map.monsterMetadata >> map.artifactMetadata >> map.resourceMetadata;
+            decompressed >> map.monsterMetadata >> map.artifactMetadata >> map.valueMetadata;
         }
         else {
             convertFromV9ToV10( map, std::move( standardMetadata ) );
@@ -579,6 +602,7 @@ namespace
 
         convertFromV11ToV12( map );
         convertFromV12ToV13( map );
+        convertFromV13ToV14( map );
 
         return !stream.fail();
     }
@@ -725,12 +749,12 @@ namespace Maps::Map_Format
         return stream >> metadata.radius >> metadata.captureCondition >> metadata.selected;
     }
 
-    OStreamBase & operator<<( OStreamBase & stream, const ResourceMetadata & metadata )
+    OStreamBase & operator<<( OStreamBase & stream, const ValueMetadata & metadata )
     {
         return stream << metadata.count;
     }
 
-    IStreamBase & operator>>( IStreamBase & stream, ResourceMetadata & metadata )
+    IStreamBase & operator>>( IStreamBase & stream, ValueMetadata & metadata )
     {
         return stream >> metadata.count;
     }

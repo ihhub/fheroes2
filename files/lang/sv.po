@@ -3847,6 +3847,10 @@ msgstr "Personlighet:"
 msgid "Best Monster:"
 msgstr "Bästa Varelse:"
 
+#, fuzzy
+msgid "Select monster:"
+msgstr "Välj Varelse:"
+
 msgid "Random Castle Name"
 msgstr "Slumpat Borgnamn"
 
@@ -4028,14 +4032,11 @@ msgstr "Radera en redan existerande händelse."
 msgid "Effects:"
 msgstr "Effekter:"
 
-msgid "Conditions:"
-msgstr "Villkor:"
+msgid "Computer colors allowed to get the event:"
+msgstr "Datorfärger som kan få händelsen:"
 
 msgid "Cancel event after first visit"
 msgstr "Avbryt händelse efter första besök"
-
-msgid "Computer colors allowed to get the event:"
-msgstr "Datorfärger som kan få händelsen:"
 
 msgid "Set Experience value:"
 msgstr "Ange Erfarenhetspoäng:"
@@ -4064,6 +4065,14 @@ msgstr "Radera Sekundär Förmåga"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Radera den Sekundära förmågan från händelsen."
 
+#, fuzzy
+msgid "Delete Monsters"
+msgstr "Välj Varelser:"
+
+#, fuzzy
+msgid "Delete the monsters from the event."
+msgstr "Radera den Sekundära förmågan från händelsen."
+
 msgid "No resources will be part of this event."
 msgstr "Inga resurser kommer vara en del av denna händelsen."
 
@@ -4078,6 +4087,10 @@ msgstr ""
 "Om denna checkruta är ifylld så kommer händelsen bara aktiveras en gång. Om "
 "den inte är ifylld så kommer händelsen aktiveras när de valda spelarna "
 "kliver i rutan."
+
+#, fuzzy
+msgid "No monster will be given by the event."
+msgstr "Ingen artefakt kommer att ges av händelsen."
 
 msgid "Click to make selection."
 msgstr "Klicka för att göra ett val."
@@ -4217,6 +4230,10 @@ msgstr "Denna artefakten"
 
 msgid "The total number of obelisks is %{count}."
 msgstr "Det totala antalet obelisker är %{count}."
+
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Ange patrullradie i antal rutor:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
@@ -4830,6 +4847,18 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} spelare"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Slumpad Stad"
 
 msgid "Animation"
 msgstr "Animering"
@@ -8255,6 +8284,10 @@ msgstr ""
 "förvänta mig att ge bort mina kartor gratis!\""
 
 msgid ""
+"The monsters cannot join your full army. Insulted by this, they run away."
+msgstr ""
+
+msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
 "before. Staring at it intensely, the smooth surface suddenly changes to an "
 "inscription. The inscription is a piece of a lost ancient map. Quickly you "
@@ -8624,6 +8657,46 @@ msgstr ""
 "Du sträcker dig för att klappa katten men den biter dig i handen och flyr. "
 "Men ljungande skratt sprider sig bland dina trupper som skrattar hjärtligt "
 "åt ditt missöde som höjer deras humör."
+
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
 
 msgid "No spell book is present."
 msgstr "Det finns ingen Magibok."
@@ -10109,6 +10182,9 @@ msgstr "Svart Katt"
 
 msgid "Barrel"
 msgstr "Tunna"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "nivå 1 varelser"
@@ -12167,6 +12243,23 @@ msgstr ""
 "att det faktiskt är Dödgrävarnas förtrollande spade som sedan länge ansetts "
 "vara förlorad."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"%{name} ger hjälten förmågan att kasta besvärjelsen %{spell} om hjälten har "
+"en Magibok."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "vald av spelaren"
 
@@ -12764,6 +12857,9 @@ msgstr ""
 "Förvandlar varelsen till sten. En förstenad varelse mottar bara hälften "
 "skada från en direktattack."
 
+msgid "spellCast|%{count} use(s)"
+msgstr ""
+
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr ""
 "Hjälten har ingen Magibok, så hjälten kan inte kasta någon besvärjelse."
@@ -12874,3 +12970,6 @@ msgstr "Han sa till henne: Jag bah... och hon svarade: Du bah..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "En okänd kraft återuppstår..."
+
+#~ msgid "Conditions:"
+#~ msgstr "Villkor:"

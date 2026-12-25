@@ -3509,6 +3509,9 @@ msgstr ""
 msgid "Best Monster:"
 msgstr ""
 
+msgid "Select monster:"
+msgstr ""
+
 msgid "Random Castle Name"
 msgstr ""
 
@@ -3685,13 +3688,10 @@ msgstr ""
 msgid "Effects:"
 msgstr ""
 
-msgid "Conditions:"
+msgid "Computer colors allowed to get the event:"
 msgstr ""
 
 msgid "Cancel event after first visit"
-msgstr ""
-
-msgid "Computer colors allowed to get the event:"
 msgstr ""
 
 msgid "Set Experience value:"
@@ -3721,6 +3721,12 @@ msgstr ""
 msgid "Delete the Secondary Skill from the event."
 msgstr ""
 
+msgid "Delete Monsters"
+msgstr ""
+
+msgid "Delete the monsters from the event."
+msgstr ""
+
 msgid "No resources will be part of this event."
 msgstr ""
 
@@ -3731,6 +3737,9 @@ msgid ""
 "If this checkbox is checked, the event will trigger only once. If not "
 "checked, the event will trigger every time one of the specified players "
 "crosses the event tile."
+msgstr ""
+
+msgid "No monster will be given by the event."
 msgstr ""
 
 msgid "Click to make selection."
@@ -3853,6 +3862,9 @@ msgid "This artifact"
 msgstr ""
 
 msgid "The total number of obelisks is %{count}."
+msgstr ""
+
+msgid "Set Maelstrom Radius:"
 msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
@@ -4427,6 +4439,14 @@ msgid ""
 msgstr ""
 
 msgid "editor|%{count} %{resource}"
+msgstr ""
+
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+
+msgid "Random hero"
 msgstr ""
 
 msgid "Animation"
@@ -7434,6 +7454,10 @@ msgid ""
 msgstr ""
 
 msgid ""
+"The monsters cannot join your full army. Insulted by this, they run away."
+msgstr ""
+
+msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
 "before. Staring at it intensely, the smooth surface suddenly changes to an "
 "inscription. The inscription is a piece of a lost ancient map. Quickly you "
@@ -7690,6 +7714,46 @@ msgid ""
 "You come upon a great cat, purring as it rubs against your leg. Charmed, you "
 "reach down, but it bites you and flees. At least the laughter at your "
 "misfortune lifts your troops' spirits."
+msgstr ""
+
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
 msgstr ""
 
 msgid "No spell book is present."
@@ -9081,6 +9145,9 @@ msgid "Black Cat"
 msgstr ""
 
 msgid "Barrel"
+msgstr ""
+
+msgid "Maelstrom"
 msgstr ""
 
 msgid "randomRace|level 1 creatures"
@@ -10813,6 +10880,20 @@ msgid ""
 "lost by mortals."
 msgstr ""
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr ""
 
@@ -11318,6 +11399,9 @@ msgstr ""
 msgid ""
 "Turns the affected creature into stone. A petrified creature receives half "
 "damage from a direct attack."
+msgstr ""
+
+msgid "spellCast|%{count} use(s)"
 msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."

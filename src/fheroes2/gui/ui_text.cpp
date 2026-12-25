@@ -541,8 +541,12 @@ namespace fheroes2
             return;
         }
 
-        while ( !_text.empty() && ( height( maxWidth ) > maxHeight ) ) {
+        while ( !_text.empty() ) {
             _text.pop_back();
+
+            if ( height( maxWidth ) <= maxHeight ) {
+                break;
+            }
         }
 
         // We need to add truncation symbol.
@@ -1303,6 +1307,67 @@ namespace fheroes2
 
             // The text is not longer than the provided maximum width. Go to the next text.
             widthLeft -= originalTextWidth;
+        }
+    }
+
+    void MultiFontText::fitToArea( const int32_t maxWidth, const int32_t maxHeight )
+    {
+        assert( maxWidth > 0 && maxHeight > 1 ); // Why is the limit less than 1?
+        if ( maxWidth <= 0 || maxHeight <= 0 ) {
+            return;
+        }
+
+        if ( _texts.empty() ) {
+            // Nothing needs to be done.
+            return;
+        }
+
+        if ( height( maxWidth ) <= maxHeight ) {
+            // Nothing we need to do as the text fits to the area.
+            return;
+        }
+
+        while ( !_texts.empty() ) {
+            while ( _texts.back().empty() ) {
+                _texts.pop_back();
+            }
+
+            if ( _texts.empty() ) {
+                break;
+            }
+
+            _texts.back()._text.pop_back();
+
+            if ( height( maxWidth ) <= maxHeight ) {
+                break;
+            }
+        }
+
+        if ( _texts.empty() ) {
+            return;
+        }
+
+        // We need to add truncation symbol.
+        _texts.back()._text += truncationSymbol;
+        while ( height( maxWidth ) > maxHeight ) {
+            // Remove the truncation symbol and one more character before it.
+            for ( size_t i = 0; i < truncationSymbol.size(); ++i ) {
+                _texts.back()._text.pop_back();
+            }
+
+            if ( !_texts.back().empty() ) {
+                _texts.back()._text.pop_back();
+            }
+
+            while ( _texts.back().empty() ) {
+                _texts.pop_back();
+            }
+
+            if ( _texts.empty() ) {
+                return;
+            }
+
+            _texts.back()._text += truncationSymbol;
         }
     }
 

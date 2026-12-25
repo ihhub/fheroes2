@@ -3047,9 +3047,8 @@ msgstr ""
 msgid "Show extra information such as FPS and current time."
 msgstr "Muestra información adicional como FPS y la hora actual."
 
-#, fuzzy
 msgid "hotkeys|All Categories"
-msgstr "Puntuaciones más altas"
+msgstr "Todas las categorías"
 
 msgid "Hotkey: "
 msgstr "Tecla de acceso rápido: "
@@ -3063,15 +3062,11 @@ msgstr "Evento: "
 msgid "Hot Keys:"
 msgstr "Atajos de teclado:"
 
-#, fuzzy
 msgid "Click here to select:\n"
-msgstr ""
-"Haz clic aquí para\n"
-"seleccionar un monstruo."
+msgstr "Haz clic aquí para seleccionar:\n"
 
-#, fuzzy
 msgid "Select hotkeys category"
-msgstr "Seleccionar Monstruo:"
+msgstr "Seleccionar la categoría de atajos"
 
 msgid "Hide"
 msgstr "Ocultar"
@@ -3898,6 +3893,10 @@ msgstr "Personalidad:"
 msgid "Best Monster:"
 msgstr "Mejor monstruo:"
 
+#, fuzzy
+msgid "Select monster:"
+msgstr "Seleccionar monstruo:"
+
 msgid "Random Castle Name"
 msgstr "Nombre de castillo aleatorio"
 
@@ -4082,14 +4081,11 @@ msgstr "Eliminar un evento existente."
 msgid "Effects:"
 msgstr "Efectos:"
 
-msgid "Conditions:"
-msgstr "Condiciones:"
+msgid "Computer colors allowed to get the event:"
+msgstr "Colores de la IA que pueden activar el evento:"
 
 msgid "Cancel event after first visit"
 msgstr "Cancelar evento después de la primera visita"
-
-msgid "Computer colors allowed to get the event:"
-msgstr "Colores de la IA que pueden activar el evento:"
 
 msgid "Set Experience value:"
 msgstr "Establecer valor de experiencia:"
@@ -4118,6 +4114,14 @@ msgstr "Eliminar habilidad secundaria"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Elimina la habilidad secundaria del evento."
 
+#, fuzzy
+msgid "Delete Monsters"
+msgstr "Seleccionar monstruos:"
+
+#, fuzzy
+msgid "Delete the monsters from the event."
+msgstr "Elimina la habilidad secundaria del evento."
+
 msgid "No resources will be part of this event."
 msgstr "Este evento no contará con recursos propios."
 
@@ -4132,6 +4136,10 @@ msgstr ""
 "Si esta casilla está marcada, el evento se activará solo una vez. Si no está "
 "marcada, el evento se activará cada vez que uno de los jugadores "
 "especificados cruce la casilla del evento."
+
+#, fuzzy
+msgid "No monster will be given by the event."
+msgstr "El evento no entregará ningún objeto."
 
 msgid "Click to make selection."
 msgstr "Haz clic para seleccionar."
@@ -4272,6 +4280,10 @@ msgstr "Este artefacto"
 
 msgid "The total number of obelisks is %{count}."
 msgstr "El número total de obeliscos es %{count}."
+
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Establecer el radio de patrulla en casillas:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
@@ -4903,11 +4915,23 @@ msgstr ""
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
 
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(jugador %{color})"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Ciudad aleatoria"
+
 msgid "Animation"
 msgstr "Animación"
 
 msgid "Passability"
-msgstr "Pasabilidad"
+msgstr "Transitabilidad"
 
 msgid "Toggle animation of the objects."
 msgstr "Activar/desactivar la animación de los objetos."
@@ -5793,226 +5817,226 @@ msgid "View High Scores for Standard Maps."
 msgstr "Consulta las puntuaciones más altas para mapas estándar."
 
 msgid "Campaign"
-msgstr "Partida de campaña"
+msgstr "Campaña"
 
 msgid "View High Scores for Campaigns."
 msgstr "Consulta las puntuaciones más altas de las campañas."
 
 msgid "hotkey|default okay event"
-msgstr ""
+msgstr "Aceptar (general)"
 
 msgid "hotkey|default cancel event"
-msgstr ""
+msgstr "Cancelar (general)"
 
 msgid "hotkey|default left"
-msgstr ""
+msgstr "Izquierda (general)"
 
 msgid "hotkey|default right"
-msgstr ""
+msgstr "Derecha (general)"
 
 msgid "hotkey|default up"
-msgstr ""
+msgstr "Arriba (general)"
 
 msgid "hotkey|default down"
-msgstr ""
+msgstr "Abajo (general)"
 
 msgid "hotkey|default delete"
-msgstr ""
+msgstr "Eliminar (general)"
 
 msgid "hotkey|toggle fullscreen"
-msgstr ""
+msgstr "Activar/desactivar pantalla completa"
 
 msgid "hotkey|toggle text support mode"
-msgstr ""
+msgstr "Activar/desactivar el soporte de texto"
 
 msgid "hotkey|toggle developer mode"
-msgstr ""
+msgstr "Activar/desactivar el modo desarrollador"
 
 msgid "hotkey|quit"
-msgstr ""
+msgstr "Salir"
 
 msgid "hotkey|new game"
-msgstr ""
+msgstr "Nueva partida"
 
 msgid "hotkey|load game"
-msgstr ""
+msgstr "Cargar partida"
 
 msgid "hotkey|high scores"
 msgstr "Puntuaciones más altas"
 
 msgid "hotkey|credits"
-msgstr ""
+msgstr "Créditos"
 
 msgid "hotkey|standard game"
-msgstr "Juego estándar"
+msgstr "Partida estándar"
 
 msgid "hotkey|campaign game"
 msgstr "Partida de campaña"
 
 msgid "hotkey|multi-player game"
-msgstr "Juego multi-jugador"
+msgstr "Partida multijugador"
 
 msgid "hotkey|settings"
 msgstr "Ajustes"
 
 msgid "hotkey|select map"
-msgstr ""
+msgstr "Seleccionar mapa"
 
 msgid "hotkey|select small map size"
-msgstr ""
+msgstr "Seleccionar mapas pequeños"
 
 msgid "hotkey|select medium map size"
-msgstr ""
+msgstr "Seleccionar mapas medianos"
 
 msgid "hotkey|select large map size"
-msgstr ""
+msgstr "Seleccionar mapas grandes"
 
 msgid "hotkey|select extra large map size"
-msgstr ""
+msgstr "Seleccionar mapas extra grandes"
 
 msgid "hotkey|select all map sizes"
-msgstr ""
+msgstr "Seleccionar todos los tamaños de mapa"
 
 msgid "hotkey|hot seat game"
-msgstr "Asiento caliente"
+msgstr "Partida de asiento caliente"
 
 msgid "hotkey|battle only game"
-msgstr ""
+msgstr "Partida de solo batalla"
 
 msgid "hotkey|choose the original campaign"
-msgstr ""
+msgstr "Elegir la campaña original"
 
 msgid "hotkey|choose the expansion campaign"
-msgstr ""
+msgstr "Elegir la campaña de expansión"
 
 msgid "hotkey|map editor main menu"
-msgstr ""
+msgstr "Menú principal del editor de mapas"
 
 msgid "hotkey|new map menu"
-msgstr ""
+msgstr "Menú de nuevo mapa"
 
 msgid "hotkey|load map menu"
-msgstr ""
+msgstr "Menú de cargar mapa"
 
 msgid "hotkey|new map from scratch"
-msgstr ""
+msgstr "Nuevo mapa desde cero"
 
 msgid "hotkey|new random map"
-msgstr ""
+msgstr "Nuevo mapa aleatorio"
 
 msgid "hotkey|undo last action"
-msgstr ""
+msgstr "Deshacer la última acción"
 
 msgid "hotkey|redo last action"
-msgstr ""
+msgstr "Rehacer la última acción"
 
 msgid "hotkey|open game main menu"
-msgstr ""
+msgstr "Abrir el menú principal del juego"
 
 msgid "hotkey|toggle passability"
-msgstr ""
+msgstr "Mostrar/ocultar la transitabilidad"
 
 msgid "hotkey|auto playtest"
-msgstr ""
+msgstr "Prueba automática"
 
 msgid "hotkey|re-generate random map"
-msgstr ""
+msgstr "Regenerar el mapa aleatorio"
 
 msgid "hotkey|re-configure random map"
-msgstr ""
+msgstr "Reconfigurar el mapa aleatorio"
 
 msgid "hotkey|output all text"
-msgstr ""
+msgstr "Volcar todos los textos al registro"
 
 msgid "hotkey|roland campaign"
-msgstr ""
+msgstr "Campaña de Roland"
 
 msgid "hotkey|archibald campaign"
-msgstr ""
+msgstr "Campaña de Archibald"
 
 msgid "hotkey|price of loyalty campaign"
-msgstr ""
+msgstr "Campaña El precio de la lealtad"
 
 msgid "hotkey|voyage home campaign"
-msgstr ""
+msgstr "Campaña Viaje a casa"
 
 msgid "hotkey|wizard's isle campaign"
-msgstr ""
+msgstr "Campaña Isla del mago"
 
 msgid "hotkey|descendants campaign"
-msgstr ""
+msgstr "Campaña Descendientes"
 
 msgid "hotkey|select first campaign bonus"
-msgstr ""
+msgstr "Seleccionar la primera bonificación"
 
 msgid "hotkey|select second campaign bonus"
-msgstr ""
+msgstr "Seleccionar la segunda bonificación"
 
 msgid "hotkey|select third campaign bonus"
-msgstr ""
+msgstr "Seleccionar la tercera bonificación"
 
 msgid "hotkey|view campaign intro"
-msgstr ""
+msgstr "Ver la introducción de la campaña"
 
 msgid "hotkey|select campaign difficulty"
-msgstr ""
+msgstr "Seleccionar la dificultad de la campaña"
 
 msgid "hotkey|restart campaign scenario"
-msgstr ""
+msgstr "Reiniciar el escenario de la campaña"
 
 msgid "hotkey|world map left"
-msgstr ""
+msgstr "Mover el héroe a la izquierda"
 
 msgid "hotkey|world map right"
-msgstr ""
+msgstr "Mover el héroe a la derecha"
 
 msgid "hotkey|world map up"
-msgstr ""
+msgstr "Mover el héroe hacia arriba"
 
 msgid "hotkey|world map down"
-msgstr ""
+msgstr "Mover el héroe hacia abajo"
 
 msgid "hotkey|world map up left"
-msgstr ""
+msgstr "Mover el héroe arriba a la izquierda"
 
 msgid "hotkey|world map up right"
-msgstr ""
+msgstr "Mover el héroe arriba a la derecha"
 
 msgid "hotkey|world map down left"
-msgstr ""
+msgstr "Mover el héroe abajo a la izquierda"
 
 msgid "hotkey|world map down right"
-msgstr ""
+msgstr "Mover el héroe abajo a la derecha"
 
 msgid "hotkey|save game"
-msgstr ""
+msgstr "Guardar partida"
 
 msgid "hotkey|quick save"
-msgstr ""
+msgstr "Guardado rápido"
 
 msgid "hotkey|next hero"
 msgstr "Siguiente héroe"
 
 msgid "hotkey|change to hero under cursor"
-msgstr ""
+msgstr "Cambiar al héroe bajo el cursor"
 
 msgid "hotkey|hold and left click to move hero portrait to top of list"
-msgstr ""
+msgstr "Mantener la tecla y hacer clic para subir el héroe al principio"
 
 msgid "hotkey|start hero movement"
-msgstr "Empezar el desplazamiento del héroe"
+msgstr "Continuar el movimiento del héroe"
 
 msgid "hotkey|cast adventure spell"
-msgstr "Lanzar un hechizo tipo aventura"
+msgstr "Lanzar hechizo de aventura"
 
 msgid "hotkey|put hero to sleep"
-msgstr ""
+msgstr "Dormir/despertar al héroe"
 
 msgid "hotkey|next town"
-msgstr "Ciudad siguiente"
+msgstr "Siguiente ciudad"
 
 msgid "hotkey|end turn"
-msgstr ""
+msgstr "Finalizar el turno"
 
 msgid "hotkey|file options"
 msgstr "Opciones de archivo"
@@ -6021,109 +6045,109 @@ msgid "hotkey|adventure options"
 msgstr "Opciones de la aventura"
 
 msgid "hotkey|puzzle map"
-msgstr ""
+msgstr "Mapa del rompecabezas"
 
 msgid "hotkey|scenario information"
-msgstr ""
+msgstr "Información del escenario"
 
 msgid "hotkey|dig for artifact"
-msgstr ""
+msgstr "Excavar en busca del artefacto"
 
 msgid "hotkey|view world"
-msgstr ""
+msgstr "Ver el mundo"
 
 msgid "hotkey|kingdom summary"
 msgstr "Resumen del reino"
 
 msgid "hotkey|default action"
-msgstr ""
+msgstr "Acción predeterminada"
 
 msgid "hotkey|open focus"
-msgstr ""
+msgstr "Abrir el héroe o castillo seleccionado"
 
 msgid "hotkey|system options"
 msgstr "Opciones del sistema"
 
 msgid "hotkey|scroll left"
-msgstr ""
+msgstr "Desplazar el mapa a la izquierda"
 
 msgid "hotkey|scroll right"
-msgstr ""
+msgstr "Desplazar el mapa a la derecha"
 
 msgid "hotkey|scroll up"
-msgstr ""
+msgstr "Desplazar el mapa hacia arriba"
 
 msgid "hotkey|scroll down"
-msgstr ""
+msgstr "Desplazar el mapa hacia abajo"
 
 msgid "hotkey|toggle control panel"
-msgstr ""
+msgstr "Mostrar/ocultar el panel de control"
 
 msgid "hotkey|toggle radar"
-msgstr ""
+msgstr "Mostrar/ocultar el radar"
 
 msgid "hotkey|toggle buttons"
-msgstr ""
+msgstr "Mostrar/ocultar los botones"
 
 msgid "hotkey|toggle status"
-msgstr ""
+msgstr "Mostrar/ocultar la ventana de estado"
 
 msgid "hotkey|toggle icons"
-msgstr ""
+msgstr "Mostrar/ocultar los iconos"
 
 msgid "hotkey|transfer control to ai"
-msgstr ""
+msgstr "Ceder el control a la IA"
 
 msgid "hotkey|retreat from battle"
-msgstr ""
+msgstr "Retirarse de la batalla"
 
 msgid "hotkey|surrender during battle"
-msgstr ""
+msgstr "Rendirse en la batalla"
 
 msgid "hotkey|toggle auto combat mode"
-msgstr ""
+msgstr "Activar/desactivar el combate automático"
 
 msgid "hotkey|quick combat"
-msgstr ""
+msgstr "Combate rápido"
 
 msgid "hotkey|battle options"
-msgstr ""
+msgstr "Opciones de combate"
 
 msgid "hotkey|skip turn in battle"
-msgstr ""
+msgstr "Saltar el turno"
 
 msgid "hotkey|cast battle spell"
-msgstr ""
+msgstr "Lanzar hechizo de combate"
 
 msgid "hotkey|toggle display of battle turn order"
-msgstr ""
+msgstr "Mostrar/ocultar el orden de turno"
 
 msgid "hotkey|dwelling level 1"
-msgstr ""
+msgstr "Morada de nivel 1"
 
 msgid "hotkey|dwelling level 2"
-msgstr ""
+msgstr "Morada de nivel 2"
 
 msgid "hotkey|dwelling level 3"
-msgstr ""
+msgstr "Morada de nivel 3"
 
 msgid "hotkey|dwelling level 4"
-msgstr ""
+msgstr "Morada de nivel 4"
 
 msgid "hotkey|dwelling level 5"
-msgstr ""
+msgstr "Morada de nivel 5"
 
 msgid "hotkey|dwelling level 6"
-msgstr ""
+msgstr "Morada de nivel 6"
 
 msgid "hotkey|well"
-msgstr ""
+msgstr "Pozo"
 
 msgid "hotkey|marketplace"
 msgstr "Mercado"
 
 msgid "hotkey|mage guild"
-msgstr ""
+msgstr "Gremio de magos"
 
 msgid "hotkey|shipyard"
 msgstr "Astillero"
@@ -6132,37 +6156,37 @@ msgid "hotkey|thieves guild"
 msgstr "Gremio de ladrones"
 
 msgid "hotkey|tavern"
-msgstr ""
+msgstr "Taberna"
 
 msgid "hotkey|construction screen"
-msgstr ""
+msgstr "Pantalla de construcción"
 
 msgid "hotkey|buy all monsters in well"
-msgstr ""
+msgstr "Comprar todas las criaturas del pozo"
 
 msgid "hotkey|merge troops with hero"
-msgstr ""
+msgstr "Combinar las tropas con el héroe"
 
 msgid "hotkey|merge troops with garrison"
-msgstr ""
+msgstr "Combinar las tropas con la guarnición"
 
 msgid "hotkey|split stack by half"
-msgstr ""
+msgstr "Dividir la tropa por la mitad"
 
 msgid "hotkey|split stack by one"
-msgstr ""
+msgstr "Separar una criatura de la tropa"
 
 msgid "hotkey|join stacks"
-msgstr ""
+msgstr "Combinar las tropas"
 
 msgid "hotkey|upgrade troop"
-msgstr ""
+msgstr "Mejorar la tropa"
 
 msgid "hotkey|dismiss hero or troop"
-msgstr ""
+msgstr "Despedir al héroe o la tropa"
 
 msgid "hotkey|exchange all troops"
-msgstr ""
+msgstr "Intercambiar todas las tropas"
 
 msgid ""
 "Do you want to regain control from AI? The effect will take place only on "
@@ -8391,6 +8415,10 @@ msgstr ""
 "ofrezca mis mapas gratis\"."
 
 msgid ""
+"The monsters cannot join your full army. Insulted by this, they run away."
+msgstr ""
+
+msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
 "before. Staring at it intensely, the smooth surface suddenly changes to an "
 "inscription. The inscription is a piece of a lost ancient map. Quickly you "
@@ -8756,6 +8784,46 @@ msgstr ""
 "Te encuentras con un gran gato que ronronea mientras se frota contra tu "
 "pierna. Encantado, te agachas, pero te muerde y huye. Al menos, las risas "
 "ante tu desgracia animan a tus tropas."
+
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
 
 msgid "No spell book is present."
 msgstr "No hay libro de hechizos."
@@ -10268,6 +10336,9 @@ msgstr "Gato negro"
 
 msgid "Barrel"
 msgstr "Barril"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "criaturas de nivel 1"
@@ -12396,6 +12467,23 @@ msgstr ""
 "investigarla, descubres que es la pala encantada de los Enterradores, que se "
 "creía perdida hacía tiempo por los mortales."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"El artefacto %{name} le da al héroe la habilidad de lanzar el hechizo %"
+"{spell} si el héroe tiene un libro de hechizos."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "Seleccionado por el usuario"
 
@@ -12979,6 +13067,9 @@ msgstr ""
 "Convierte a la criatura afectada en piedra. Una criatura petrificada recibe "
 "la mitad del daño de un ataque directo."
 
+msgid "spellCast|%{count} use(s)"
+msgstr ""
+
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr ""
 "No tienes un libro de hechizos, por lo que no puedes lanzar un hechizo."
@@ -13091,3 +13182,6 @@ msgstr "Él le dijo: Yada yada yada... y entonces ella dijo: Bla, bla, bla..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Una fuerza desconocida está siendo resucitada..."
+
+#~ msgid "Conditions:"
+#~ msgstr "Condiciones:"

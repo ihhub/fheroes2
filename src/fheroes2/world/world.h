@@ -512,6 +512,8 @@ public:
 
     void updatePassabilities();
 
+    int32_t findPassableRandomWaterTileIndex( const Heroes & hero, int32_t minDistFromLand, const int16_t maxPathLength );
+
     const std::vector<int32_t> & getAllEyeOfMagiPositions() const
     {
         return _allEyeOfMagi;
@@ -538,7 +540,7 @@ private:
 
     bool isValidCastleEntrance( const fheroes2::Point & tilePosition ) const;
 
-    void setUltimateArtifact();
+    void setUltimateArtifact( const bool isOriginalMap );
 
     void tryAddDebugHero();
 

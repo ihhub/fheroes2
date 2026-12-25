@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2022 - 2025                                             *
+ *   Copyright (C) 2022 - 2026                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -33,7 +33,7 @@
 
 namespace
 {
-    // This container was chosen intentionally to support future modding.
+    // This container type was chosen intentionally to support future modding.
     std::vector<fheroes2::ArtifactData> artifactData;
 
     void populateArtifactData()
@@ -579,6 +579,8 @@ namespace
                       "A dirty shovel has been thrust into a dirt mound nearby. Upon investigation, you discover it to be the enchanted shovel of the Gravediggers, long thought lost by mortals." ),
                   {},
                   {} },
+                // Resurrection artifacts.
+                { gettext_noop( "Scroll of the Depths" ), gettext_noop( "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) with no casting cost." ), gettext_noop( "You meet an old sea captain who lost his ship to the abyss. Upon hearing your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam drifts out from its seaweed parchment." ), {}, {} },
             };
 
         assert( artifactData.size() == ( Artifact::ARTIFACT_COUNT ) );
@@ -591,18 +593,18 @@ namespace
 
         artifactData[Artifact::ULTIMATE_SWORD].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 12 );
 
-        artifactData[Artifact::ULTIMATE_CLOAK].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 12 );
+        artifactData[Artifact::ULTIMATE_CLOAK].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 12 );
 
         artifactData[Artifact::ULTIMATE_WAND].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 12 );
 
         artifactData[Artifact::ULTIMATE_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 6 );
-        artifactData[Artifact::ULTIMATE_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 6 );
+        artifactData[Artifact::ULTIMATE_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 6 );
 
         artifactData[Artifact::ULTIMATE_STAFF].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 6 );
         artifactData[Artifact::ULTIMATE_STAFF].bonuses.emplace_back( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, 6 );
 
         artifactData[Artifact::ULTIMATE_CROWN].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 4 );
-        artifactData[Artifact::ULTIMATE_CROWN].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 4 );
+        artifactData[Artifact::ULTIMATE_CROWN].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 4 );
         artifactData[Artifact::ULTIMATE_CROWN].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 4 );
         artifactData[Artifact::ULTIMATE_CROWN].bonuses.emplace_back( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, 4 );
 
@@ -628,21 +630,21 @@ namespace
 
         artifactData[Artifact::THUNDER_MACE].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 1 );
 
-        artifactData[Artifact::ARMORED_GAUNTLETS].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 1 );
+        artifactData[Artifact::ARMORED_GAUNTLETS].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 1 );
 
-        artifactData[Artifact::DEFENDER_HELM].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 1 );
+        artifactData[Artifact::DEFENDER_HELM].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 1 );
 
         artifactData[Artifact::GIANT_FLAIL].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 1 );
 
         artifactData[Artifact::BALLISTA].bonuses.emplace_back( fheroes2::ArtifactBonusType::EXTRA_CATAPULT_SHOTS, 1 );
 
-        artifactData[Artifact::STEALTH_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 2 );
+        artifactData[Artifact::STEALTH_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 2 );
 
         artifactData[Artifact::DRAGON_SWORD].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 3 );
 
         artifactData[Artifact::POWER_AXE].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 2 );
 
-        artifactData[Artifact::DIVINE_BREASTPLATE].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 3 );
+        artifactData[Artifact::DIVINE_BREASTPLATE].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 3 );
 
         artifactData[Artifact::MINOR_SCROLL].bonuses.emplace_back( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, 2 );
 
@@ -748,10 +750,10 @@ namespace
         artifactData[Artifact::ENDLESS_POUCH_CRYSTAL].bonuses.emplace_back( fheroes2::ArtifactBonusType::CRYSTAL_INCOME, 1 );
 
         artifactData[Artifact::SPIKED_HELM].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 1 );
-        artifactData[Artifact::SPIKED_HELM].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 1 );
+        artifactData[Artifact::SPIKED_HELM].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 1 );
 
         artifactData[Artifact::SPIKED_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 2 );
-        artifactData[Artifact::SPIKED_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 2 );
+        artifactData[Artifact::SPIKED_SHIELD].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 2 );
 
         artifactData[Artifact::WHITE_PEARL].bonuses.emplace_back( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, 1 );
         artifactData[Artifact::WHITE_PEARL].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 1 );
@@ -770,13 +772,13 @@ namespace
         artifactData[Artifact::ARM_MARTYR].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 3 );
         artifactData[Artifact::ARM_MARTYR].curses.emplace_back( fheroes2::ArtifactCurseType::UNDEAD_MORALE_PENALTY );
 
-        artifactData[Artifact::BREASTPLATE_ANDURAN].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 5 );
+        artifactData[Artifact::BREASTPLATE_ANDURAN].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 5 );
 
         artifactData[Artifact::BROACH_SHIELDING].bonuses.emplace_back( fheroes2::ArtifactBonusType::ELEMENTAL_SPELL_DAMAGE_REDUCTION_PERCENT, 50 );
         artifactData[Artifact::BROACH_SHIELDING].curses.emplace_back( fheroes2::ArtifactCurseType::SPELL_POWER_SKILL, 2 );
 
         artifactData[Artifact::BATTLE_GARB].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 5 );
-        artifactData[Artifact::BATTLE_GARB].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 5 );
+        artifactData[Artifact::BATTLE_GARB].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 5 );
         artifactData[Artifact::BATTLE_GARB].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 5 );
         artifactData[Artifact::BATTLE_GARB].bonuses.emplace_back( fheroes2::ArtifactBonusType::MAXIMUM_MORALE );
         artifactData[Artifact::BATTLE_GARB].bonuses.emplace_back( fheroes2::ArtifactBonusType::MAXIMUM_LUCK );
@@ -795,7 +797,7 @@ namespace
         artifactData[Artifact::HOLY_HAMMER].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 5 );
 
         artifactData[Artifact::LEGENDARY_SCEPTER].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 2 );
-        artifactData[Artifact::LEGENDARY_SCEPTER].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 2 );
+        artifactData[Artifact::LEGENDARY_SCEPTER].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 2 );
         artifactData[Artifact::LEGENDARY_SCEPTER].bonuses.emplace_back( fheroes2::ArtifactBonusType::KNOWLEDGE_SKILL, 2 );
         artifactData[Artifact::LEGENDARY_SCEPTER].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 2 );
 
@@ -806,12 +808,16 @@ namespace
 
         artifactData[Artifact::STAFF_WIZARDRY].bonuses.emplace_back( fheroes2::ArtifactBonusType::SPELL_POWER_SKILL, 5 );
 
-        artifactData[Artifact::SWORD_BREAKER].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENCE_SKILL, 4 );
+        artifactData[Artifact::SWORD_BREAKER].bonuses.emplace_back( fheroes2::ArtifactBonusType::DEFENSE_SKILL, 4 );
         artifactData[Artifact::SWORD_BREAKER].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 1 );
 
         artifactData[Artifact::SWORD_ANDURAN].bonuses.emplace_back( fheroes2::ArtifactBonusType::ATTACK_SKILL, 5 );
 
         artifactData[Artifact::SPADE_NECROMANCY].bonuses.emplace_back( fheroes2::ArtifactBonusType::NECROMANCY_SKILL, 10 );
+
+        // Resurrection artifacts.
+        // Free Summon Water Elementals spell for 5 times.
+        artifactData[Artifact::SCROLL_OF_THE_DEPTHS].bonuses.emplace_back( fheroes2::ArtifactBonusType::ADD_FREE_SPELL, Spell::SUMMONWELEMENT, 5 );
 
         for ( const fheroes2::ArtifactData & artifact : artifactData ) {
             if ( artifact.bonuses.empty() && artifact.curses.empty() ) {
@@ -821,6 +827,10 @@ namespace
 
             for ( const fheroes2::ArtifactBonus & bonus : artifact.bonuses ) {
                 if ( bonus.value < 0 ) {
+                    assert( 0 );
+                }
+
+                if ( bonus.extraValue < 0 ) {
                     assert( 0 );
                 }
             }
@@ -842,7 +852,7 @@ namespace fheroes2
         case ArtifactBonusType::KNOWLEDGE_SKILL:
         case ArtifactBonusType::SPELL_POWER_SKILL:
         case ArtifactBonusType::ATTACK_SKILL:
-        case ArtifactBonusType::DEFENCE_SKILL:
+        case ArtifactBonusType::DEFENSE_SKILL:
         case ArtifactBonusType::GOLD_INCOME:
         case ArtifactBonusType::WOOD_INCOME:
         case ArtifactBonusType::MERCURY_INCOME:
@@ -946,7 +956,7 @@ namespace fheroes2
         return false;
     }
 
-    std::string ArtifactData::getDescription( const int extraParameter ) const
+    std::string ArtifactData::getDescription( const int32_t value, const int32_t extraValue ) const
     {
         std::string description( _( untranslatedBaseDescription ) );
 
@@ -955,27 +965,35 @@ namespace fheroes2
         std::vector<ArtifactBonus>::const_iterator foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_SPELL ) );
         if ( foundBonus != bonuses.end() ) {
             if ( foundBonus->value == Spell::NONE ) {
-                if ( extraParameter == Spell::NONE ) {
+                if ( value == Spell::NONE ) {
                     // This is a case when artifact description is viewed from list in Battle Only mode or in Editor.
                     StringReplace( description, "%{spell}", _( "spellBonus|selected by user" ) );
                 }
                 else {
-                    StringReplace( description, "%{spell}", Spell( extraParameter ).GetName() );
+                    StringReplace( description, "%{spell}", Spell( value ).GetName() );
                 }
             }
             else {
                 StringReplace( description, "%{spell}", Spell( foundBonus->value ).GetName() );
             }
         }
-        else if ( !bonuses.empty() ) {
-            StringReplace( description, "%{count}", bonuses.front().value );
-        }
-        else if ( !curses.empty() ) {
-            StringReplace( description, "%{count}", curses.front().value );
-        }
         else {
-            // An artifact that does nothing? Check your logic!
-            assert( 0 );
+            foundBonus = std::find( bonuses.begin(), bonuses.end(), ArtifactBonus( ArtifactBonusType::ADD_FREE_SPELL ) );
+            if ( foundBonus != bonuses.end() ) {
+                // Extra parameter is a dynamic in-game value and should be set during the gameplay.
+                StringReplace( description, "%{spell}", Spell( ( value > 0 ) ? value : foundBonus->value ).GetName() );
+                StringReplace( description, "%{count}", ( extraValue > 0 ) ? extraValue : foundBonus->extraValue );
+            }
+            else if ( !bonuses.empty() ) {
+                StringReplace( description, "%{count}", bonuses.front().value );
+            }
+            else if ( !curses.empty() ) {
+                StringReplace( description, "%{count}", curses.front().value );
+            }
+            else {
+                // An artifact that does nothing? Check your logic!
+                assert( 0 );
+            }
         }
 
         return description;
@@ -1039,8 +1057,8 @@ namespace fheroes2
                 case ArtifactBonusType::ATTACK_SKILL:
                     os << "Add " << bonus.value << " to hero's Attack Skill" << std::endl;
                     break;
-                case ArtifactBonusType::DEFENCE_SKILL:
-                    os << "Add " << bonus.value << " to hero's Defence Skill" << std::endl;
+                case ArtifactBonusType::DEFENSE_SKILL:
+                    os << "Add " << bonus.value << " to hero's Defense Skill" << std::endl;
                     break;
                 case ArtifactBonusType::SPELL_POWER_SKILL:
                     os << "Add " << bonus.value << " to hero's Spell Power Skill" << std::endl;

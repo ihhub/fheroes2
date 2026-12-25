@@ -3870,6 +3870,10 @@ msgstr "Personalidade:"
 msgid "Best Monster:"
 msgstr "Melhor Criatura:"
 
+#, fuzzy
+msgid "Select monster:"
+msgstr "Selecionar Monstro:"
+
 msgid "Random Castle Name"
 msgstr "Nome Aleat. (Castelo)"
 
@@ -4051,14 +4055,11 @@ msgstr "Exclui um evento existente."
 msgid "Effects:"
 msgstr "Efeitos:"
 
-msgid "Conditions:"
-msgstr "Condições:"
+msgid "Computer colors allowed to get the event:"
+msgstr "Cores de computador permitidas para obter o evento:"
 
 msgid "Cancel event after first visit"
 msgstr "Cancelar evento após a primeira visita"
-
-msgid "Computer colors allowed to get the event:"
-msgstr "Cores de computador permitidas para obter o evento:"
 
 msgid "Set Experience value:"
 msgstr "Definir o valor da Experiência:"
@@ -4087,6 +4088,14 @@ msgstr "Excluir Habilidade Secundária"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Excluir a Habilidade Secundária do evento."
 
+#, fuzzy
+msgid "Delete Monsters"
+msgstr "Selecionar Monstros:"
+
+#, fuzzy
+msgid "Delete the monsters from the event."
+msgstr "Excluir a Habilidade Secundária do evento."
+
 msgid "No resources will be part of this event."
 msgstr "Nenhum recurso fará parte deste evento."
 
@@ -4101,6 +4110,10 @@ msgstr ""
 "Se essa caixa de seleção estiver marcada, o evento será acionado apenas uma "
 "vez. Se não estiver marcada, o evento será acionado toda vez que um dos "
 "jogadores especificados cruzar o bloco do evento."
+
+#, fuzzy
+msgid "No monster will be given by the event."
+msgstr "Nenhum artefato será concedido pelo evento."
 
 msgid "Click to make selection."
 msgstr "Clique para fazer a seleção."
@@ -4239,6 +4252,10 @@ msgstr "Esse artefato"
 
 msgid "The total number of obelisks is %{count}."
 msgstr "O número total de obeliscos é %{count}."
+
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Definir raio de patrulha em ladrilhos:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Não há jogadores no mapa, então ninguém pode possuir este objeto."
@@ -4860,6 +4877,18 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(jogador %{color})"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Cidade Aleatória"
 
 msgid "Animation"
 msgstr "Animação"
@@ -8323,6 +8352,10 @@ msgstr ""
 "esperar que eu dê meus mapas de graça!\""
 
 msgid ""
+"The monsters cannot join your full army. Insulted by this, they run away."
+msgstr ""
+
+msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
 "before. Staring at it intensely, the smooth surface suddenly changes to an "
 "inscription. The inscription is a piece of a lost ancient map. Quickly you "
@@ -8694,6 +8727,46 @@ msgstr ""
 "Você se depara com um gato enorme, ronronando enquanto se esfrega em "
 "suaperna. Encantado, você se abaixa para acariciá-lo, mas ele o morde e "
 "foge.Pelo menos, o riso de sua desgraça eleva o moral de suas tropas."
+
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
 
 msgid "No spell book is present."
 msgstr "Nenhum grimório está presente."
@@ -10196,6 +10269,9 @@ msgstr "Gato Preto"
 
 msgid "Barrel"
 msgstr "Barril"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "criaturas de nível 1"
@@ -12287,6 +12363,23 @@ msgstr ""
 "investigação, descobriu-se que era a pá encantada dos Coveiros, há muito "
 "tempo perdida pelos mortais."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"Este %{name} dá ao herói a habilidade de lançar o feitiço %{spell} se o "
+"herói tiver um Grimório."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "selecionado pelo usuário"
 
@@ -12872,6 +12965,9 @@ msgstr ""
 "Transforma a criatura afetada em pedra. Uma criatura petrificada recebe "
 "metade do dano de um ataque direto."
 
+msgid "spellCast|%{count} use(s)"
+msgstr ""
+
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Você não tem um Grimório, então não pode lançar um feitiço."
 
@@ -12983,3 +13079,6 @@ msgstr ""
 
 msgid "An unknown force is being resurrected..."
 msgstr "Uma força misteriosa está ressuscitando..."
+
+#~ msgid "Conditions:"
+#~ msgstr "Condições:"

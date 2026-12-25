@@ -1323,6 +1323,8 @@ namespace
             hero.IncreaseExperience( static_cast<uint32_t>( mapEvent->experience ) );
         }
 
+        hero.GetArmy().JoinTroop( mapEvent->troop );
+
         mapEvent->SetVisited();
 
         if ( mapEvent->isSingleTimeEvent ) {
@@ -2068,6 +2070,10 @@ void AI::HeroesAction( Heroes & hero, const int32_t dst_index )
         break;
     case MP2::OBJ_MAGELLANS_MAPS:
         AIToMagellanMaps( hero, dst_index );
+        break;
+
+    case MP2::OBJ_MAELSTROM:
+        // TODO: Add a logic for visiting the Maelstrom object.
         break;
 
     case MP2::OBJ_STONE_LITHS:

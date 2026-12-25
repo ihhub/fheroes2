@@ -3824,6 +3824,10 @@ msgstr "Osobnost:"
 msgid "Best Monster:"
 msgstr "Nejlepší jednotka:"
 
+#, fuzzy
+msgid "Select monster:"
+msgstr "Vybrat jednotku:"
+
 msgid "Random Castle Name"
 msgstr "Náhodný název hradu"
 
@@ -4003,14 +4007,11 @@ msgstr "Smazat stávající událost."
 msgid "Effects:"
 msgstr "Efekty:"
 
-msgid "Conditions:"
-msgstr "Podmínky:"
+msgid "Computer colors allowed to get the event:"
+msgstr "Barvy počítače, kterým je povoleno získat událost:"
 
 msgid "Cancel event after first visit"
 msgstr "Zrušit událost po první návštěvě"
-
-msgid "Computer colors allowed to get the event:"
-msgstr "Barvy počítače, kterým je povoleno získat událost:"
 
 msgid "Set Experience value:"
 msgstr "Nastavit množství zkušeností:"
@@ -4039,6 +4040,14 @@ msgstr "Odstranit sekundární dovednost"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Odstranit sekundární dovednost z události."
 
+#, fuzzy
+msgid "Delete Monsters"
+msgstr "Vybrat jednotky:"
+
+#, fuzzy
+msgid "Delete the monsters from the event."
+msgstr "Odstranit sekundární dovednost z události."
+
 msgid "No resources will be part of this event."
 msgstr "Žádné suroviny nebudou součástí této události."
 
@@ -4053,6 +4062,10 @@ msgstr ""
 "Pokud je toto zaškrtávací políčko zaškrtnuto, událost se spustí pouze "
 "jednou. Pokud není zaškrtnuto, událost se spustí pokaždé, když některý z "
 "uvedených hráčů překročí políčko s událostí."
+
+#, fuzzy
+msgid "No monster will be given by the event."
+msgstr "Událost neposkytne žádný artefakt."
 
 msgid "Click to make selection."
 msgstr "Kliknutím proveď výběr."
@@ -4190,6 +4203,10 @@ msgstr "Tento artefakt"
 
 msgid "The total number of obelisks is %{count}."
 msgstr "Celkový počet obelisků je %{count}."
+
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Nastavit hlídkový poloměr v polích:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Na mapě nejsou žádní hráči, takže nikdo nemůže vlastnit tento objekt."
@@ -4803,6 +4820,18 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} hráč)"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Náhodné město"
 
 msgid "Animation"
 msgstr "Animace"
@@ -8169,6 +8198,10 @@ msgstr ""
 "své mapy dám zadarmo!\""
 
 msgid ""
+"The monsters cannot join your full army. Insulted by this, they run away."
+msgstr ""
+
+msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
 "before. Staring at it intensely, the smooth surface suddenly changes to an "
 "inscription. The inscription is a piece of a lost ancient map. Quickly you "
@@ -8533,6 +8566,46 @@ msgstr ""
 "Nalezneš velikou kočku, která se ti začne otírat o nohu a vrnět. V okouzlení "
 "se k ní shýbáš, ale ona tě kousne a uteče. Smích a pobavení z tvého neštěstí "
 "pozvedává morálku tvé armády."
+
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
 
 msgid "No spell book is present."
 msgstr "Nemáš knihu kouzel."
@@ -10006,6 +10079,9 @@ msgstr "Černá kočka"
 
 msgid "Barrel"
 msgstr "Sud"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "Jednotky 1. úrovně"
@@ -12042,6 +12118,23 @@ msgstr ""
 "Špinavá lopata je zaražena do nedaleké hroudy hlíny. Po prozkoumání zjistíš, "
 "že jde o kouzelný hrobníkův rýč, který byl považován za dávno ztracený."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"%{name} dává hrdinovi schopnost vyvolat kouzlo %{spell}, pokud má hrdina "
+"knihu kouzel."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "vybrané uživatelem"
 
@@ -12600,6 +12693,9 @@ msgstr ""
 "Promění zasaženou jednotku v kámen. Zkamenělý tvor utrpí při přímém útoku "
 "pouze poloviční poškození."
 
+msgid "spellCast|%{count} use(s)"
+msgstr ""
+
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Nemáš knihu kouzel, bez ní nemůžeš kouzlit."
 
@@ -12709,3 +12805,6 @@ msgstr "On jí řekl: Yada yada yada... ona pak řekla: Bla, bla, bla..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Neznámá síla se probouzí..."
+
+#~ msgid "Conditions:"
+#~ msgstr "Podmínky:"

@@ -3842,10 +3842,15 @@ namespace
             addArtifactObject( artifactId, MP2::OBJ_ARTIFACT, artifactId * 2U - 1U );
         }
 
-        // Assign temporary sprites for the Magic Book.
-        addArtifactObject( Artifact::MAGIC_BOOK, MP2::OBJ_ARTIFACT, 207U );
+        // Assign temporary sprites for the Magic Book. These sprites are located at the end of artifact sprites array right after the last artifact.
+        addArtifactObject( Artifact::MAGIC_BOOK, MP2::OBJ_ARTIFACT, Artifact::ARTIFACT_COUNT * 2 - 1 );
 
         for ( uint32_t artifactId = Artifact::SPELL_SCROLL; artifactId < Artifact::ARTIFACT_COUNT; ++artifactId ) {
+            // Exclude all Resurrection artifacts here. They should be added after Ultimate artifacts.
+            if ( Artifact( artifactId ).Level() == Artifact::ART_TYPE_RESURRECTION ) {
+                continue;
+            }
+
             addArtifactObject( artifactId, MP2::OBJ_ARTIFACT, artifactId * 2U - 1U );
         }
 
@@ -3862,6 +3867,8 @@ namespace
 
             objects.emplace_back( std::move( object ) );
         }
+
+        // TODO: add Resurrection artifacts here.
     }
 
     void populateAdventureDwellings( std::vector<Maps::ObjectInfo> & objects )
@@ -4601,12 +4608,35 @@ namespace
             objects.emplace_back( std::move( object ) );
         }
 
+        // Witch Doctor's Hut in snow.
+        {
+            Maps::ObjectInfo object{ MP2::OBJ_WITCH_DOCTORS_HUT };
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 214U, fheroes2::Point{ 0, 0 }, MP2::OBJ_WITCH_DOCTORS_HUT, Maps::OBJECT_LAYER );
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 213U, fheroes2::Point{ -1, 0 }, MP2::OBJ_NONE, Maps::SHADOW_LAYER );
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 212U, fheroes2::Point{ -2, 0 }, MP2::OBJ_NONE, Maps::SHADOW_LAYER );
+
+            object.topLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 211U, fheroes2::Point{ 0, -1 }, MP2::OBJ_NON_ACTION_WITCH_DOCTORS_HUT );
+
+            objects.emplace_back( std::move( object ) );
+        }
+
         // Mercenary Camp.
         {
             Maps::ObjectInfo object{ MP2::OBJ_MERCENARY_CAMP };
             object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNMULT, 71U, fheroes2::Point{ 0, 0 }, MP2::OBJ_MERCENARY_CAMP, Maps::OBJECT_LAYER );
             object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNMULT, 72U, fheroes2::Point{ 1, 0 }, MP2::OBJ_NON_ACTION_MERCENARY_CAMP, Maps::OBJECT_LAYER );
             object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNMULT, 70U, fheroes2::Point{ -1, 0 }, MP2::OBJ_NON_ACTION_MERCENARY_CAMP, Maps::OBJECT_LAYER );
+
+            objects.emplace_back( std::move( object ) );
+        }
+
+        // Mercenary Camp in snow.
+        {
+            Maps::ObjectInfo object{ MP2::OBJ_MERCENARY_CAMP };
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 217U, fheroes2::Point{ 0, 0 }, MP2::OBJ_MERCENARY_CAMP, Maps::OBJECT_LAYER );
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 218U, fheroes2::Point{ 1, 0 }, MP2::OBJ_NON_ACTION_MERCENARY_CAMP, Maps::OBJECT_LAYER );
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 216U, fheroes2::Point{ -1, 0 }, MP2::OBJ_NON_ACTION_MERCENARY_CAMP, Maps::OBJECT_LAYER );
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNSNOW, 215U, fheroes2::Point{ -2, 0 }, MP2::OBJ_NONE, Maps::SHADOW_LAYER );
 
             objects.emplace_back( std::move( object ) );
         }
@@ -5023,6 +5053,30 @@ namespace
             Maps::ObjectInfo object{ MP2::OBJ_BARREL };
             object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNMUL2, 248, fheroes2::Point{ 0, 0 }, MP2::OBJ_BARREL, Maps::OBJECT_LAYER );
             object.groundLevelParts.back().animationFrames = 6;
+
+            objects.emplace_back( std::move( object ) );
+        }
+
+        // Maelstrom, "fheroes2 Resurrection" object.
+        // We use Maps::TERRAIN_LAYER to make non-action tiles fully passable.
+        {
+            Maps::ObjectInfo object{ MP2::OBJ_MAELSTROM };
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 89, fheroes2::Point{ 0, 0 }, MP2::OBJ_MAELSTROM, Maps::BACKGROUND_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 76, fheroes2::Point{ -1, 0 }, MP2::OBJ_NONE, Maps::TERRAIN_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 102, fheroes2::Point{ 1, 0 }, MP2::OBJ_MAELSTROM, Maps::BACKGROUND_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 115, fheroes2::Point{ 2, 0 }, MP2::OBJ_NONE, Maps::TERRAIN_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 24, fheroes2::Point{ -1, -1 }, MP2::OBJ_NONE, Maps::TERRAIN_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 37, fheroes2::Point{ 0, -1 }, MP2::OBJ_MAELSTROM, Maps::BACKGROUND_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 50, fheroes2::Point{ 1, -1 }, MP2::OBJ_MAELSTROM, Maps::BACKGROUND_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
+            object.groundLevelParts.emplace_back( MP2::OBJ_ICN_TYPE_OBJNWAT2, 63, fheroes2::Point{ 2, -1 }, MP2::OBJ_NONE, Maps::TERRAIN_LAYER );
+            object.groundLevelParts.back().animationFrames = 12;
 
             objects.emplace_back( std::move( object ) );
         }

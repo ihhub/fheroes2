@@ -68,7 +68,7 @@ namespace fheroes2
             SELECTION_METADATA,
             MONSTER_METADATA,
             ARTIFACT_METADATA,
-            RESOURCE_METADATA,
+            VALUE_METADATA,
         };
 
         explicit ActionCreator( HistoryManager & manager, Maps::Map_Format::MapFormat & mapFormat, const ActionType type = ActionType::GENERIC );

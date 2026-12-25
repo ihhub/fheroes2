@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2021 - 2025                                             *
+ *   Copyright (C) 2021 - 2026                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -20,6 +20,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -45,6 +46,9 @@ namespace fheroes2
     class TextBase;
 
     int showMessage( const TextBase & header, const TextBase & body, const int buttons, const std::vector<const DialogElement *> & elements = {} );
+
+    // Returns the index of selected dialog element in a given vector.
+    size_t showSelectionMessage( const TextBase & header, const TextBase & body, const std::vector<const DialogElement *> & elements );
 
     int32_t getDialogHeight( const TextBase & header, const TextBase & body, const int buttons, const std::vector<const DialogElement *> & elements = {} );
 
@@ -221,7 +225,7 @@ namespace fheroes2
     class ExperienceDialogElement final : public DialogElement
     {
     public:
-        explicit ExperienceDialogElement( const int32_t experience );
+        explicit ExperienceDialogElement( const int32_t experience, const bool drawFrameWithBackground = false );
 
         ~ExperienceDialogElement() override = default;
 
@@ -232,7 +236,8 @@ namespace fheroes2
         void showPopup( const int buttons ) const override;
 
     private:
-        const int32_t _experience;
+        const int32_t _experience{ 0 };
+        const bool _drawFrameWithBackground{ false };
     };
 
     class PrimarySkillDialogElement : public DialogElement
@@ -345,7 +350,7 @@ namespace fheroes2
         mutable uint32_t _currentIndex;
     };
 
-    class MonsterDialogElement final : public DialogElement
+    class MonsterDialogElement : public DialogElement
     {
     public:
         explicit MonsterDialogElement( const Monster & monster );
@@ -358,8 +363,23 @@ namespace fheroes2
 
         void showPopup( const int buttons ) const override;
 
-    private:
-        const Monster _monster;
+    protected:
+        mutable Monster _monster;
+    };
+
+    class TroopDialogElement : public MonsterDialogElement
+    {
+    public:
+        explicit TroopDialogElement( const Monster & monster, const uint32_t count );
+
+        ~TroopDialogElement() override = default;
+
+        void draw( Image & output, const Point & offset ) const override;
+
+        void showPopup( const int buttons ) const override;
+
+    protected:
+        mutable uint32_t _count{ 0 };
     };
 
     class ValueSelectionDialogElement final

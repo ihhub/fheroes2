@@ -1031,16 +1031,22 @@ namespace
             return keyValue;
         }();
 
-        if ( const std::optional<CursorPosition> pos = [key]() -> std::optional<CursorPosition> {
+        if ( const std::optional<CursorPosition> pos = [key, isMultiLine = renderer.isMultiLineText()]() -> std::optional<CursorPosition> {
                  switch ( key ) {
                  case fheroes2::Key::KEY_LEFT:
                      return CursorPosition::PrevChar;
                  case fheroes2::Key::KEY_RIGHT:
                      return CursorPosition::NextChar;
                  case fheroes2::Key::KEY_UP:
-                     return CursorPosition::PrevLine;
+                     if ( isMultiLine ) {
+                         return CursorPosition::PrevLine;
+                     }
+                     return CursorPosition::BegOfText;
                  case fheroes2::Key::KEY_DOWN:
-                     return CursorPosition::NextLine;
+                     if ( isMultiLine ) {
+                         return CursorPosition::NextLine;
+                     }
+                     return CursorPosition::EndOfText;
                  case fheroes2::Key::KEY_HOME:
                      return CursorPosition::BegOfText;
                  case fheroes2::Key::KEY_END:

@@ -3878,6 +3878,10 @@ msgstr "Характер:"
 msgid "Best Monster:"
 msgstr "Лучший отряд:"
 
+#, fuzzy
+msgid "Select monster:"
+msgstr "Выберите существо:"
+
 msgid "Random Castle Name"
 msgstr "Случайное название замка"
 
@@ -4058,14 +4062,11 @@ msgstr "Удалить выбранное событие."
 msgid "Effects:"
 msgstr "Эффекты:"
 
-msgid "Conditions:"
-msgstr "Условия:"
+msgid "Computer colors allowed to get the event:"
+msgstr "Событие происходит для следующих компьютерных игроков:"
 
 msgid "Cancel event after first visit"
 msgstr "Отменить после посещения"
-
-msgid "Computer colors allowed to get the event:"
-msgstr "Событие происходит для следующих компьютерных игроков:"
 
 msgid "Set Experience value:"
 msgstr "Введите величину опыта:"
@@ -4094,6 +4095,14 @@ msgstr "Удалить вторичный навык"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Удалить вторичный навык из события."
 
+#, fuzzy
+msgid "Delete Monsters"
+msgstr "Выберите существ:"
+
+#, fuzzy
+msgid "Delete the monsters from the event."
+msgstr "Удалить вторичный навык из события."
+
 msgid "No resources will be part of this event."
 msgstr "Данное событие не выдаёт никаких ресурсов."
 
@@ -4110,6 +4119,10 @@ msgstr ""
 "Если этот флажок установлен, событие произойдёт только один раз. Если флажок "
 "не установлен, событие будет происходить каждый раз, когда один из указанных "
 "игроков пересечёт клетку события."
+
+#, fuzzy
+msgid "No monster will be given by the event."
+msgstr "Данное событие не выдаёт никакой артефакт."
 
 msgid "Click to make selection."
 msgstr "Нажмите, чтобы открыть диалог выбора."
@@ -4252,6 +4265,10 @@ msgstr "Этот артефакт"
 
 msgid "The total number of obelisks is %{count}."
 msgstr "Общее количество обелисков на карте: %{count}."
+
+#, fuzzy
+msgid "Set Maelstrom Radius:"
+msgstr "Введите радиус патрулирования в клетках:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "На карте нет игроков, поэтому никто не может владеть этим объектом."
@@ -4873,6 +4890,18 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{resource}: %{count}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(%{color} игрок)"
+
+#, fuzzy
+msgid "Random hero"
+msgstr "Случайный город"
 
 msgid "Animation"
 msgstr "Анимация"
@@ -8299,6 +8328,10 @@ msgstr ""
 "свои карты задаром?!\""
 
 msgid ""
+"The monsters cannot join your full army. Insulted by this, they run away."
+msgstr ""
+
+msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
 "before. Staring at it intensely, the smooth surface suddenly changes to an "
 "inscription. The inscription is a piece of a lost ancient map. Quickly you "
@@ -8666,6 +8699,46 @@ msgstr ""
 "Вы встречаете крупного кота, он мурлычет и трётся о Вашу ногу. Очарованный, "
 "Вы тянетесь к нему, но кот кусает Вас и удирает. По крайней мере, смех над "
 "Вашей неудачей поднимает боевой дух Вашим воинам."
+
+msgid ""
+"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
 
 msgid "No spell book is present."
 msgstr "Книга заклинаний отсутствует."
@@ -10157,6 +10230,9 @@ msgstr "Чёрный кот"
 
 msgid "Barrel"
 msgstr "Бочка"
+
+msgid "Maelstrom"
+msgstr ""
 
 msgid "randomRace|level 1 creatures"
 msgstr "существа 1 уровня"
@@ -12216,6 +12292,23 @@ msgstr ""
 "что это зачарованная лопата гробокопателей, считавшаяся давным-давно "
 "потерянной смертными."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"%{name} позволяет герою произносить заклинание %{spell}, если он имеет "
+"Волшебную Книгу."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr ", выбранное пользователем"
 
@@ -12791,6 +12884,9 @@ msgstr ""
 "Превращает поражённое существо в камень. Окаменевшее существо получает "
 "половину урона от прямой атаки."
 
+msgid "spellCast|%{count} use(s)"
+msgstr ""
+
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "У Вас нет Волшебной Книги, поэтому Вы не можете применять заклинания."
 
@@ -12901,3 +12997,6 @@ msgstr "Он сказал ей: Бе бе бе... а потом она сказ�
 
 msgid "An unknown force is being resurrected..."
 msgstr "Возрождается неведомая сила..."
+
+#~ msgid "Conditions:"
+#~ msgstr "Условия:"
