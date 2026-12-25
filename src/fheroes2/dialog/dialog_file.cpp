@@ -246,6 +246,10 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
         return false;
     }
 
+    if ( fheroes2::showStandardTextMessage( _( "Restart Game" ), _( "Are you sure you want to restart this scenario?" ), Dialog::YES | Dialog::NO ) == Dialog::NO ) {
+        return false;
+    }
+
     Players & players = config.GetPlayers();
 
     std::vector<Player> currentPlayers;
