@@ -49,6 +49,7 @@
 #include "players.h"
 #include "screen.h"
 #include "settings.h"
+#include "tools.h"
 #include "translations.h"
 #include "ui_button.h"
 #include "ui_dialog.h"
@@ -91,6 +92,15 @@ namespace
         return ( iter != maps.end() );
     }
 
+    void showCorruptedMapMessage( const Maps::FileInfo & mapInfo )
+    {
+        std::string description = _( "The map '%{map-name}' with a filename '%{file-name}' is corrupted or doesn't exist." );
+        StringReplace( description, "%{map-name}", mapInfo.name );
+        StringReplace( description, "%{file-name}", mapInfo.filename );
+
+        fheroes2::showStandardTextMessage( _( "Warning" ), std::move( description ), Dialog::OK );
+    }
+
     fheroes2::GameMode selectFileOption()
     {
         // setup cursor
@@ -110,10 +120,6 @@ namespace
         const fheroes2::ButtonBase & saveGameButton = optionButtons.button( 3 );
         const fheroes2::ButtonBase & quickSaveButton = optionButtons.button( 4 );
         const fheroes2::ButtonBase & quitButton = optionButtons.button( 5 );
-
-        if ( !isRestartAvailable( config ) ) {
-            restartGameButton.disable();
-        }
 
         background.renderSymmetricButtons( optionButtons, 0, false );
 
@@ -145,7 +151,7 @@ namespace
                     break;
                 }
             }
-            else if ( restartGameButton.isEnabled() && le.MouseClickLeft( restartGameButton.area() ) ) {
+            else if ( le.MouseClickLeft( restartGameButton.area() ) ) {
                 if ( Dialog::restartGame( result ) ) {
                     break;
                 }
@@ -210,8 +216,10 @@ fheroes2::GameMode Dialog::FileOptions()
 bool Dialog::restartGame( fheroes2::GameMode & mode )
 {
     Settings & config = Settings::Get();
+    const auto & mapInfo = config.getCurrentMapInfo();
 
     if ( !isRestartAvailable( config ) ) {
+        showCorruptedMapMessage( mapInfo );
         return false;
     }
 
@@ -227,22 +235,21 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
 
     const size_t humanPlayerCount{ PlayerColorsVector( Players::HumanColors() ).size() };
     if ( humanPlayerCount == 0 ) {
-        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map does not contain human players." ), Dialog::OK );
+        showCorruptedMapMessage( mapInfo );
         return false;
     }
 
     const MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
     if ( maps.empty() ) {
-        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is not found." ), Dialog::OK );
+        showCorruptedMapMessage( mapInfo );
         return false;
     }
 
-    const auto & mapInfo = config.getCurrentMapInfo();
     const auto iter
         = std::find_if( maps.begin(), maps.end(), [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
 
     if ( iter == maps.end() ) {
-        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is not found." ), Dialog::OK );
+        showCorruptedMapMessage( mapInfo );
         return false;
     }
 
@@ -283,7 +290,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
             return true;
         }
 
-        fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is corrupted or doesn't exist." ), Dialog::OK );
+        showCorruptedMapMessage( mapInfo );
         mode = fheroes2::GameMode::MAIN_MENU;
         return false;
     }
@@ -294,7 +301,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
         return true;
     }
 
-    fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is corrupted or doesn't exist." ), Dialog::OK );
+    showCorruptedMapMessage( mapInfo );
     mode = fheroes2::GameMode::MAIN_MENU;
     return false;
 }
