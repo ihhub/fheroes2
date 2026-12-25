@@ -67,6 +67,7 @@ namespace
         "knight_castle_left_farm.image",
         "lean-to-diff-part1.image",
         "lean-to-diff-part2.image",
+        // TODO: rename maelstrom into abyss.
         "maelstrom_animation_0_x0_y0.image",
         "maelstrom_animation_0_x0_y1.image",
         "maelstrom_animation_0_x1_y0.image",
@@ -217,7 +218,7 @@ namespace
         "sleeping_hero_icon_small_good.image",
         "sleeping_hero_icon_small_evil.image",
         "sorceress_castle_captain_quarter_left_side.image",
-        // TODO: rename steaming scroll.
+        // TODO: rename steaming scroll into scroll of the depth.
         "steaming-scroll-artifact.image",
         "steaming-scroll-artifact-small.image",
         "steaming-scroll-adv-artifact-main.image",
