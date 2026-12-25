@@ -63,9 +63,8 @@ namespace
             }
 
             const auto & mapInfo = config.getCurrentMapInfo();
-            const auto iter = std::find_if( maps.begin(), maps.end(), [&mapInfo]( const Maps::FileInfo & info ) {
-                return info.name == mapInfo.name && info.filename == mapInfo.filename;
-            } );
+            const auto iter = std::find_if( maps.begin(), maps.end(),
+                                            [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
 
             if ( iter == maps.end() ) {
                 return false;
@@ -73,7 +72,6 @@ namespace
 
             return true;
         }
-
 
         const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
         const int chosenCampaignID = campaignSaveData.getCampaignID();
@@ -236,9 +234,8 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
     }
 
     const auto & mapInfo = config.getCurrentMapInfo();
-    const auto iter = std::find_if( maps.begin(), maps.end(), [&mapInfo]( const Maps::FileInfo & info ) {
-        return info.name == mapInfo.name && info.filename == mapInfo.filename;
-    } );
+    const auto iter
+        = std::find_if( maps.begin(), maps.end(), [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
 
     if ( iter == maps.end() ) {
         fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is not found." ), Dialog::OK );
@@ -264,7 +261,9 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
     }
 
     config.GetPlayers().SetStartGame();
-    config.SetGameType( config.GameType() & ( ~Game::TYPE_LOADFILE) );
+
+    // Make sure to remove Save file loaded flag.
+    config.SetGameType( config.GameType() & ( ~Game::TYPE_LOADFILE ) );
 
     if ( mapInfo.version == GameVersion::SUCCESSION_WARS || mapInfo.version == GameVersion::PRICE_OF_LOYALTY ) {
         if ( world.LoadMapMP2( mapInfo.filename, ( mapInfo.version == GameVersion::SUCCESSION_WARS ) ) ) {
