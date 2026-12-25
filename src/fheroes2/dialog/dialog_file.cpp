@@ -50,41 +50,40 @@ namespace
 {
     bool isRestartAvailable( const Settings & config )
     {
-        if ( !config.isCampaignGameType() ) {
-            const size_t humanPlayerCount{ PlayerColorsVector( Players::HumanColors() ).size() };
+        if ( config.isCampaignGameType() ) {
+            const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
+            const int chosenCampaignID = campaignSaveData.getCampaignID();
+            const Campaign::CampaignData & campaignData = Campaign::CampaignData::getCampaignData( chosenCampaignID );
+            const Campaign::ScenarioInfoId & currentScenarioInfoId = campaignSaveData.getCurrentScenarioInfoId();
+            assert( currentScenarioInfoId.scenarioId >= 0 );
 
-            if ( humanPlayerCount == 0 ) {
-                return false;
-            }
+            const std::vector<Campaign::ScenarioData> & scenarios = campaignData.getAllScenarios();
 
-            MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
-            if ( maps.empty() ) {
-                return false;
-            }
+            assert( scenarios.size() > static_cast<size_t>( currentScenarioInfoId.scenarioId ) );
+            const Campaign::ScenarioData & scenario = scenarios[currentScenarioInfoId.scenarioId];
 
-            const auto & mapInfo = config.getCurrentMapInfo();
-            const auto iter = std::find_if( maps.begin(), maps.end(),
-                                            [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
-
-            if ( iter == maps.end() ) {
-                return false;
-            }
-
-            return true;
+            return scenario.isMapFilePresent();
         }
 
-        const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
-        const int chosenCampaignID = campaignSaveData.getCampaignID();
-        const Campaign::CampaignData & campaignData = Campaign::CampaignData::getCampaignData( chosenCampaignID );
-        const Campaign::ScenarioInfoId & currentScenarioInfoId = campaignSaveData.getCurrentScenarioInfoId();
-        assert( currentScenarioInfoId.scenarioId >= 0 );
+        const size_t humanPlayerCount{ PlayerColorsVector( Players::HumanColors() ).size() };
+        if ( humanPlayerCount == 0 ) {
+            return false;
+        }
 
-        const std::vector<Campaign::ScenarioData> & scenarios = campaignData.getAllScenarios();
+        MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
+        if ( maps.empty() ) {
+            return false;
+        }
 
-        assert( scenarios.size() > static_cast<size_t>( currentScenarioInfoId.scenarioId ) );
-        const Campaign::ScenarioData & scenario = scenarios[currentScenarioInfoId.scenarioId];
+        const auto & mapInfo = config.getCurrentMapInfo();
+        const auto iter = std::find_if( maps.begin(), maps.end(),
+                                        [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
 
-        return scenario.isMapFilePresent();
+        if ( iter == maps.end() ) {
+            return false;
+        }
+
+        return true;
     }
 
     fheroes2::GameMode selectFileOption()
