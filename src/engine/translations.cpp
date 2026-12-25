@@ -654,7 +654,7 @@ const char * Translation::ngettext( const char * str, const char * plural, const
         return stripContext( ( n == 1 ) ? str : plural );
     }
 
-    const char * returnedStr{ nullptr };
+    const char * result{ nullptr };
 
     switch ( current->getLocale() ) {
     case LocaleType::LOCALE_AF:
@@ -676,53 +676,53 @@ const char * Translation::ngettext( const char * str, const char * plural, const
     case LocaleType::LOCALE_NL:
     case LocaleType::LOCALE_SV:
     case LocaleType::LOCALE_TR:
-        returnedStr = current->ngettext( str, ( n != 1 ) );
+        result = current->ngettext( str, ( n != 1 ) );
         break;
     case LocaleType::LOCALE_EL:
     case LocaleType::LOCALE_FR:
     case LocaleType::LOCALE_PT:
-        returnedStr = current->ngettext( str, ( n > 1 ) );
+        result = current->ngettext( str, ( n > 1 ) );
         break;
     case LocaleType::LOCALE_AR:
-        returnedStr = current->ngettext( str, ( n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5 ) );
+        result = current->ngettext( str, ( n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5 ) );
         break;
     case LocaleType::LOCALE_RO:
-        returnedStr = current->ngettext( str, ( n == 1 ? 0 : n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( n == 1 ? 0 : n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
         break;
     case LocaleType::LOCALE_SL:
-        returnedStr = current->ngettext( str, ( n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : n % 100 == 3 || n % 100 == 4 ? 2 : 3 ) );
+        result = current->ngettext( str, ( n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : n % 100 == 3 || n % 100 == 4 ? 2 : 3 ) );
         break;
     case LocaleType::LOCALE_SR:
-        returnedStr = current->ngettext( str, ( n == 1 ? 3 : n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( n == 1 ? 3 : n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
         break;
     case LocaleType::LOCALE_CS:
     case LocaleType::LOCALE_SK:
-        returnedStr = current->ngettext( str, ( ( n == 1 ) ? 0 : ( n >= 2 && n <= 4 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( ( n == 1 ) ? 0 : ( n >= 2 && n <= 4 ) ? 1 : 2 ) );
         break;
     case LocaleType::LOCALE_HR:
     case LocaleType::LOCALE_LV:
     case LocaleType::LOCALE_RU:
-        returnedStr = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
         break;
     case LocaleType::LOCALE_LT:
-        returnedStr = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
         break;
     case LocaleType::LOCALE_MK:
-        returnedStr = current->ngettext( str, ( n == 1 || n % 10 == 1 ? 0 : 1 ) );
+        result = current->ngettext( str, ( n == 1 || n % 10 == 1 ? 0 : 1 ) );
         break;
     case LocaleType::LOCALE_PL:
-        returnedStr = current->ngettext( str, ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
         break;
     case LocaleType::LOCALE_BE:
     case LocaleType::LOCALE_UK:
-        returnedStr = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2 ) );
+        result = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2 ) );
         break;
     default:
         break;
     }
 
-    if ( returnedStr != nullptr ) {
-        return returnedStr;
+    if ( result != nullptr ) {
+        return result;
     }
 
     return stripContext( ( n == 1 ) ? str : plural );
