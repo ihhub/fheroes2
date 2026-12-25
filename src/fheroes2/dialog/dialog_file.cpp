@@ -79,11 +79,7 @@ namespace
         const auto iter = std::find_if( maps.begin(), maps.end(),
                                         [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
 
-        if ( iter == maps.end() ) {
-            return false;
-        }
-
-        return true;
+        return ( iter != maps.end() );
     }
 
     fheroes2::GameMode selectFileOption()
