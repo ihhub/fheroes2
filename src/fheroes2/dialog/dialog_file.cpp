@@ -192,8 +192,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
     }
 
     if ( config.isCampaignGameType() ) {
-        if ( fheroes2::showStandardTextMessage( _( "Restart Game" ), _( "Are you sure you want to restart this scenario?" ), Dialog::YES | Dialog::NO )
-             == Dialog::NO ) {
+        if ( fheroes2::showStandardTextMessage( _( "Restart Game" ), _( "Are you sure you want to restart this scenario?" ), Dialog::YES | Dialog::NO ) == Dialog::NO ) {
             return false;
         }
 
