@@ -276,9 +276,8 @@ namespace
         const int32_t offsetPixelsX = tileSizePerZoomLevel[zoomLevelId] * ROI.GetROIinPixels().x / fheroes2::tileWidthPx;
         const int32_t offsetPixelsY = tileSizePerZoomLevel[zoomLevelId] * ROI.GetROIinPixels().y / fheroes2::tileWidthPx;
 
-        const fheroes2::Point inPos( offsetPixelsX < 0 ? 0 : offsetPixelsX, offsetPixelsY < 0 ? 0 : offsetPixelsY );
-        const fheroes2::Point outPos( fheroes2::borderWidthPx + ( offsetPixelsX < 0 ? -offsetPixelsX : 0 ),
-                                      fheroes2::borderWidthPx + ( offsetPixelsY < 0 ? -offsetPixelsY : 0 ) );
+        const fheroes2::Point inPos( std::max( 0, offsetPixelsX ), std::max( 0, offsetPixelsY ) );
+        const fheroes2::Point outPos( fheroes2::borderWidthPx + std::max( -offsetPixelsX, 0 ), fheroes2::borderWidthPx + std::max( -offsetPixelsY, 0 ) );
 
         fheroes2::Copy( image, inPos.x, inPos.y, display, outPos.x, outPos.y, roiScreen.width, roiScreen.height );
 

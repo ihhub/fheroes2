@@ -701,7 +701,7 @@ void AIWorldPathfinder::processWorldMap()
         assert( castleIndex != _pathStart && _cache[castleIndex]._from == -1 );
 
         const uint32_t cost = spell.movePoints();
-        const uint32_t remaining = ( _remainingMovePoints < cost ) ? 0 : _remainingMovePoints - cost;
+        const uint32_t remaining = std::max<uint32_t>( 0, _remainingMovePoints - cost );
 
         _cache[castleIndex].update( _pathStart, cost, remaining );
 
@@ -1278,8 +1278,8 @@ std::list<Route::Step> AIWorldPathfinder::buildDimensionDoorPath( const int targ
 
         fheroes2::Point another = current;
 
-        another.x += ( difference.x > 0 ) ? std::min( difference.x, distanceLimit ) : std::max( difference.x, -distanceLimit );
-        another.y += ( difference.y > 0 ) ? std::min( difference.y, distanceLimit ) : std::max( difference.y, -distanceLimit );
+        another.x += std::clamp( difference.x, -distanceLimit, distanceLimit );
+        another.y += std::clamp( difference.y, -distanceLimit, distanceLimit );
 
         const int32_t anotherNodeIdx = Maps::GetIndexFromAbsPoint( another );
 

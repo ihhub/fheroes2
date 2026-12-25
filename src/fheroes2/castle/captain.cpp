@@ -23,6 +23,7 @@
 
 #include "captain.h"
 
+#include <algorithm>
 #include <cassert>
 
 #include "artifact.h"
@@ -107,7 +108,7 @@ int Captain::GetDefense() const
 int Captain::GetPower() const
 {
     const int finalPower = power + GetPowerModificator( nullptr );
-    return finalPower < 1 ? 1 : ( finalPower > 255 ? 255 : finalPower );
+    return std::clamp( finalPower, 1, 255 );
 }
 
 int Captain::GetKnowledge() const

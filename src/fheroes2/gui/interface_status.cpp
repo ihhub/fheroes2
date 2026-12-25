@@ -23,6 +23,7 @@
 
 #include "interface_status.h"
 
+#include <algorithm>
 #include <cassert>
 #include <string>
 #include <utility>
@@ -154,7 +155,7 @@ void Interface::StatusPanel::_redraw() const
         }
     }
     else {
-        const int32_t offsetY = pos.height > stonHeight ? ( pos.height - stonHeight ) / 2 : 0;
+        const int32_t offsetY = std::max( ( pos.height - stonHeight ) / 2, 0 );
 
         switch ( _state ) {
         case StatusType::STATUS_DAY:

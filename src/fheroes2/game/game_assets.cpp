@@ -244,12 +244,11 @@ namespace
 
     fheroes2::Image addDigit( const fheroes2::Image & original, const fheroes2::Image & digit, const fheroes2::Point & offset )
     {
-        fheroes2::Image combined( original.width() + digit.width() + offset.x, original.height() + ( offset.y < 0 ? 0 : offset.y ) );
+        fheroes2::Image combined( original.width() + digit.width() + offset.x, original.height() + std::max( 0, offset.y ) );
         combined.reset();
 
         fheroes2::Copy( original, 0, 0, combined, 0, 0, original.width(), original.height() );
-        fheroes2::Blit( digit, 0, 0, combined, original.width() + offset.x, combined.height() - digit.height() + ( offset.y >= 0 ? 0 : offset.y ), digit.width(),
-                        digit.height() );
+        fheroes2::Blit( digit, 0, 0, combined, original.width() + offset.x, combined.height() - digit.height() + std::min( 0, offset.y ), digit.width(), digit.height() );
 
         return combined;
     }
