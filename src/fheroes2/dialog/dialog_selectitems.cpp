@@ -68,6 +68,13 @@
 namespace
 {
     constexpr int32_t dialogHeightDeduction{ 150 };
+    constexpr int32_t titleSidePadding{ 10 };
+    constexpr int32_t titleTopPadding{ 10 };
+    constexpr int32_t titleToContentOffset{ 3 };
+    constexpr int32_t listLeftPadding{ 10 };
+    constexpr int32_t listRightPadding{ 30 };
+    constexpr int32_t listBottomPadding{ 40 };
+    constexpr int32_t listInnerPadding{ 5 };
 
     fheroes2::Sprite renderMonsterOnBackground( const fheroes2::Sprite & monsterSprite )
     {
@@ -907,25 +914,27 @@ namespace Dialog
         const fheroes2::Rect & area = _window->activeArea();
 
         fheroes2::Text text( std::move( title ), fheroes2::FontType::normalYellow() );
-        const int32_t titleMaxWidth = area.width - 20;
-        text.draw( area.x + 10, area.y + 10, titleMaxWidth, display );
+        const int32_t titleMaxWidth = area.width - 2 * titleSidePadding;
 
-        int32_t listOffsetY = text.height( titleMaxWidth ) - text.height();
+        text.draw( area.x + titleSidePadding, area.y + titleTopPadding, titleMaxWidth, display );
+
+        int32_t listOffsetY = titleTopPadding + text.height( titleMaxWidth ) + titleToContentOffset;
 
         // The additional text under the title.
         if ( !description.empty() ) {
             text.set( std::move( description ), fheroes2::FontType::normalWhite() );
-            text.draw( area.x + ( area.width - text.width() ) / 2, area.y + 30 + listOffsetY, display );
-            listOffsetY += text.height() + 3;
+            text.draw( area.x + ( area.width - text.width() ) / 2, area.y + listOffsetY, display );
+            listOffsetY += text.height() + titleToContentOffset;
         }
 
-        const fheroes2::Rect listRoi( area.x + 10, area.y + 30 + listOffsetY, area.width - 40, area.height - 70 - listOffsetY );
+        const fheroes2::Rect listRoi( area.x + listLeftPadding, area.y + listOffsetY, area.width - listLeftPadding - listRightPadding,
+                                      area.height - listBottomPadding - listOffsetY );
 
         _window->applyTextBackgroundShading( listRoi );
 
         _backgroundRestorer = std::make_unique<fheroes2::ImageRestorer>( display, listRoi.x, listRoi.y, listRoi.width, listRoi.height );
 
-        SetAreaItems( { listRoi.x + 5, listRoi.y + 5, listRoi.width - 10, listRoi.height - 10 } );
+        SetAreaItems( { listRoi.x + listInnerPadding, listRoi.y + listInnerPadding, listRoi.width - 2 * listInnerPadding, listRoi.height - 2 * listInnerPadding } );
 
         const bool isEvilInterface = Settings::Get().isEvilInterfaceEnabled();
         const int32_t scrollbarOffsetX = area.x + area.width - 25;
