@@ -273,6 +273,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
         }
 
         fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is corrupted or doesn't exist." ), Dialog::OK );
+        mode = fheroes2::GameMode::MAIN_MENU;
         return false;
     }
 
@@ -283,5 +284,6 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
     }
 
     fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is corrupted or doesn't exist." ), Dialog::OK );
+    mode = fheroes2::GameMode::MAIN_MENU;
     return false;
 }
