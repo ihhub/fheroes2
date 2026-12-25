@@ -28,7 +28,7 @@
 #include "campaign_savedata.h"
 #include "campaign_scenariodata.h"
 #include "cursor.h"
-#include "dialog.h" // IWYU pragma: associated
+#include "dialog_file.h"
 #include "game.h"
 #include "game_exit.h"
 #include "game_hotkeys.h"
@@ -100,7 +100,7 @@ namespace
 
         display.render( background.totalArea() );
 
-        fheroes2::GameMode result = fheroes2::GameMode::QUIT_GAME;
+        fheroes2::GameMode result = fheroes2::GameMode::CANCEL;
 
         LocalEvent & le = LocalEvent::Get();
 
@@ -122,21 +122,9 @@ namespace
                 }
             }
             else if ( restartGameButton.isEnabled() && le.MouseClickLeft( restartGameButton.area() ) ) {
-                if ( config.isCampaignGameType() ) {
-                    if ( fheroes2::showStandardTextMessage( _( "Restart Game" ), _( "Are you sure you want to restart this scenario?" ), Dialog::YES | Dialog::NO )
-                         == Dialog::NO ) {
-                        continue;
-                    }
-
-                    const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
-                    result = Game::startCampaignScenario( campaignSaveData.getDifficulty(), true, campaignSaveData.getCurrentScenarioBonusId() );
+                if ( Dialog::restartGame( result ) ) {
                     break;
                 }
-
-                // TODO: restart the normal scenarios here.
-                fheroes2::showStandardTextMessage( _( "Restart Game" ), "This option is under construction.", Dialog::OK );
-                result = fheroes2::GameMode::CANCEL;
-                break;
             }
             else if ( le.MouseClickLeft( saveGameButton.area() ) || Game::HotKeyPressEvent( Game::HotKeyEvent::WORLD_SAVE_GAME ) ) {
                 // Special case: since we show a window about file saving we don't want to display the current dialog anymore.
@@ -150,7 +138,6 @@ namespace
                     fheroes2::showStandardTextMessage( "", _( "There was an issue during saving." ), Dialog::OK );
                 }
 
-                result = fheroes2::GameMode::CANCEL;
                 break;
             }
 
@@ -161,7 +148,6 @@ namespace
                 }
             }
             else if ( le.MouseClickLeft( buttonCancel.area() ) || Game::HotKeyCloseWindow() ) {
-                result = fheroes2::GameMode::CANCEL;
                 break;
             }
 
@@ -194,6 +180,30 @@ namespace
 
 fheroes2::GameMode Dialog::FileOptions()
 {
-    const fheroes2::GameMode result = selectFileOption();
-    return result;
+    return selectFileOption();
+}
+
+bool Dialog::restartGame( fheroes2::GameMode & mode )
+{
+    const Settings & config = Settings::Get();
+
+    if ( !isRestartAvailable( config ) ) {
+        return false;
+    }
+
+    if ( config.isCampaignGameType() ) {
+        if ( fheroes2::showStandardTextMessage( _( "Restart Game" ), _( "Are you sure you want to restart this scenario?" ), Dialog::YES | Dialog::NO )
+             == Dialog::NO ) {
+            return false;
+        }
+
+        const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
+        mode = Game::startCampaignScenario( campaignSaveData.getDifficulty(), true, campaignSaveData.getCurrentScenarioBonusId() );
+        return true;
+    }
+
+    // TODO: restart the normal scenarios here.
+    fheroes2::showStandardTextMessage( _( "Restart Game" ), "This option is under construction.", Dialog::OK );
+    mode = fheroes2::GameMode::CANCEL;
+    return true;
 }

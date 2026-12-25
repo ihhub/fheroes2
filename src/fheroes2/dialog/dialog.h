@@ -85,7 +85,6 @@ namespace Dialog
     };
 
     int AdventureOptions( const bool enableDig );
-    fheroes2::GameMode FileOptions();
     std::string SelectFileLoad();
     std::string SelectFileSave();
 
