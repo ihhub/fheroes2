@@ -23,13 +23,20 @@
 
 #include "dialog_file.h"
 
+#include <algorithm>
 #include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <optional>
+#include <string>
 #include <vector>
 
 #include "campaign_data.h"
 #include "campaign_savedata.h"
 #include "campaign_scenariodata.h"
+#include "color.h"
 #include "cursor.h"
+#include "dialog.h"
 #include "game.h"
 #include "game_exit.h"
 #include "game_hotkeys.h"
@@ -38,6 +45,8 @@
 #include "game_mode.h"
 #include "icn.h"
 #include "localevent.h"
+#include "maps_fileinfo.h"
+#include "players.h"
 #include "screen.h"
 #include "settings.h"
 #include "translations.h"
@@ -70,7 +79,7 @@ namespace
             return false;
         }
 
-        MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
+        const MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
         if ( maps.empty() ) {
             return false;
         }
@@ -222,7 +231,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
         return false;
     }
 
-    MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
+    const MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
     if ( maps.empty() ) {
         fheroes2::showStandardTextMessage( _( "Warning" ), _( "The map is not found." ), Dialog::OK );
         return false;
@@ -246,6 +255,10 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
 
     config.setCurrentMapInfo( *iter );
 
+    // It is a known limitation at the moment that if a player had a random race at the start, this won't apply.
+    // This is due to a fact that the random race information is not saved anywhere except a static variable inside game_scenarioinfo.cppf file.
+    //
+    // TODO: add random race information (more specifically race chosen at the start of scenario) into save files.
     assert( players.size() == currentPlayers.size() );
     for ( size_t i = 0; i < players.size(); ++i ) {
         players[i]->SetRace( currentPlayers[i].GetRace() );
