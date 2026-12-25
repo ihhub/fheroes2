@@ -1041,7 +1041,7 @@ namespace
                      if ( isMultiLineText ) {
                          return CursorPosition::PrevLine;
                      }
-                     return {};
+                     return { CursorPosition::BegOfText };
                  case fheroes2::Key::KEY_DOWN:
                      if ( isMultiLineText ) {
                          return CursorPosition::NextLine;
