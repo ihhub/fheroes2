@@ -29,7 +29,6 @@
 #include <optional>
 #include <string>
 
-#include "game_mode.h"
 #include "image.h"
 #include "math_base.h"
 #include "ui_constants.h"

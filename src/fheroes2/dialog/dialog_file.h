@@ -22,8 +22,6 @@
 
 #include "game_mode.h"
 
-class Settings;
-
 namespace Dialog
 {
     fheroes2::GameMode FileOptions();
