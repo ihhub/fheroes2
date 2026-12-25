@@ -1046,7 +1046,7 @@ namespace
                      if ( isMultiLineText ) {
                          return CursorPosition::NextLine;
                      }
-                     return {};
+                     return { CursorPosition::EndOfText };
                  case fheroes2::Key::KEY_HOME:
                      return CursorPosition::BegOfText;
                  case fheroes2::Key::KEY_END:
