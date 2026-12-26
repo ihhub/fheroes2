@@ -2386,7 +2386,7 @@ namespace Maps
 
     void setAbyssCloseFrame( const int32_t mainActiveTileIndex, const uint32_t objectUid, const uint8_t frameNumber )
     {
-        constexpr uint8_t abyssCloseImagesOffest = 128;
+        constexpr uint8_t abyssCloseImagesOffset = 128;
         constexpr uint8_t abyssCloseAnimationCount = 7;
 
         if ( frameNumber >= abyssCloseAnimationCount ) {
@@ -2400,7 +2400,7 @@ namespace Maps
         //   N | M | A | N
         // We replace the action tiles with the close animation.
 
-        const uint8_t icnIndex = abyssCloseImagesOffest + frameNumber;
+        const uint8_t icnIndex = abyssCloseImagesOffset + frameNumber;
 
         // Update the top row.
         if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
