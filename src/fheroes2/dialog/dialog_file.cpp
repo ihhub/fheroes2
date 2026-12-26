@@ -59,40 +59,6 @@
 
 namespace
 {
-    bool isRestartAvailable( const Settings & config )
-    {
-        if ( config.isCampaignGameType() ) {
-            const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
-            const int chosenCampaignID = campaignSaveData.getCampaignID();
-            const Campaign::CampaignData & campaignData = Campaign::CampaignData::getCampaignData( chosenCampaignID );
-            const Campaign::ScenarioInfoId & currentScenarioInfoId = campaignSaveData.getCurrentScenarioInfoId();
-            assert( currentScenarioInfoId.scenarioId >= 0 );
-
-            const std::vector<Campaign::ScenarioData> & scenarios = campaignData.getAllScenarios();
-
-            assert( scenarios.size() > static_cast<size_t>( currentScenarioInfoId.scenarioId ) );
-            const Campaign::ScenarioData & scenario = scenarios[currentScenarioInfoId.scenarioId];
-
-            return scenario.isMapFilePresent();
-        }
-
-        const size_t humanPlayerCount{ PlayerColorsVector( Players::HumanColors() ).size() };
-        if ( humanPlayerCount == 0 ) {
-            return false;
-        }
-
-        const MapsFileInfoList maps = Maps::getAllMapFileInfos( static_cast<uint8_t>( humanPlayerCount ) );
-        if ( maps.empty() ) {
-            return false;
-        }
-
-        const auto & mapInfo = config.getCurrentMapInfo();
-        const auto iter = std::find_if( maps.begin(), maps.end(),
-                                        [&mapInfo]( const Maps::FileInfo & info ) { return info.name == mapInfo.name && info.filename == mapInfo.filename; } );
-
-        return ( iter != maps.end() );
-    }
-
     void showCorruptedMapMessage( const Maps::FileInfo & mapInfo )
     {
         std::string description = _( "The map '%{map-name}' with a filename '%{file-name}' is corrupted or doesn't exist." );
@@ -219,17 +185,27 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
     Settings & config = Settings::Get();
     const auto & mapInfo = config.getCurrentMapInfo();
 
-    if ( !isRestartAvailable( config ) ) {
-        showCorruptedMapMessage( mapInfo );
-        return false;
-    }
-
     if ( config.isCampaignGameType() ) {
+        const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
+        const int chosenCampaignID = campaignSaveData.getCampaignID();
+        const Campaign::CampaignData & campaignData = Campaign::CampaignData::getCampaignData( chosenCampaignID );
+        const Campaign::ScenarioInfoId & currentScenarioInfoId = campaignSaveData.getCurrentScenarioInfoId();
+        assert( currentScenarioInfoId.scenarioId >= 0 );
+
+        const std::vector<Campaign::ScenarioData> & scenarios = campaignData.getAllScenarios();
+
+        assert( scenarios.size() > static_cast<size_t>( currentScenarioInfoId.scenarioId ) );
+        const Campaign::ScenarioData & scenario = scenarios[currentScenarioInfoId.scenarioId];
+
+        if ( !scenario.isMapFilePresent() ) {
+            showCorruptedMapMessage( mapInfo );
+            return false;
+        }
+
         if ( fheroes2::showStandardTextMessage( _( "Restart Game" ), _( "Are you sure you want to restart this scenario?" ), Dialog::YES | Dialog::NO ) == Dialog::NO ) {
             return false;
         }
 
-        const Campaign::CampaignSaveData & campaignSaveData = Campaign::CampaignSaveData::Get();
         mode = Game::startCampaignScenario( campaignSaveData.getDifficulty(), true, campaignSaveData.getCurrentScenarioBonusId() );
         return true;
     }
