@@ -42,6 +42,7 @@
       <description>
         <p>Changes in v1.1.19 (26 December 2026):</p>
         <ul>
+          <li>update the Czech translation</li>
           <li>fall back to the English plural form if a translation is unavailable</li>
           <li>fix an assertion inside the Virtual Keyboard while using Up and Down keys</li>
           <li>add Snowy variants of Witch Doctor's Hut and Mercenary Camp</li>
@@ -53,7 +54,7 @@
           <li>fix the non-black background in some videos</li>
           <li>apply the 9-tile rule only to original maps when placing an Ultimate Artifact</li>
           <li>update the Spanish translation</li>
-          <li>add monsters into Adventure Map events</li>
+          <li>allow monsters in Adventure Map events</li>
           <li>allow to switch brush types for Terrain and Erase modes using the mouse wheel</li>
           <li>improve the Summon Boat spell description</li>
           <li>wake up a sleeping hero when casting a spell that requires movement points</li>
