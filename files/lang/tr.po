@@ -2711,9 +2711,10 @@ msgstr ""
 msgid "Need: "
 msgstr ""
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Tekrarla"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr ""
@@ -2729,6 +2730,10 @@ msgstr "Oyunu Yükle"
 
 msgid "Load a previously saved game."
 msgstr "Önceden kaydedilmiş bir oyunu yükle."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Tekrarla"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2753,6 +2758,9 @@ msgstr "Çıkış"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Heroes of Might and Magic II'den çık."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr ""
 
 msgid "Change the language of the game."
 msgstr "Oyunun dilini değiştir."
@@ -5355,6 +5363,12 @@ msgid ""
 "%{rating}"
 msgstr ""
 
+msgid "Campaign Scenario loading failure"
+msgstr ""
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+
 msgid "Start the selected scenario."
 msgstr ""
 
@@ -5380,15 +5394,6 @@ msgid ""
 "You have changed the campaign difficulty. The final high score will be "
 "calculated based solely on the lowest difficulty level for a completed "
 "scenario during the campaign. Do you want to proceed?"
-msgstr ""
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr ""
-
-msgid "Campaign Scenario loading failure"
-msgstr ""
-
-msgid "Please make sure that campaign files are correct and present."
 msgstr ""
 
 msgid "Days spent"
@@ -5780,6 +5785,10 @@ msgstr ""
 
 msgid "hotkey|quick save"
 msgstr ""
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Sistem seçeneklerini özelleştirin"
 
 msgid "hotkey|next hero"
 msgstr ""

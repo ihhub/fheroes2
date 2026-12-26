@@ -2849,9 +2849,10 @@ msgstr "Celkovo: "
 msgid "Need: "
 msgstr "Potreba: "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Reštart"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Pri ukladaní nastal problém."
@@ -2867,6 +2868,10 @@ msgstr "Nahraj hru"
 
 msgid "Load a previously saved game."
 msgstr "Nahraj predtým uloženú hru."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Reštart"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2891,6 +2896,9 @@ msgstr "Koniec"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Odíď z Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Určite chceš začať terajší scenár od začiatku?"
 
 msgid "Change the language of the game."
 msgstr "Zmeň jazyk hry."
@@ -5709,6 +5717,12 @@ msgstr ""
 "Hodnosť:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Chyba pri nahrávaní scenára kampane"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Uisti sa, že súbory kampane sú správne a sú prítomné."
+
 msgid "Start the selected scenario."
 msgstr "Začni zvolený scenár."
 
@@ -5740,15 +5754,6 @@ msgstr ""
 "V kampani prechádzaš na nižšiu obtiažnosť. Po tomto bode to už nebudete môcť "
 "vrátiť späť. Najlepšie skóre sa vypočíta výlučne na základe novej "
 "obtiažnosti. Chceš pokračovať?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Určite chceš začať terajší scenár od začiatku?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Chyba pri nahrávaní scenára kampane"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Uisti sa, že súbory kampane sú správne a sú prítomné."
 
 msgid "Days spent"
 msgstr "Strávené dni"
@@ -6145,6 +6150,10 @@ msgstr "ulož hru"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "ukonči"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "bežná hra"
 
 msgid "hotkey|next hero"
 msgstr "ďalší hrdina"

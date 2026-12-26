@@ -2687,7 +2687,9 @@ msgstr ""
 msgid "Need: "
 msgstr ""
 
-msgid "Restart Game"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
 msgstr ""
 
 msgid "There was an issue during saving."
@@ -2704,6 +2706,9 @@ msgstr "Įkelti žaidimą"
 
 msgid "Load a previously saved game."
 msgstr "Atverti prieš tai įrašytą žaidimą"
+
+msgid "Restart Game"
+msgstr ""
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2727,6 +2732,11 @@ msgstr ""
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr ""
+
+#, fuzzy
+msgid "Are you sure you want to restart this scenario?"
+msgstr ""
+"Ar tikrai norite perrašyti anksčiau tuo pačiu pavadinimu įrašytą failą?"
 
 msgid "Change the language of the game."
 msgstr ""
@@ -5354,6 +5364,12 @@ msgid ""
 "%{rating}"
 msgstr ""
 
+msgid "Campaign Scenario loading failure"
+msgstr ""
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+
 msgid "Start the selected scenario."
 msgstr ""
 
@@ -5383,17 +5399,6 @@ msgid ""
 "You have changed the campaign difficulty. The final high score will be "
 "calculated based solely on the lowest difficulty level for a completed "
 "scenario during the campaign. Do you want to proceed?"
-msgstr ""
-
-#, fuzzy
-msgid "Are you sure you want to restart this scenario?"
-msgstr ""
-"Ar tikrai norite perrašyti anksčiau tuo pačiu pavadinimu įrašytą failą?"
-
-msgid "Campaign Scenario loading failure"
-msgstr ""
-
-msgid "Please make sure that campaign files are correct and present."
 msgstr ""
 
 msgid "Days spent"
@@ -5794,6 +5799,10 @@ msgstr ""
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "Geriausi rezultatai"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Rodyti kitą miestą"
 
 #, fuzzy
 msgid "hotkey|next hero"

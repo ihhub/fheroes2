@@ -2802,8 +2802,10 @@ msgstr "Totalt: "
 msgid "Need: "
 msgstr "Behöver: "
 
-msgid "Restart Game"
-msgstr "Starta om Spel"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Det uppstod ett problem under sparningen."
@@ -2819,6 +2821,9 @@ msgstr "Ladda Spel"
 
 msgid "Load a previously saved game."
 msgstr "Ladda ett tidigare sparat spel."
+
+msgid "Restart Game"
+msgstr "Starta om Spel"
 
 msgid "Restart the scenario."
 msgstr "Omstarta scenariet."
@@ -2840,6 +2845,9 @@ msgstr "Avsluta"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Avsluta Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Är du säker på att du vill omstarta detta scernaiot?"
 
 msgid "Change the language of the game."
 msgstr "Ändra spelets språk."
@@ -5503,6 +5511,12 @@ msgstr ""
 "Rang:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Ladda Kampanjscenariet misslyckades"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Kolla om Kampanjfilerna finns och är korrekta."
+
 msgid "Start the selected scenario."
 msgstr "Påbörja valt scenarie."
 
@@ -5535,15 +5549,6 @@ msgstr ""
 "Du har ändrat kampanjens svårighetsgrad. Den slutgiltiga poängen kommer "
 "beräknas på den lägsta svårighetsnivån för ett avklarat scenarie från "
 "kampanjen. Vill du fortsätta?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Är du säker på att du vill omstarta detta scernaiot?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Ladda Kampanjscenariet misslyckades"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Kolla om Kampanjfilerna finns och är korrekta."
 
 msgid "Days spent"
 msgstr "Gångna dagar"
@@ -5926,6 +5931,10 @@ msgstr "Spara spel"
 
 msgid "hotkey|quick save"
 msgstr "Snabbspara"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Standardspel"
 
 msgid "hotkey|next hero"
 msgstr "Nästa hjälte"
