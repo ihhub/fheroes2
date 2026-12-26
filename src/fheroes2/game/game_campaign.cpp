@@ -1291,6 +1291,7 @@ fheroes2::GameMode Game::startCampaignScenario( const int32_t difficulty, const 
 
     const std::vector<Campaign::ScenarioData> & scenarios = campaignData.getAllScenarios();
     const Campaign::ScenarioData & scenario = scenarios[currentScenarioInfoId.scenarioId];
+    assert( scenarios.size() > static_cast<size_t>( scenario.scenarioId ) );
 
     Maps::FileInfo mapInfo = scenario.loadMap();
 
