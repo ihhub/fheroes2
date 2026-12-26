@@ -12,7 +12,7 @@ version 1.1.19 (26 December 2026)
 - update the Spanish translation
 - add monsters into Adventure Map events
 - allow to switch brush types for Terrain and Erase modes using mouse wheel
-- improve the Summon Boat Spell Description
+- improve the Summon Boat spell description
 - wake up sleeping hero when casting a spell that requires movement points
 - update the Russian translation
 - update the Belarusian translation
