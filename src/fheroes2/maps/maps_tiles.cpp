@@ -605,7 +605,7 @@ int32_t Maps::Tile::getTileIndependentPassability() const
         // The tile has a valid object part. Check its passability.
         const MP2::MapObjectType type = getObjectTypeByIcn( part.icnType, part.icnIndex );
 
-        if ( ( type == MP2::OBJ_MAELSTROM ) && ( part.icnType == MP2::OBJ_ICN_TYPE_OBJNWAT2 ) ) {
+        if ( ( type == MP2::OBJ_ABYSS ) && ( part.icnType == MP2::OBJ_ICN_TYPE_OBJNWAT2 ) ) {
             // This object consists of 4 action tiles and a hero cannot move between them.
             if ( part.icnIndex == 89 ) {
                 return DIRECTION_ALL ^ DIRECTION_TOP_RIGHT_CORNER;

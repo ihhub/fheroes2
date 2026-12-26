@@ -3790,13 +3790,13 @@ namespace
         return Direction::CENTER;
     }
 
-    void actionToMaelstrom( Heroes & hero, const MP2::MapObjectType objectType, int32_t dstIndex )
+    void actionToAbyss( Heroes & hero, const MP2::MapObjectType objectType, int32_t dstIndex )
     {
         DEBUG_LOG( DBG_GAME, DBG_INFO, hero.GetName() )
 
         const fheroes2::Text header( MP2::StringObject( objectType ), fheroes2::FontType::normalYellow() );
         std::string message = _(
-            "The Maelstrom yawns before you, its dark waters plunging into the unknown depths. You cannot see what waits below.\nDo you dare to scout what lies beneath?" );
+            "The Abyss yawns before you, its dark waters plunging into the unknown depths. You cannot see what waits below.\nDo you dare to scout what lies beneath?" );
         const fheroes2::Text introductionMessage( std::move( message ), fheroes2::FontType::normalWhite() );
 
         if ( fheroes2::showMessage( header, introductionMessage, Dialog::YES | Dialog::NO ) == Dialog::NO ) {
@@ -3822,7 +3822,7 @@ namespace
             mainTileIndex = dstIndex - 1;
             break;
         default:
-            // This is not a valid direction for the Maelstrom.
+            // This is not a valid direction for the Abyss.
             assert( 0 );
             break;
         }
@@ -3841,7 +3841,7 @@ namespace
         uint8_t frame = 0;
         const int heroInitialSpriteIndex = hero.GetSpriteIndex();
 
-        // The animation for moving the boat to the center of the Maelstrom object.
+        // The animation for moving the boat to the center of the Abyss object.
         while ( frame <= boatMoveFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
                 hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames );
@@ -3875,22 +3875,22 @@ namespace
         hero.FadeOut( Game::HumanHeroAnimSpeedMultiplier() );
 
         frame = 0;
-        uint32_t maelstromUid = Maps::getObjectUid( tile, objectType );
+        uint32_t abyssUid = Maps::getObjectUid( tile, objectType );
 
-        Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, false );
+        Maps::setAbyssNonActionTilesVisibility( mainTileIndex, abyssUid, false );
 
-        constexpr int32_t closeMaelstromAnimationFrames = 7;
-        while ( frame <= closeMaelstromAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
+        constexpr int32_t closeAbyssAnimationFrames = 7;
+        while ( frame <= closeAbyssAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
                 break;
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
-                if ( frame == closeMaelstromAnimationFrames ) {
+                if ( frame == closeAbyssAnimationFrames ) {
                     break;
                 }
 
-                Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
+                Maps::setAbyssCloseFrame( mainTileIndex, abyssUid, frame );
 
                 ++frame;
 
@@ -3912,13 +3912,13 @@ namespace
         const uint32_t monsterCount = metadata[2];
         assert( monsterType > Monster::UNKNOWN && monsterType < Monster::RANDOM_MONSTER && monsterCount > 0 );
 
-        // Start the battle. The battle must be started at the Maelstrom object to enable extra battlefields's background effects.
+        // Start the battle. The battle must be started at the Abyss object to enable extra battlefields's background effects.
         const Battle::Result res = Battle::Loader( hero.GetArmy(), army, dstIndex );
 
         // Hero' spell points and army could have changed. Update heroes icons and status area.
         interface.renderWithFadeInOrPlanRender( Interface::REDRAW_HEROES | Interface::REDRAW_BUTTONS | Interface::REDRAW_STATUS );
 
-        auto maelstromOpenAnimation = [&]() {
+        auto abyssOpenAnimation = [&]() {
             uint8_t animationFrame = 4;
             while ( le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY } ) ) ) {
                 if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
@@ -3931,7 +3931,7 @@ namespace
                     }
 
                     --animationFrame;
-                    Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, animationFrame );
+                    Maps::setAbyssCloseFrame( mainTileIndex, abyssUid, animationFrame );
 
                     Game::updateAdventureMapAnimationIndex();
                     interface.redraw( Interface::REDRAW_GAMEAREA );
@@ -3951,17 +3951,17 @@ namespace
             }
             interface.setRedraw( Interface::REDRAW_RADAR );
 
-            // Open the Maelstrom.
-            maelstromOpenAnimation();
+            // Open the Abyss.
+            abyssOpenAnimation();
 
-            Maps::setMaelstromNonActionTilesVisibility( mainTileIndex, maelstromUid, true );
-            Maps::restoreMaelstromActionTiles( mainTileIndex, maelstromUid );
+            Maps::setAbyssNonActionTilesVisibility( mainTileIndex, abyssUid, true );
+            Maps::restoreAbyssActionTiles( mainTileIndex, abyssUid );
 
             return;
         }
 
         // Only now we can remove the object from the map.
-        Maps::removeObjectFromMapByUID( mainTileIndex, maelstromUid );
+        Maps::removeObjectFromMapByUID( mainTileIndex, abyssUid );
 
         hero.IncreaseExperience( res.getAttackerExperience() );
 
@@ -4102,14 +4102,14 @@ namespace
         }
 
         constexpr int32_t minDistanceFromLand = 2;
-        static_assert( minDistanceFromLand > 1, "There should be a place for the maelstrom object to animate hero appearance from the water." );
+        static_assert( minDistanceFromLand > 1, "There should be a place for the Abyss object to animate hero appearance from the water." );
 
         // Find a "teleportation" point on a water that can be reached from this point and move there.
         const int16_t maxDistance = teleportationMaxDistance <= 0 ? int16_t{ 30 } : teleportationMaxDistance;
         const int32_t passablePoint = world.findPassableRandomWaterTileIndex( hero, minDistanceFromLand, maxDistance );
         const int32_t finalDestIndex = Maps::isValidAbsIndex( passablePoint ) ? passablePoint : dstIndex;
 
-        // Open the Maelstrom to release the hero. Get the new object main tile index.
+        // Open the Abyss to release the hero. Get the new object main tile index.
         int32_t moveOutIndex = finalDestIndex;
         switch ( centerDirection ) {
         case Direction::TOP_RIGHT:
@@ -4129,7 +4129,7 @@ namespace
             moveOutIndex += 1 + world.w();
             break;
         default:
-            // This is not a valid direction for the Maelstrom.
+            // This is not a valid direction for the Abyss.
             assert( 0 );
             break;
         }
@@ -4147,27 +4147,26 @@ namespace
         interface.getRadar().SetRenderArea( hero.GetScoutRoi() );
         interface.redraw( Interface::REDRAW_RADAR );
 
-        // To show the hero moving out animation we need to place hero to a diagonally opposite part of the Maelstrom.
+        // To show the hero moving out animation we need to place hero to a diagonally opposite part of the Abyss.
         hero.Move2Dest( moveOutIndex );
         hero.SetSpriteIndex( heroInitialSpriteIndex + boatMoveFrames );
         gameArea.SetCenter( hero.GetCenter() );
         gameArea.ShiftCenter( hero.getCurrentPixelOffset() );
 
-        maelstromUid = Maps::placeTemporaryMaelstromActionObject( mainTileIndex );
+        abyssUid = Maps::placeTemporaryAbyssActionObject( mainTileIndex );
 
-        // Perform Maelstrom Open animation.
-        maelstromOpenAnimation();
+        // Perform Abyss Open animation.
+        abyssOpenAnimation();
 
         AudioManager::PlaySound( M82::KILLFADE );
         hero.FadeIn( Game::HumanHeroAnimSpeedMultiplier() );
 
         AudioManager::PlaySoundAsync( waterMoveSounds[Rand::Get( 0, waterMoveSoundsCount - 1 )] );
 
-        // The animation for moving the boat out of the center of the Maelstrom object while it is closing.
+        // The animation for moving the boat out of the center of the Abyss object while it is closing.
         frame = 0;
         uint8_t boatFrame = 0;
-        while ( frame <= closeMaelstromAnimationFrames
-                && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY, Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
+        while ( frame <= closeAbyssAnimationFrames && le.HandleEvents( Game::isDelayNeeded( { Game::DelayType::MAPS_DELAY, Game::DelayType::HEROES_FADE_DELAY } ) ) ) {
             if ( le.isAnyKeyPressed() || le.MouseClickLeft() || le.MouseClickMiddle() || le.MouseClickRight() ) {
                 hero.resetHeroSprite();
                 hero.Move2Dest( finalDestIndex );
@@ -4194,11 +4193,11 @@ namespace
             }
 
             if ( Game::validateAnimationDelay( Game::DelayType::MAPS_DELAY ) ) {
-                if ( frame == closeMaelstromAnimationFrames ) {
+                if ( frame == closeAbyssAnimationFrames ) {
                     break;
                 }
 
-                Maps::setMaelstromCloseFrame( mainTileIndex, maelstromUid, frame );
+                Maps::setAbyssCloseFrame( mainTileIndex, abyssUid, frame );
                 ++frame;
 
                 Game::updateAdventureMapAnimationIndex();
@@ -4212,8 +4211,8 @@ namespace
             }
         }
 
-        // Remove temporary Maelstrom.
-        Maps::removeObjectFromMapByUID( mainTileIndex, maelstromUid );
+        // Remove temporary Abyss.
+        Maps::removeObjectFromMapByUID( mainTileIndex, abyssUid );
 
         hero.GetPath().Reset();
         hero.ShowPath( true );
@@ -4433,8 +4432,8 @@ void Heroes::Action( const int tileIndex )
         ActionToDaemonCave( *this, objectType, tileIndex );
         break;
 
-    case MP2::OBJ_MAELSTROM:
-        actionToMaelstrom( *this, objectType, tileIndex );
+    case MP2::OBJ_ABYSS:
+        actionToAbyss( *this, objectType, tileIndex );
         break;
 
     case MP2::OBJ_STONE_LITHS:
