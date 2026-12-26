@@ -343,27 +343,27 @@ namespace
     public:
         MOFile() = default;
 
-        const char * ngettext( const char * str, const size_t plural ) const
+        const char * ngettext( const char * str, const size_t translationIndex ) const
         {
             if ( !_isValid ) {
                 assert( 0 );
 
-                return stripContext( str );
+                return nullptr;
             }
 
             const auto iter = std::as_const( _translations ).find( crc32b( str ) );
             if ( iter == _translations.cend() ) {
-                return stripContext( str );
+                return nullptr;
             }
 
             const auto & [dummy, pluralFormTranslations] = *iter;
-            if ( plural >= pluralFormTranslations.size() ) {
-                return stripContext( str );
+            if ( translationIndex >= pluralFormTranslations.size() ) {
+                return nullptr;
             }
 
-            const std::string & translatedStr = pluralFormTranslations[plural];
+            const std::string & translatedStr = pluralFormTranslations[translationIndex];
             if ( translatedStr.empty() ) {
-                return stripContext( str );
+                return nullptr;
             }
 
             return translatedStr.c_str();
@@ -617,12 +617,30 @@ void Translation::reset()
 
 const char * Translation::gettext( const std::string & str )
 {
-    return current ? current->ngettext( str.c_str(), 0 ) : stripContext( str.c_str() );
+    if ( current == nullptr ) {
+        return stripContext( str.c_str() );
+    }
+
+    const char * returnedStr = current->ngettext( str.c_str(), 0 );
+    if ( returnedStr != nullptr ) {
+        return returnedStr;
+    }
+
+    return stripContext( str.c_str() );
 }
 
 const char * Translation::gettext( const char * str )
 {
-    return current ? current->ngettext( str, 0 ) : stripContext( str );
+    if ( current == nullptr ) {
+        return stripContext( str );
+    }
+
+    const char * returnedStr = current->ngettext( str, 0 );
+    if ( returnedStr != nullptr ) {
+        return returnedStr;
+    }
+
+    return stripContext( str );
 }
 
 const char * Translation::getNonTranslated( const char * str )
@@ -632,62 +650,82 @@ const char * Translation::getNonTranslated( const char * str )
 
 const char * Translation::ngettext( const char * str, const char * plural, const size_t n )
 {
-    if ( current ) {
-        switch ( current->getLocale() ) {
-        case LocaleType::LOCALE_AF:
-        case LocaleType::LOCALE_BG:
-        case LocaleType::LOCALE_DA:
-        case LocaleType::LOCALE_DE:
-        case LocaleType::LOCALE_EO:
-        case LocaleType::LOCALE_ES:
-        case LocaleType::LOCALE_ET:
-        case LocaleType::LOCALE_EU:
-        case LocaleType::LOCALE_FI:
-        case LocaleType::LOCALE_GL:
-        case LocaleType::LOCALE_HE:
-        case LocaleType::LOCALE_HU:
-        case LocaleType::LOCALE_ID:
-        case LocaleType::LOCALE_IT:
-        case LocaleType::LOCALE_LA:
-        case LocaleType::LOCALE_NB:
-        case LocaleType::LOCALE_NL:
-        case LocaleType::LOCALE_SV:
-        case LocaleType::LOCALE_TR:
-            return current->ngettext( str, ( n != 1 ) );
-        case LocaleType::LOCALE_EL:
-        case LocaleType::LOCALE_FR:
-        case LocaleType::LOCALE_PT:
-            return current->ngettext( str, ( n > 1 ) );
-        case LocaleType::LOCALE_AR:
-            return current->ngettext( str, ( n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5 ) );
-        case LocaleType::LOCALE_RO:
-            return current->ngettext( str, ( n == 1 ? 0 : n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
-        case LocaleType::LOCALE_SL:
-            return current->ngettext( str, ( n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : n % 100 == 3 || n % 100 == 4 ? 2 : 3 ) );
-        case LocaleType::LOCALE_SR:
-            return current->ngettext( str, ( n == 1 ? 3 : n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
-        case LocaleType::LOCALE_CS:
-        case LocaleType::LOCALE_SK:
-            return current->ngettext( str, ( ( n == 1 ) ? 0 : ( n >= 2 && n <= 4 ) ? 1 : 2 ) );
-        case LocaleType::LOCALE_HR:
-        case LocaleType::LOCALE_LV:
-        case LocaleType::LOCALE_RU:
-            return current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
-        case LocaleType::LOCALE_LT:
-            return current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
-        case LocaleType::LOCALE_MK:
-            return current->ngettext( str, ( n == 1 || n % 10 == 1 ? 0 : 1 ) );
-        case LocaleType::LOCALE_PL:
-            return current->ngettext( str, ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
-        case LocaleType::LOCALE_BE:
-        case LocaleType::LOCALE_UK:
-            return current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2 ) );
-        default:
-            break;
-        }
+    if ( current == nullptr ) {
+        return stripContext( ( n == 1 ) ? str : plural );
     }
 
-    return stripContext( n == 1 ? str : plural );
+    const char * result{ nullptr };
+
+    switch ( current->getLocale() ) {
+    case LocaleType::LOCALE_AF:
+    case LocaleType::LOCALE_BG:
+    case LocaleType::LOCALE_DA:
+    case LocaleType::LOCALE_DE:
+    case LocaleType::LOCALE_EO:
+    case LocaleType::LOCALE_ES:
+    case LocaleType::LOCALE_ET:
+    case LocaleType::LOCALE_EU:
+    case LocaleType::LOCALE_FI:
+    case LocaleType::LOCALE_GL:
+    case LocaleType::LOCALE_HE:
+    case LocaleType::LOCALE_HU:
+    case LocaleType::LOCALE_ID:
+    case LocaleType::LOCALE_IT:
+    case LocaleType::LOCALE_LA:
+    case LocaleType::LOCALE_NB:
+    case LocaleType::LOCALE_NL:
+    case LocaleType::LOCALE_SV:
+    case LocaleType::LOCALE_TR:
+        result = current->ngettext( str, ( n != 1 ) );
+        break;
+    case LocaleType::LOCALE_EL:
+    case LocaleType::LOCALE_FR:
+    case LocaleType::LOCALE_PT:
+        result = current->ngettext( str, ( n > 1 ) );
+        break;
+    case LocaleType::LOCALE_AR:
+        result = current->ngettext( str, ( n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 && n % 100 <= 99 ? 4 : 5 ) );
+        break;
+    case LocaleType::LOCALE_RO:
+        result = current->ngettext( str, ( n == 1 ? 0 : n == 0 || ( n != 1 && n % 100 >= 1 && n % 100 <= 19 ) ? 1 : 2 ) );
+        break;
+    case LocaleType::LOCALE_SL:
+        result = current->ngettext( str, ( n % 100 == 1 ? 0 : n % 100 == 2 ? 1 : n % 100 == 3 || n % 100 == 4 ? 2 : 3 ) );
+        break;
+    case LocaleType::LOCALE_SR:
+        result = current->ngettext( str, ( n == 1 ? 3 : n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        break;
+    case LocaleType::LOCALE_CS:
+    case LocaleType::LOCALE_SK:
+        result = current->ngettext( str, ( ( n == 1 ) ? 0 : ( n >= 2 && n <= 4 ) ? 1 : 2 ) );
+        break;
+    case LocaleType::LOCALE_HR:
+    case LocaleType::LOCALE_LV:
+    case LocaleType::LOCALE_RU:
+        result = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        break;
+    case LocaleType::LOCALE_LT:
+        result = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        break;
+    case LocaleType::LOCALE_MK:
+        result = current->ngettext( str, ( n == 1 || n % 10 == 1 ? 0 : 1 ) );
+        break;
+    case LocaleType::LOCALE_PL:
+        result = current->ngettext( str, ( n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 10 || n % 100 >= 20 ) ? 1 : 2 ) );
+        break;
+    case LocaleType::LOCALE_BE:
+    case LocaleType::LOCALE_UK:
+        result = current->ngettext( str, ( n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && ( n % 100 < 12 || n % 100 > 14 ) ? 1 : 2 ) );
+        break;
+    default:
+        break;
+    }
+
+    if ( result != nullptr ) {
+        return result;
+    }
+
+    return stripContext( ( n == 1 ) ? str : plural );
 }
 
 std::string Translation::StringLower( std::string str )
