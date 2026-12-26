@@ -4366,7 +4366,7 @@ msgstr "s jedným artefaktom."
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
-msgid "Set Maelstrom Radius:"
+msgid "Set Abyss Radius:"
 msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
@@ -8864,7 +8864,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -10437,8 +10437,9 @@ msgstr "Čierna perla"
 msgid "Barrel"
 msgstr "Bariéra"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "Priepasť"
 
 msgid "randomRace|level 1 creatures"
 msgstr ""
