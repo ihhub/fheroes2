@@ -7,7 +7,7 @@ version 1.1.19 (26 December 2026)
 - add the Scroll of the Depths artifact
 - add the Abyss object
 - add support for extended quick info popup window for the Adventure Map objects
-- fix non-black background for some videos
+- fix the non-black background in some videos
 - apply 9-tile rule only for the original map while placing an Ultimate Artifact
 - update the Spanish translation
 - add monsters into Adventure Map events
