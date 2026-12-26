@@ -65,7 +65,7 @@ namespace
         StringReplace( description, "%{map-name}", mapInfo.name );
         StringReplace( description, "%{file-name}", mapInfo.filename );
 
-        fheroes2::showStandardTextMessage( _( "Warning" ), std::move( description ), Dialog::OK );
+        fheroes2::showStandardTextMessage( _( "Error" ), std::move( description ), Dialog::OK );
     }
 
     fheroes2::GameMode selectFileOption()
