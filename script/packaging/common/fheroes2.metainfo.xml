@@ -42,6 +42,7 @@
       <description>
         <p>Changes in v1.1.19 (26 December 2026):</p>
         <ul>
+          <li>allow to restart scenarios from the File Options dialog</li>
           <li>update the Czech translation</li>
           <li>fall back to the English plural form if a translation is unavailable</li>
           <li>fix an assertion inside the Virtual Keyboard while using Up and Down keys</li>
