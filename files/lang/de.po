@@ -2840,8 +2840,10 @@ msgstr "Insgesamt: "
 msgid "Need: "
 msgstr "Bedarf: "
 
-msgid "Restart Game"
-msgstr "Das Spiel neu starten"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Es gab ein Problem beim Speichern."
@@ -2857,6 +2859,9 @@ msgstr "Spiel laden"
 
 msgid "Load a previously saved game."
 msgstr "Ein zuvor gespeichertes Spiel laden."
+
+msgid "Restart Game"
+msgstr "Das Spiel neu starten"
 
 msgid "Restart the scenario."
 msgstr "Das Szenario neu starten."
@@ -2878,6 +2883,9 @@ msgstr "Beenden"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Heroes of Might and Magic II beenden."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Seid Ihr sicher, dass Ihr dieses Szenario neu starten wollt?"
 
 msgid "Change the language of the game."
 msgstr "Die Sprache des Spiels ändern."
@@ -5628,6 +5636,13 @@ msgstr ""
 "Bewertung:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Fehler beim Laden des Feldzugspiels"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+"Bitte stellt sicher, dass die Feldzugdateien korrekt und vorhanden sind."
+
 msgid "Start the selected scenario."
 msgstr "Das ausgewählte Szenario starten."
 
@@ -5662,16 +5677,6 @@ msgstr ""
 "Höchstpunktzahl wird ausschließlich auf der Grundlage des niedrigsten "
 "Schwierigkeitsgrads für ein abgeschlossenes Szenario während des Feldzuges "
 "berechnet. Wollt Ihr fortfahren?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Seid Ihr sicher, dass Ihr dieses Szenario neu starten wollt?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Fehler beim Laden des Feldzugspiels"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr ""
-"Bitte stellt sicher, dass die Feldzugdateien korrekt und vorhanden sind."
 
 msgid "Days spent"
 msgstr "Verbrachte Tage"
@@ -6056,6 +6061,10 @@ msgstr "Spiel speichern"
 
 msgid "hotkey|quick save"
 msgstr "Schnellspeichern"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Standard-Spiel"
 
 msgid "hotkey|next hero"
 msgstr "Nächster Held"
