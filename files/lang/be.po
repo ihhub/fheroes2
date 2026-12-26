@@ -2824,8 +2824,10 @@ msgstr "Ёсць у вас: "
 msgid "Need: "
 msgstr "Не стае: "
 
-msgid "Restart Game"
-msgstr "Перагуляць нанова"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Пры захаванні гульні ўзнікла праблема."
@@ -2841,6 +2843,9 @@ msgstr "Загрузіць гульню"
 
 msgid "Load a previously saved game."
 msgstr "Загрузіць захаваную гульню."
+
+msgid "Restart Game"
+msgstr "Перагуляць нанова"
 
 msgid "Restart the scenario."
 msgstr "Пачаць сцэнар нанова."
@@ -2862,6 +2867,9 @@ msgstr "Выйсці"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Выйсці з гульні \"Героі мяча і магіі II\"."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Сапраўды хочаце пачаць бягучы сцэнар нанова?"
 
 msgid "Change the language of the game."
 msgstr "Змяніць мову інтэрфейсу гульні."
@@ -5517,6 +5525,12 @@ msgstr ""
 "Ацэнка:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Збой загрузкі сцэнара кампаніі"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+
 msgid "Start the selected scenario."
 msgstr "Пачаць гуляць у выбраны сцэнар."
 
@@ -5545,15 +5559,6 @@ msgid ""
 "You have changed the campaign difficulty. The final high score will be "
 "calculated based solely on the lowest difficulty level for a completed "
 "scenario during the campaign. Do you want to proceed?"
-msgstr ""
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Сапраўды хочаце пачаць бягучы сцэнар нанова?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Збой загрузкі сцэнара кампаніі"
-
-msgid "Please make sure that campaign files are correct and present."
 msgstr ""
 
 msgid "Days spent"
@@ -5938,6 +5943,10 @@ msgstr "захаваць гульню"
 
 msgid "hotkey|quick save"
 msgstr "хуткае захаванне"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "звычайная гульня"
 
 msgid "hotkey|next hero"
 msgstr "пераключыцца на наступнага героя"

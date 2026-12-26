@@ -2819,8 +2819,10 @@ msgstr "В казне: "
 msgid "Need: "
 msgstr "Необходимо: "
 
-msgid "Restart Game"
-msgstr "Начать игру сначала"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Возникла проблема при сохранении."
@@ -2836,6 +2838,9 @@ msgstr "Загрузка игры"
 
 msgid "Load a previously saved game."
 msgstr "Загрузка ранее сохранённой игры."
+
+msgid "Restart Game"
+msgstr "Начать игру сначала"
 
 msgid "Restart the scenario."
 msgstr "Начать сценарий сначала."
@@ -2857,6 +2862,9 @@ msgstr "Выход"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Выйти из игры Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Вы действительно хотите начать этот сценарий сначала?"
 
 msgid "Change the language of the game."
 msgstr "Изменить язык интерфейса."
@@ -5547,6 +5555,12 @@ msgstr ""
 "Рейтинг:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Сбой загрузки сценария кампании"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Пожалуйста, убедитесь, что файлы кампании верны и присутствуют."
+
 msgid "Start the selected scenario."
 msgstr "Начать выбранный сценарий."
 
@@ -5579,15 +5593,6 @@ msgstr ""
 "Вы изменили сложность кампании. Рейтинг за прохождение кампании будет "
 "рассчитываться исключительно на основе минимального уровня сложности "
 "завершённых сценариев данной кампании. Вы хотите продолжить?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Вы действительно хотите начать этот сценарий сначала?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Сбой загрузки сценария кампании"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Пожалуйста, убедитесь, что файлы кампании верны и присутствуют."
 
 msgid "Days spent"
 msgstr "Затрачено дней"
@@ -5974,6 +5979,10 @@ msgstr "сохранить игру"
 
 msgid "hotkey|quick save"
 msgstr "быстрое сохранение"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "обычная игра"
 
 msgid "hotkey|next hero"
 msgstr "следующий герой"

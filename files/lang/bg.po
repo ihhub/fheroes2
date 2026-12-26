@@ -2863,9 +2863,10 @@ msgstr "Общо: "
 msgid "Need: "
 msgstr "Още: "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Рестарт"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Имаше проблем по време на запазването."
@@ -2881,6 +2882,10 @@ msgstr "Зареди Игра"
 
 msgid "Load a previously saved game."
 msgstr "Зареди запазена игра."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Рестарт"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2905,6 +2910,9 @@ msgstr "Напускане"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Напусни Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Сигурен ли си, че искаш да рестартираш този сценарий?"
 
 msgid "Change the language of the game."
 msgstr "Промяна на езика на играта."
@@ -5749,6 +5757,12 @@ msgstr ""
 "Рейтинг:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Неуспешно зареждане на сценария на кампанията"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Моля, увери се, че файловете на кампанията са правилни и налични."
+
 msgid "Start the selected scenario."
 msgstr "Стартирай избрания сценарий."
 
@@ -5780,15 +5794,6 @@ msgstr ""
 "Промени кампанията на по-ниска трудност. Няма да можеш да върнете това след "
 "тази точка. Високият резултат ще бъде изчислен въз основа единствено на "
 "новата трудност. Искаш ли да продължиш?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Сигурен ли си, че искаш да рестартираш този сценарий?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Неуспешно зареждане на сценария на кампанията"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Моля, увери се, че файловете на кампанията са правилни и налични."
 
 msgid "Days spent"
 msgstr "Прекарани дни"
@@ -6183,6 +6188,10 @@ msgstr "запази играта"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "напусни"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "стандартна игра"
 
 msgid "hotkey|next hero"
 msgstr "следващия герой"

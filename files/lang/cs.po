@@ -2780,8 +2780,10 @@ msgstr "Celkem: "
 msgid "Need: "
 msgstr "Potřeba: "
 
-msgid "Restart Game"
-msgstr "Restartovat hru"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Během ukládání se vyskytla chyba."
@@ -2797,6 +2799,9 @@ msgstr "Načíst hru"
 
 msgid "Load a previously saved game."
 msgstr "Načíst dříve uloženou hru."
+
+msgid "Restart Game"
+msgstr "Restartovat hru"
 
 msgid "Restart the scenario."
 msgstr "Restartovat aktuální scénář."
@@ -2818,6 +2823,9 @@ msgstr "Ukončit"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Ukončit Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Opravdu si přeješ restartovat tento scénář?"
 
 msgid "Change the language of the game."
 msgstr "Změnit jazyk hry."
@@ -5473,6 +5481,12 @@ msgstr ""
 "Hodnocení:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Nepodařilo se načíst hru kampaně"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Prosím ujisti se, že jsou soubory v pořádku a k dispozici."
+
 msgid "Start the selected scenario."
 msgstr "Spustit vybraný scénář."
 
@@ -5505,15 +5519,6 @@ msgstr ""
 "Změnil jsi obtížnost kampaně. Konečné skóre bude vypočítáno pouze podle "
 "nejnižší obtížnosti, na kterou byl dokončen některý ze scénářů kampaně. "
 "Chceš pokračovat?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Opravdu si přeješ restartovat tento scénář?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Nepodařilo se načíst hru kampaně"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Prosím ujisti se, že jsou soubory v pořádku a k dispozici."
 
 msgid "Days spent"
 msgstr "Uběhlo dní"
@@ -5896,6 +5901,10 @@ msgstr "Uložit hru"
 
 msgid "hotkey|quick save"
 msgstr "rychlé uložení"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Standadní hra"
 
 msgid "hotkey|next hero"
 msgstr "Následující hrdina"

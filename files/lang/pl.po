@@ -2818,8 +2818,10 @@ msgstr "Masz: "
 msgid "Need: "
 msgstr "Potrzeba: "
 
-msgid "Restart Game"
-msgstr "Restart"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Wystąpił problem w czasie zapisu gry."
@@ -2835,6 +2837,9 @@ msgstr "Wczytaj grę"
 
 msgid "Load a previously saved game."
 msgstr "Wczytaj uprzednio zapisaną grę."
+
+msgid "Restart Game"
+msgstr "Restart"
 
 msgid "Restart the scenario."
 msgstr "Zrestartuj obecny scenariusz"
@@ -2856,6 +2861,9 @@ msgstr "Wyjście"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Zakończenie gry Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Czy na pewno chcesz rozpocząć od nowa obecny scenariusz?"
 
 msgid "Change the language of the game."
 msgstr "Zmień język gry."
@@ -5533,6 +5541,12 @@ msgstr ""
 "Ranking:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Problem z uruchomieniem scenariusza kampanii"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Upewnij się, że pliki kampanii są poprawne."
+
 msgid "Start the selected scenario."
 msgstr "Rozpocznij wybrany scenariusz."
 
@@ -5565,15 +5579,6 @@ msgstr ""
 "Trudność kampanii została zmieniona. Ostateczny wynik zostanie obliczony "
 "jedynie na podstawie najniższego poziomu trudności ukończonego scenariusza. "
 "Czy chcesz kontynuować?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Czy na pewno chcesz rozpocząć od nowa obecny scenariusz?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Problem z uruchomieniem scenariusza kampanii"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Upewnij się, że pliki kampanii są poprawne."
 
 msgid "Days spent"
 msgstr "Ilość dni"
@@ -5958,6 +5963,10 @@ msgstr "zapisz grę"
 
 msgid "hotkey|quick save"
 msgstr "szybki zapis"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "gra standardowa"
 
 msgid "hotkey|next hero"
 msgstr "pokaż następnego bohatera"

@@ -2856,9 +2856,10 @@ msgstr "Tổng: "
 msgid "Need: "
 msgstr "Cần: "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Chơi lại"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Đã xảy ra sự cố trong quá trình lưu."
@@ -2874,6 +2875,10 @@ msgstr "Tải Trò chơi"
 
 msgid "Load a previously saved game."
 msgstr "Tải một trò chơi đã lưu trước đó."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Chơi lại"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2898,6 +2903,9 @@ msgstr "Thoát"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Thoát khỏi Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Ngươi có chắc muốn chơi lại kịch bản?"
 
 msgid "Change the language of the game."
 msgstr "Thay đổi ngôn ngữ của trò chơi."
@@ -5715,6 +5723,12 @@ msgstr ""
 "Bậc:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Kịch bản Chiến dịch tải thất bại"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Hãy đảm bảo tệp chiến dịch là đúng và hiện hữu."
+
 msgid "Start the selected scenario."
 msgstr "Bắt đầu kịch bản đã chọn."
 
@@ -5746,15 +5760,6 @@ msgstr ""
 "Ngươi đã thay đổi độ khó thấp hơn cho chiến dịch. Ngươi sẽ không thể hoàn "
 "nguyên điều này sau thời điểm này. Điểm cao sẽ được tính chỉ dựa trên độ khó "
 "mới. Ngươi có muốn tiếp tục?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Ngươi có chắc muốn chơi lại kịch bản?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Kịch bản Chiến dịch tải thất bại"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Hãy đảm bảo tệp chiến dịch là đúng và hiện hữu."
 
 msgid "Days spent"
 msgstr "Ngày đã qua"
@@ -6149,6 +6154,10 @@ msgstr "lưu trò chơi"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "thoát"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "trò chơi tiêu chuẩn"
 
 msgid "hotkey|next hero"
 msgstr "tướng tiếp theo"
