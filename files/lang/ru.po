@@ -4894,7 +4894,7 @@ msgstr ""
 "Радиус %{radius}"
 
 msgid "Random hero"
-msgstr "Случайный гегой"
+msgstr "Случайный герой"
 
 msgid "Animation"
 msgstr "Анимация"
