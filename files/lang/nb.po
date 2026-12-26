@@ -2920,9 +2920,10 @@ msgstr "Totalt: "
 msgid "Need: "
 msgstr "Trenger: "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Start på nytt"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Det oppstod et problem under lagringen."
@@ -2938,6 +2939,10 @@ msgstr "Last inn et parti"
 
 msgid "Load a previously saved game."
 msgstr "Last inn et tidligere lagret parti."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Start på nytt"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2962,6 +2967,9 @@ msgstr "Avslutt"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Forlat Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Er du sikker på at du vil begynne dette kartet på nytt?"
 
 msgid "Change the language of the game."
 msgstr "Endre språket til spillet."
@@ -5794,6 +5802,12 @@ msgstr ""
 "Grad:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Lasting av felttogskart mislyktes"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Vennligst forsikre deg om at kampanjefilene er riktige og til stede."
+
 msgid "Start the selected scenario."
 msgstr "Begynn det kartet du har valgt."
 
@@ -5825,15 +5839,6 @@ msgstr ""
 "Du har endret til en lavere vanskelighetsgrad for felttoget. Du vil ikke "
 "kunne omgjøre dette. Din endelige poengsum vil bli beregnet kun ut ifra den "
 "nye vanskelighetsgraden. Ønsker du å gå videre med valget?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Er du sikker på at du vil begynne dette kartet på nytt?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Lasting av felttogskart mislyktes"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Vennligst forsikre deg om at kampanjefilene er riktige og til stede."
 
 msgid "Days spent"
 msgstr "Dager brukt"
@@ -6232,6 +6237,10 @@ msgstr "Lagre parti"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "Avslutt"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Enkelt parti"
 
 msgid "hotkey|next hero"
 msgstr "Neste helt"

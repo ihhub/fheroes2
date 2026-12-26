@@ -2841,8 +2841,10 @@ msgstr "Total: "
 msgid "Need: "
 msgstr "Necesita: "
 
-msgid "Restart Game"
-msgstr "Reiniciar el juego"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Hubo un problema durante el guardado."
@@ -2858,6 +2860,9 @@ msgstr "Cargar partida"
 
 msgid "Load a previously saved game."
 msgstr "Cargar una partida previamente guardada."
+
+msgid "Restart Game"
+msgstr "Reiniciar el juego"
 
 msgid "Restart the scenario."
 msgstr "Reiniciar el escenario"
@@ -2879,6 +2884,9 @@ msgstr "Salir"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Salir de Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "¿Estás seguro de que quieres reiniciar este escenario?"
 
 msgid "Change the language of the game."
 msgstr "Cambia el idioma del juego."
@@ -5587,6 +5595,14 @@ msgstr ""
 "Clasificación:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Error al cargar el escenario de la campaña"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+"Por favor, asegúrate de que los archivos de la campaña sean correctos y "
+"estén presentes."
+
 msgid "Start the selected scenario."
 msgstr "Iniciar el escenario seleccionado."
 
@@ -5620,17 +5636,6 @@ msgstr ""
 "Has cambiado la dificultad de la campaña. La puntuación final se calculará "
 "únicamente en base a la dificultad más baja con la que se haya completado un "
 "escenario durante la campaña. ¿Deseas continuar?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "¿Estás seguro de que quieres reiniciar este escenario?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Error al cargar el escenario de la campaña"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr ""
-"Por favor, asegúrate de que los archivos de la campaña sean correctos y "
-"estén presentes."
 
 msgid "Days spent"
 msgstr "Días transcurridos"
@@ -6013,6 +6018,10 @@ msgstr "Guardar partida"
 
 msgid "hotkey|quick save"
 msgstr "Guardado rápido"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Partida estándar"
 
 msgid "hotkey|next hero"
 msgstr "Siguiente héroe"

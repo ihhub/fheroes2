@@ -2851,9 +2851,10 @@ msgstr "Total : "
 msgid "Need: "
 msgstr "Besoin : "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Recommencer"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Il y a eu un problème lors de la sauvegarde."
@@ -2869,6 +2870,10 @@ msgstr "Charger une partie"
 
 msgid "Load a previously saved game."
 msgstr "Charger une partie sauvegardée."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Recommencer"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2893,6 +2898,9 @@ msgstr "Quitter"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Quittez Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Voulez-vous vraiment recommencer ce scénario ?"
 
 msgid "Change the language of the game."
 msgstr "Changer la langue du jeu."
@@ -5700,6 +5708,12 @@ msgstr ""
 "Rang :\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Échec du chargement du scénario de campagne"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Assurez-vous que les fichiers de campagne sont corrects et présents."
+
 msgid "Start the selected scenario."
 msgstr "Démarrer le scénario sélectionné."
 
@@ -5730,15 +5744,6 @@ msgstr ""
 "Vous avez diminué la difficulté de la campagne. Vous ne pourrez plus annuler "
 "ce changement après validation. Le score final sera calculé en se basant "
 "seulement sur le nouveau niveau de difficulté. Voulez-vous confirmer ?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Voulez-vous vraiment recommencer ce scénario ?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Échec du chargement du scénario de campagne"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Assurez-vous que les fichiers de campagne sont corrects et présents."
 
 msgid "Days spent"
 msgstr "Jours passés"
@@ -6130,6 +6135,10 @@ msgstr "Sauvegarder la partie"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "Combat rapide"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Partie standard"
 
 msgid "hotkey|next hero"
 msgstr "Héros suivant"
