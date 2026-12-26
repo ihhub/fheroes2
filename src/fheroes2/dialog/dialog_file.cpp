@@ -117,7 +117,7 @@ namespace
 
         const fheroes2::ButtonBase & newGameButton = optionButtons.button( 0 );
         const fheroes2::ButtonBase & loadGameButton = optionButtons.button( 1 );
-        fheroes2::ButtonBase & restartGameButton = optionButtons.button( 2 );
+        const fheroes2::ButtonBase & restartGameButton = optionButtons.button( 2 );
         const fheroes2::ButtonBase & saveGameButton = optionButtons.button( 3 );
         const fheroes2::ButtonBase & quickSaveButton = optionButtons.button( 4 );
         const fheroes2::ButtonBase & quitButton = optionButtons.button( 5 );
