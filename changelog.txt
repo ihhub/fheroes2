@@ -8,7 +8,7 @@ version 1.1.19 (26 December 2026)
 - add the Abyss object
 - add support for extended quick info popup window for the Adventure Map objects
 - fix the non-black background in some videos
-- apply 9-tile rule only for the original map while placing an Ultimate Artifact
+- apply the 9-tile rule only to original maps when placing an Ultimate Artifact
 - update the Spanish translation
 - add monsters into Adventure Map events
 - allow to switch brush types for Terrain and Erase modes using the mouse wheel
