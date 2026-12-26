@@ -878,19 +878,22 @@ void Kingdom::openOverviewDialog()
         }
 
         // switch view: heroes/castle
-        if ( Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION ) && le.MouseClickLeft( buttonHeroes.area() ) ) {
-            listStats = &listHeroes;
-            ResetModes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
-            redraw = true;
+        if ( Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION ) ) {
+            if ( le.MouseClickLeft( buttonHeroes.area() ) ) {
+                listStats = &listHeroes;
+                ResetModes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
+                redraw = true;
+            }
         }
-        else if ( !Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION ) && le.MouseClickLeft( buttonCastle.area() ) ) {
+        else if ( le.MouseClickLeft( buttonCastle.area() ) ) {
             listStats = &listCastles;
             SetModes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
             redraw = true;
         }
 
-        buttonHeroes.drawOnState( !Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION ) || le.isMouseLeftButtonPressedAndHeldInArea( buttonHeroes.area() ) );
-        buttonCastle.drawOnState( Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION ) || le.isMouseLeftButtonPressedAndHeldInArea( buttonCastle.area() ) );
+        const bool isCastleSelection = Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
+        buttonHeroes.drawOnState( !isCastleSelection || le.isMouseLeftButtonPressedAndHeldInArea( buttonHeroes.area() ) );
+        buttonCastle.drawOnState( isCastleSelection || le.isMouseLeftButtonPressedAndHeldInArea( buttonCastle.area() ) );
 
         redraw |= listStats->QueueEventProcessing();
 
