@@ -1,5 +1,5 @@
 version 1.1.19 (26 December 2026)
-- fall back to plural form of English if translation isn't available
+- fall back to the English plural form if a translation is unavailable
 - fix an assertion inside the Virtual Keyboard while using Up and Down keys
 - add Snowy variants of Witch Doctor's Hut and Mercenary Camp
 - shorten too long German translation for "EVENTS" in the Editor
