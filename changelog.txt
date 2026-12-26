@@ -1,3 +1,27 @@
+version 1.1.19 (26 December 2026)
+- allow to restart scenarios from the File Options dialog
+- update the Czech translation
+- fall back to the English plural form if a translation is unavailable
+- fix an assertion inside the Virtual Keyboard while using Up and Down keys
+- add Snowy variants of Witch Doctor's Hut and Mercenary Camp
+- update the German translation
+- update the Romanian translation
+- add the Scroll of the Depths artifact
+- add the Abyss object
+- add support for an extended quick info popup window for the Adventure Map objects
+- fix the non-black background in some videos
+- apply the 9-tile rule only to original maps when placing an Ultimate Artifact
+- update the Spanish translation
+- allow monsters in Adventure Map events
+- allow to switch brush types for Terrain and Erase modes using the mouse wheel
+- improve the Summon Boat spell description
+- wake up a sleeping hero when casting a spell that requires movement points
+- update the Russian translation
+- update the Belarusian translation
+- update the Hungarian translation
+- add proper icons for sleeping heroes
+- generate all buttons in the Main Menu and the Editor for the Czech language
+
 version 1.1.18 (08 November 2026)
 - add "Eternal Winter" map to the fheroes2 bundle
 - add a dedicated hotkey for item deletion

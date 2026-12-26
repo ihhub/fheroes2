@@ -37,6 +37,36 @@
     <control>touch</control>
   </recommends>
   <releases>
+    <release date="2026-12-26" version="v1.1.19">
+      <url>https://github.com/ihhub/fheroes2/releases/tag/1.1.19</url>
+      <description>
+        <p>Changes in v1.1.19 (26 December 2026):</p>
+        <ul>
+          <li>allow to restart scenarios from the File Options dialog</li>
+          <li>update the Czech translation</li>
+          <li>fall back to the English plural form if a translation is unavailable</li>
+          <li>fix an assertion inside the Virtual Keyboard while using Up and Down keys</li>
+          <li>add Snowy variants of Witch Doctor's Hut and Mercenary Camp</li>
+          <li>update the German translation</li>
+          <li>update the Romanian translation</li>
+          <li>add the Scroll of the Depths artifact</li>
+          <li>add the Abyss object</li>
+          <li>add support for an extended quick info popup window for the Adventure Map objects</li>
+          <li>fix the non-black background in some videos</li>
+          <li>apply the 9-tile rule only to original maps when placing an Ultimate Artifact</li>
+          <li>update the Spanish translation</li>
+          <li>allow monsters in Adventure Map events</li>
+          <li>allow to switch brush types for Terrain and Erase modes using the mouse wheel</li>
+          <li>improve the Summon Boat spell description</li>
+          <li>wake up a sleeping hero when casting a spell that requires movement points</li>
+          <li>update the Russian translation</li>
+          <li>update the Belarusian translation</li>
+          <li>update the Hungarian translation</li>
+          <li>add proper icons for sleeping heroes</li>
+          <li>generate all buttons in the Main Menu and the Editor for the Czech language</li>
+        </ul>
+      </description>
+    </release>
     <release date="2026-11-08" version="v1.1.18">
       <url>https://github.com/ihhub/fheroes2/releases/tag/1.1.18</url>
       <description>
