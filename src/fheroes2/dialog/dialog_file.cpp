@@ -61,7 +61,7 @@ namespace
 {
     void showCorruptedMapMessage( const Maps::FileInfo & mapInfo )
     {
-        std::string description = _( "The map '%{map-name}' with a filename '%{file-name}' is corrupted or doesn't exist." );
+        std::string description = _( "The map '%{map-name}' with the filename '%{file-name}' is corrupted or does not exist." );
         StringReplace( description, "%{map-name}", mapInfo.name );
         StringReplace( description, "%{file-name}", mapInfo.filename );
 
