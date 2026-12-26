@@ -36,6 +36,7 @@
 #include "audio_manager.h"
 #include "castle.h"
 #include "dialog.h"
+#include "dialog_file.h"
 #include "dialog_system_options.h"
 #include "direction.h"
 #include "game.h"
