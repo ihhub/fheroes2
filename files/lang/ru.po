@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: fheroes2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-10 08:09+0000\n"
-"PO-Revision-Date: 2026-11-04 16:05+0300\n"
+"PO-Revision-Date: 2026-12-26 16:13+0300\n"
 "Last-Translator: fheroes2 team <fhomm2@gmail.com>\n"
 "Language-Team: <ru@li.org> <>\n"
 "Language: ru\n"
@@ -2823,6 +2823,8 @@ msgid ""
 "The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
 "not exist."
 msgstr ""
+"Карта '%{map-name}', загружаемая из файла '%{file-name}', повреждена или "
+"отсутствует."
 
 msgid "There was an issue during saving."
 msgstr "Возникла проблема при сохранении."
@@ -3886,7 +3888,6 @@ msgstr "Характер:"
 msgid "Best Monster:"
 msgstr "Лучший отряд:"
 
-#, fuzzy
 msgid "Select monster:"
 msgstr "Выберите существо:"
 
@@ -4103,13 +4104,11 @@ msgstr "Удалить вторичный навык"
 msgid "Delete the Secondary Skill from the event."
 msgstr "Удалить вторичный навык из события."
 
-#, fuzzy
 msgid "Delete Monsters"
-msgstr "Выберите существ:"
+msgstr "Удалить существ"
 
-#, fuzzy
 msgid "Delete the monsters from the event."
-msgstr "Удалить вторичный навык из события."
+msgstr "Удалить существ из события."
 
 msgid "No resources will be part of this event."
 msgstr "Данное событие не выдаёт никаких ресурсов."
@@ -4128,9 +4127,8 @@ msgstr ""
 "не установлен, событие будет происходить каждый раз, когда один из указанных "
 "игроков пересечёт клетку события."
 
-#, fuzzy
 msgid "No monster will be given by the event."
-msgstr "Данное событие не выдаёт никакой артефакт."
+msgstr "Данное событие не выдаёт никаких существ."
 
 msgid "Click to make selection."
 msgstr "Нажмите, чтобы открыть диалог выбора."
@@ -4274,9 +4272,8 @@ msgstr "Этот артефакт"
 msgid "The total number of obelisks is %{count}."
 msgstr "Общее количество обелисков на карте: %{count}."
 
-#, fuzzy
 msgid "Set Abyss Radius:"
-msgstr "Введите радиус патрулирования в клетках:"
+msgstr "Введите радиус выхода из Бездны:"
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "На карте нет игроков, поэтому никто не может владеть этим объектом."
@@ -4899,17 +4896,15 @@ msgstr ""
 msgid "editor|%{count} %{resource}"
 msgstr "%{resource}: %{count}"
 
-#, fuzzy
 msgid ""
 "editor|%{object}\n"
 "Radius %{radius}"
 msgstr ""
 "%{object}\n"
-"(%{color} игрок)"
+"Радиус %{radius}"
 
-#, fuzzy
 msgid "Random hero"
-msgstr "Случайный город"
+msgstr "Случайный герой"
 
 msgid "Animation"
 msgstr "Анимация"
@@ -5980,9 +5975,8 @@ msgstr "сохранить игру"
 msgid "hotkey|quick save"
 msgstr "быстрое сохранение"
 
-#, fuzzy
 msgid "hotkey|restart game"
-msgstr "обычная игра"
+msgstr "начать игру сначала"
 
 msgid "hotkey|next hero"
 msgstr "следующий герой"
@@ -8339,6 +8333,8 @@ msgstr ""
 msgid ""
 "The monsters cannot join your full army. Insulted by this, they run away."
 msgstr ""
+"Существа не могут присоединиться к Вашей полностью укомплектованной армии. "
+"Оскорблённые этим, они убегают."
 
 msgid ""
 "You come upon an obelisk made from a type of stone you have never seen "
@@ -8714,6 +8710,9 @@ msgid ""
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
+"Перед Вами разверзается Бездна, её тёмные воды устремляются в неведомые "
+"глубины. Вы не видите, что таится внизу.\n"
+"Осмелитесь ли Вы разведать, что скрывается там, в глубине?"
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
@@ -8721,22 +8720,33 @@ msgid ""
 "resurfaces.\n"
 "Will you rescue the creatures or grab the artifact?"
 msgstr ""
+"С палубы корабля Вы замечаете, как мимо Вас в разных направлениях проплывают "
+"%{monsters} и %{artifact}, заточённые в пузырях. Вы успеете добраться лишь "
+"до чего-то одного, прежде чем корабль поднимется на поверхность.\n"
+"Что Вы выберете: спасти существ или забрать артефакт?"
 
 msgid ""
 "Grateful for being saved, the creatures wish to join your army. You may "
 "accept their offer or release them from any sense of obligation, earning "
 "experience for your kindness."
 msgstr ""
+"Благодарные за спасение, существа хотят присоединиться к Вашей армии. Вы "
+"можете принять их предложение или освободить их от любых обязательств, "
+"получив опыт за свою доброту."
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
 msgstr ""
+"С палубы корабля Вы замечаете, как мимо Вас проплывают %{monsters}, "
+"заточённые в пузырях. В самый последний момент Вам удаётся спасти существ."
 
 msgid ""
 "You may make the creatures join your army as repayment for saving them, or "
 "grant them freedom in exchange for experience."
 msgstr ""
+"Вы можете заставить существ присоединиться к Вашей армии в благодарность за "
+"спасение или даровать им свободу в обмен на опыт."
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
@@ -8745,9 +8755,14 @@ msgid ""
 "Will you rescue the creatures and be rewarded with %{value} experience or "
 "grab the artifact?"
 msgstr ""
+"С палубы корабля Вы замечаете, как мимо Вас в разных направлениях проплывают "
+"%{monsters} и %{artifact}, заточённые в пузырях. Вы успеете добраться лишь "
+"до чего-то одного, прежде чем корабль поднимется на поверхность.\n"
+"Что Вы выберете: спасти существ и получить в награду %{value} опыта или "
+"забрать артефакт?"
 
 msgid "For this noble act you gain %{value} experience."
-msgstr ""
+msgstr "За этот благородный поступок Вы получаете %{value} опыта."
 
 msgid "No spell book is present."
 msgstr "Книга заклинаний отсутствует."
@@ -8898,15 +8913,17 @@ msgstr "Введите величину очков магии:"
 msgid "View Spell Points Info"
 msgstr "Очки магии"
 
-#, fuzzy
 msgid "Sleep Mode"
-msgstr "Реки"
+msgstr "Режим сна"
 
 msgid ""
 "The Hero is currently in sleep mode. When a Hero is in sleep mode, the "
 "player will not be reminded of any remaining movement points for this Hero "
 "when ending their turn."
 msgstr ""
+"Герой сейчас находится в режиме сна. Пока герой в режиме сна, игрок не будет "
+"получать напоминаний об оставшихся очках движения данного героя при "
+"завершении хода."
 
 msgid "Set patrol radius in tiles:"
 msgstr "Введите радиус патрулирования в клетках:"
@@ -10240,7 +10257,6 @@ msgstr "Чёрный кот"
 msgid "Barrel"
 msgstr "Бочка"
 
-#, fuzzy
 msgid "Abyss"
 msgstr "Бездна"
 
@@ -12303,21 +12319,23 @@ msgstr ""
 "потерянной смертными."
 
 msgid "Scroll of the Depths"
-msgstr ""
+msgstr "Свиток Глубин"
 
-#, fuzzy
 msgid ""
 "The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
 "with no casting cost."
 msgstr ""
-"%{name} позволяет герою произносить заклинание %{spell}, если он имеет "
-"Волшебную Книгу."
+"%{name} позволяет герою произносить заклинание %{spell} %{count} раз(а) без "
+"траты очков заклинаний, если он имеет Волшебную Книгу."
 
 msgid ""
 "You meet an old sea captain who lost his ship to the abyss. Upon hearing "
 "your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
 "drifts out from its seaweed parchment."
 msgstr ""
+"Вы встречаете старого морского капитана, чей корабль поглотила бездна. "
+"Услышав Ваш рассказ, он протягивает Вам свиток в лазурном футляре. От "
+"пергамента из морских водорослей веет солёной влагой и исходят клубы пара."
 
 msgid "spellBonus|selected by user"
 msgstr ", выбранное пользователем"
@@ -12770,7 +12788,6 @@ msgstr "Позволяет получить подробную информац�
 msgid "Summon Boat"
 msgstr "Призвать корабль"
 
-#, fuzzy
 msgid ""
 "Summons the nearest unoccupied boat that is either friendly or neutral to an "
 "adjacent shore location. A friendly boat is one which you just built or were "
@@ -12895,7 +12912,7 @@ msgstr ""
 "половину урона от прямой атаки."
 
 msgid "spellCast|%{count} use(s)"
-msgstr ""
+msgstr "%{count} раз(а)"
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "У Вас нет Волшебной Книги, поэтому Вы не можете применять заклинания."
@@ -13007,6 +13024,3 @@ msgstr "Он сказал ей: Бе бе бе... а потом она сказ�
 
 msgid "An unknown force is being resurrected..."
 msgstr "Возрождается неведомая сила..."
-
-#~ msgid "Conditions:"
-#~ msgstr "Условия:"
