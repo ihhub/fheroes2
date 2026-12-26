@@ -106,12 +106,12 @@ public:
     virtual bool isCaptain() const;
     virtual bool isHeroes() const;
 
-    int GetAttackModificator( std::string * = nullptr ) const;
-    int GetDefenseModificator( std::string * = nullptr ) const;
-    int GetPowerModificator( std::string * = nullptr ) const;
-    int GetKnowledgeModificator( std::string * = nullptr ) const;
-    int GetMoraleModificator( std::string * = nullptr ) const;
-    int GetLuckModificator( std::string * = nullptr ) const;
+    int GetAttackModifier( std::string * = nullptr ) const;
+    int GetDefenseModifier( std::string * = nullptr ) const;
+    int GetPowerModifier( std::string * = nullptr ) const;
+    int GetKnowledgeModifier( std::string * = nullptr ) const;
+    int GetMoraleModifier( std::string * = nullptr ) const;
+    int GetLuckModifier( std::string * = nullptr ) const;
     double GetMagicStrategicValue( const double armyStrength ) const;
 
     uint32_t GetSpellPoints() const

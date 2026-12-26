@@ -356,25 +356,25 @@ public:
         knowledge = baseValue;
     }
 
-    // Get hero's Attack skill base value without any modificators.
+    // Get hero's Attack skill base value without any modifiers.
     int getAttackBaseValue() const
     {
         return attack;
     }
 
-    // Get hero's Defense skill base value without any modificators.
+    // Get hero's Defense skill base value without any modifiers.
     int getDefenseBaseValue() const
     {
         return defense;
     }
 
-    // Get hero's Spell Power skill base value without any modificators.
+    // Get hero's Spell Power skill base value without any modifiers.
     int getPowerBaseValue() const
     {
         return power;
     }
 
-    // Get hero's Knowledge skill base value without any modificators.
+    // Get hero's Knowledge skill base value without any modifiers.
     int getKnowledgeBaseValue() const
     {
         return knowledge;

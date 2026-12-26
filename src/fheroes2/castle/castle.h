@@ -293,25 +293,25 @@ public:
 
     CastleDialogReturnValue OpenDialog( const bool openConstructionWindow, const bool openMageGuildWindow, const bool fade, const bool renderBackgroundDialog );
 
-    int GetAttackModificator( const std::string * /* unused */ ) const
+    int GetAttackModifier( const std::string * /* unused */ ) const
     {
         return 0;
     }
 
-    int GetDefenseModificator( const std::string * /* unused */ ) const
+    int GetDefenseModifier( const std::string * /* unused */ ) const
     {
         return 0;
     }
 
-    int GetPowerModificator( std::string * strs ) const;
+    int GetPowerModifier( std::string * strs ) const;
 
-    int GetKnowledgeModificator( const std::string * /* unused */ ) const
+    int GetKnowledgeModifier( const std::string * /* unused */ ) const
     {
         return 0;
     }
 
-    int GetMoraleModificator( std::string * strs ) const;
-    int GetLuckModificator( std::string * strs ) const;
+    int GetMoraleModifier( std::string * strs ) const;
+    int GetLuckModifier( std::string * strs ) const;
 
     bool AllowBuyBuilding( const uint32_t buildingType ) const
     {
