@@ -4248,7 +4248,7 @@ msgstr ""
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
-msgid "Set Maelstrom Radius:"
+msgid "Set Abyss Radius:"
 msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
@@ -8715,7 +8715,7 @@ msgstr ""
 "кідаецца наўцёкі. Хоць ратнікі і рагочуць з вас, смех падымае ім баявых дух."
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -10256,8 +10256,9 @@ msgstr "Чорны кот"
 msgid "Barrel"
 msgstr "Бочка"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "Бездань"
 
 msgid "randomRace|level 1 creatures"
 msgstr "істоты 1-га ўзроўню"

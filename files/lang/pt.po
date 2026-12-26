@@ -4254,7 +4254,7 @@ msgid "The total number of obelisks is %{count}."
 msgstr "O número total de obeliscos é %{count}."
 
 #, fuzzy
-msgid "Set Maelstrom Radius:"
+msgid "Set Abyss Radius:"
 msgstr "Definir raio de patrulha em ladrilhos:"
 
 msgid "There are no players on the map, so no one can own this object."
@@ -8729,7 +8729,7 @@ msgstr ""
 "foge.Pelo menos, o riso de sua desgraça eleva o moral de suas tropas."
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -10270,8 +10270,9 @@ msgstr "Gato Preto"
 msgid "Barrel"
 msgstr "Barril"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "O Abismo"
 
 msgid "randomRace|level 1 creatures"
 msgstr "criaturas de nível 1"

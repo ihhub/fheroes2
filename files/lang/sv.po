@@ -4232,7 +4232,7 @@ msgid "The total number of obelisks is %{count}."
 msgstr "Det totala antalet obelisker är %{count}."
 
 #, fuzzy
-msgid "Set Maelstrom Radius:"
+msgid "Set Abyss Radius:"
 msgstr "Ange patrullradie i antal rutor:"
 
 msgid "There are no players on the map, so no one can own this object."
@@ -8659,7 +8659,7 @@ msgstr ""
 "åt ditt missöde som höjer deras humör."
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -10183,8 +10183,9 @@ msgstr "Svart Katt"
 msgid "Barrel"
 msgstr "Tunna"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "Avgrunden"
 
 msgid "randomRace|level 1 creatures"
 msgstr "nivå 1 varelser"
