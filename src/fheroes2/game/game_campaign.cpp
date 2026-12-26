@@ -1323,8 +1323,8 @@ fheroes2::GameMode Game::startCampaignScenario( const int32_t difficulty, const 
         return bonusChoices[*scenarioBonusId];
     }();
 
-    // Scenario bonus related to the starting faction has to be set before calling players.SetStartGame(). If the scenario bonus includes the starting army, then
-    // only the starting faction should still be set.
+    // Scenario bonus related to the starting race has to be set before calling players.SetStartGame(). If the scenario bonus includes the starting army, then
+    // only the starting race should still be set.
     if ( scenarioBonus._type == Campaign::ScenarioBonusData::STARTING_RACE || scenarioBonus._type == Campaign::ScenarioBonusData::STARTING_RACE_AND_ARMY ) {
         SetScenarioBonus( currentScenarioInfoId, { Campaign::ScenarioBonusData::STARTING_RACE, scenarioBonus._subType, scenarioBonus._amount } );
     }
