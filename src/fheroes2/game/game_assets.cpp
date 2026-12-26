@@ -5348,6 +5348,30 @@ namespace
 
             break;
         }
+        case ICN::OBJNSNOW: {
+            if ( _icnVsSprite[id].size() == 211 ) {
+                _icnVsSprite[id].resize( 219 );
+
+                _icnVsSprite[id][211] = Assets::getImage( ICN::OBJNMULT, 66 );
+                _icnVsSprite[id][212] = Assets::getImage( ICN::OBJNMULT, 67 );
+                _icnVsSprite[id][213] = Assets::getImage( ICN::OBJNMULT, 68 );
+                _icnVsSprite[id][214] = Assets::getImage( ICN::OBJNMULT, 69 );
+
+                fheroes2::Sprite temp;
+
+                fheroes2::h2d::readImage( "witch_doctor_hut_snow_top_part.image", temp );
+                Blit( temp, _icnVsSprite[id][211] );
+
+                fheroes2::h2d::readImage( "witch_doctor_hut_snow_bottom_part.image", temp );
+                Blit( temp, _icnVsSprite[id][214] );
+
+                fheroes2::h2d::readImage( "mercenary_camp_snow_-2.image", _icnVsSprite[id][215] );
+                fheroes2::h2d::readImage( "mercenary_camp_snow_-1.image", _icnVsSprite[id][216] );
+                fheroes2::h2d::readImage( "mercenary_camp_snow_0.image", _icnVsSprite[id][217] );
+                fheroes2::h2d::readImage( "mercenary_camp_snow_+1.image", _icnVsSprite[id][218] );
+            }
+            break;
+        }
         case ICN::OBJNMUL2: {
             auto & images = _icnVsSprite[id];
             if ( images.size() == 218 ) {
@@ -5424,25 +5448,25 @@ namespace
             auto & images = _icnVsSprite[id];
             if ( images.size() == 24 ) {
                 // Expand the existing set of Adventure Map objects:
-                // - 1 "Maelstrom" object that has: main (empty) image + 12 animation images divided to 4 horizontal and 2 vertical tiles.
-                // - 2 "Maelstrom" close animation that has: 7 animation images divided to 2 horizontal and 2 vertical tiles.
+                // - 1 "Abyss" object that has: main (empty) image + 12 animation images divided to 4 horizontal and 2 vertical tiles.
+                // - 2 "Abyss" close animation that has: 7 animation images divided to 2 horizontal and 2 vertical tiles.
 
-                constexpr size_t maelstromAnimations = 12;
-                constexpr size_t maelstromCloseAnimations = 7;
-                constexpr size_t maelstromPartsX = 4;
-                constexpr size_t maelstromClosePartsX = 2;
-                constexpr size_t maelstromPartsY = 2;
-                constexpr size_t maelstromAnimationImages = ( maelstromAnimations + 1 ) * maelstromPartsX * maelstromPartsY;
-                constexpr size_t maelstromCloseAnimationImages = maelstromCloseAnimations * maelstromClosePartsX * maelstromPartsY;
+                constexpr size_t abyssAnimations = 12;
+                constexpr size_t abyssCloseAnimations = 7;
+                constexpr size_t abyssPartsX = 4;
+                constexpr size_t abyssClosePartsX = 2;
+                constexpr size_t abyssPartsY = 2;
+                constexpr size_t abyssAnimationImages = ( abyssAnimations + 1 ) * abyssPartsX * abyssPartsY;
+                constexpr size_t abyssCloseAnimationImages = abyssCloseAnimations * abyssClosePartsX * abyssPartsY;
 
-                // Maelstrom.
+                // Abyss.
                 size_t imageNumber = images.size();
                 // Object has only animation images but for compatibility we need to have the main image (+1).
                 // The "close" animation is played by a special function and does not need the main image.
-                images.resize( images.size() + maelstromAnimationImages + maelstromCloseAnimationImages );
+                images.resize( images.size() + abyssAnimationImages + abyssCloseAnimationImages );
 
-                auto loadMaelstromSprites = [&]( std::string const & namePrefix, const size_t animationsCount, const size_t partsCountX, const bool skipMainImage ) {
-                    for ( size_t y = 0; y < maelstromPartsY; ++y ) {
+                auto loadAbyssSprites = [&]( std::string const & namePrefix, const size_t animationsCount, const size_t partsCountX, const bool skipMainImage ) {
+                    for ( size_t y = 0; y < abyssPartsY; ++y ) {
                         for ( size_t x = 0; x < partsCountX; ++x ) {
                             if ( skipMainImage ) {
                                 ++imageNumber;
@@ -5456,8 +5480,8 @@ namespace
                     }
                 };
 
-                loadMaelstromSprites( "maelstrom_animation_", maelstromAnimations, maelstromPartsX, true );
-                loadMaelstromSprites( "maelstrom_close_animation_", maelstromCloseAnimations, maelstromClosePartsX, false );
+                loadAbyssSprites( "maelstrom_animation_", abyssAnimations, abyssPartsX, true );
+                loadAbyssSprites( "maelstrom_close_animation_", abyssCloseAnimations, abyssClosePartsX, false );
             }
 
             break;

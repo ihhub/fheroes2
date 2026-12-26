@@ -2332,7 +2332,7 @@ namespace Maps
         return 0;
     }
 
-    void setMaelstromNonActionTilesVisibility( const int32_t mainActiveTileIndex, const uint32_t objectUid, const bool setVisible )
+    void setAbyssNonActionTilesVisibility( const int32_t mainActiveTileIndex, const uint32_t objectUid, const bool setVisible )
     {
         // Set the non-action tiles invisible by changing icnType to MP2::OBJ_ICN_TYPE_UNKNOWN.
         const MP2::ObjectIcnType initialIcnType = setVisible ? MP2::OBJ_ICN_TYPE_UNKNOWN : MP2::OBJ_ICN_TYPE_OBJNWAT2;
@@ -2366,7 +2366,7 @@ namespace Maps
         }
     }
 
-    void restoreMaelstromActionTiles( const int32_t mainActiveTileIndex, const uint32_t objectUid )
+    void restoreAbyssActionTiles( const int32_t mainActiveTileIndex, const uint32_t objectUid )
     {
         // Update the top row.
         if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
@@ -2384,44 +2384,44 @@ namespace Maps
         }
     }
 
-    void setMaelstromCloseFrame( const int32_t mainActiveTileIndex, const uint32_t objectUid, const uint8_t frameNumber )
+    void setAbyssCloseFrame( const int32_t mainActiveTileIndex, const uint32_t objectUid, const uint8_t frameNumber )
     {
-        constexpr uint8_t maelstromCloseImagesOffest = 128;
-        constexpr uint8_t maelstromCloseAnimationCount = 7;
+        constexpr uint8_t abyssCloseImagesOffset = 128;
+        constexpr uint8_t abyssCloseAnimationCount = 7;
 
-        if ( frameNumber >= maelstromCloseAnimationCount ) {
+        if ( frameNumber >= abyssCloseAnimationCount ) {
             assert( 0 );
             return;
         }
 
-        // The "Maelstrom" object consists of 4 non-action: N - MP2::OBJ_NON_ACTION_MAELSTROM
-        // and 4 action tiles: A and M (the main cation tile) -MP2::OBJ_MAELSTROM.
+        // The "Abyss" object consists of 4 non-action: N - MP2::OBJ_NON_ACTION_ABYSS
+        // and 4 action tiles: A and M (the main cation tile) -MP2::OBJ_ABYSS.
         //   N | A | A | N
         //   N | M | A | N
         // We replace the action tiles with the close animation.
 
-        const uint8_t icnIndex = maelstromCloseImagesOffest + frameNumber;
+        const uint8_t icnIndex = abyssCloseImagesOffset + frameNumber;
 
         // Update the top row.
         if ( isValidDirection( mainActiveTileIndex, Direction::TOP ) ) {
             const int32_t topLeftIndex = mainActiveTileIndex - world.w();
             Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex ), objectUid, icnIndex );
             if ( isValidDirection( topLeftIndex, Direction::RIGHT ) ) {
-                Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount );
+                Tile::updateTileObjectIcnIndex( world.getTile( topLeftIndex + 1 ), objectUid, icnIndex + abyssCloseAnimationCount );
             }
         }
         // Update the bottom row.
-        Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, icnIndex + maelstromCloseAnimationCount * 2 );
+        Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex ), objectUid, icnIndex + abyssCloseAnimationCount * 2 );
         if ( isValidDirection( mainActiveTileIndex, Direction::RIGHT ) ) {
-            Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + maelstromCloseAnimationCount * 3 );
+            Tile::updateTileObjectIcnIndex( world.getTile( mainActiveTileIndex + 1 ), objectUid, icnIndex + abyssCloseAnimationCount * 3 );
         }
     }
 
-    uint32_t placeTemporaryMaelstromActionObject( const int32_t mainActiveTileIndex )
+    uint32_t placeTemporaryAbyssActionObject( const int32_t mainActiveTileIndex )
     {
         const std::vector<ObjectInfo> & group = getObjectsByGroup( ObjectGroup::ADVENTURE_WATER );
 
-        auto iter = std::find_if( group.cbegin(), group.cend(), []( const ObjectInfo & info ) { return info.objectType == MP2::OBJ_MAELSTROM; } );
+        auto iter = std::find_if( group.cbegin(), group.cend(), []( const ObjectInfo & info ) { return info.objectType == MP2::OBJ_ABYSS; } );
         assert( iter != group.cend() );
 
         const fheroes2::Point mainPos = GetPoint( mainActiveTileIndex );
@@ -2429,7 +2429,7 @@ namespace Maps
         const uint32_t uid = getNewObjectUID();
 
         for ( const auto & partInfo : iter->groundLevelParts ) {
-            if ( partInfo.objectType != MP2::OBJ_MAELSTROM ) {
+            if ( partInfo.objectType != MP2::OBJ_ABYSS ) {
                 continue;
             }
 

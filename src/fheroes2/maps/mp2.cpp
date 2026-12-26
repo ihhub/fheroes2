@@ -492,8 +492,8 @@ const char * MP2::StringObject( MapObjectType objectType, const int count )
         return _( "Black Cat" );
     case OBJ_NON_ACTION_BARREL:
         return _( "Barrel" );
-    case OBJ_NON_ACTION_MAELSTROM:
-        return _( "Maelstrom" );
+    case OBJ_NON_ACTION_ABYSS:
+        return _( "Abyss" );
     default:
         // Did you add a new object type? Add the logic above!
         assert( 0 );
@@ -603,6 +603,7 @@ bool MP2::isWaterActionObject( const MapObjectType objectType )
     switch ( objectType ) {
     // These are the types of objects that can be placed on water tiles by the original editor and,
     // therefore, should be accessible to the hero who is on board the boat (yes, artifacts too).
+    case OBJ_ABYSS:
     case OBJ_ARTIFACT:
     case OBJ_BARREL:
     case OBJ_BOTTLE:
@@ -612,7 +613,6 @@ bool MP2::isWaterActionObject( const MapObjectType objectType )
     case OBJ_FLOTSAM:
     // Heroes cannot be placed on water by the original editor, but they can board a boat
     case OBJ_HERO:
-    case OBJ_MAELSTROM:
     case OBJ_MAGELLANS_MAPS:
     case OBJ_MERMAID:
     case OBJ_SEA_CHEST:
@@ -818,6 +818,7 @@ bool MP2::isNeedStayFront( const MapObjectType objectType )
 int32_t MP2::getActionObjectDirection( const MapObjectType objectType )
 {
     switch ( objectType ) {
+    case OBJ_ABYSS:
     case OBJ_ARTIFACT:
     case OBJ_BARREL:
     case OBJ_BARRIER:
@@ -832,7 +833,6 @@ int32_t MP2::getActionObjectDirection( const MapObjectType objectType )
     case OBJ_GENIE_LAMP:
     case OBJ_HERO:
     case OBJ_JAIL:
-    case OBJ_MAELSTROM:
     case OBJ_MONSTER:
     case OBJ_RANDOM_ARTIFACT:
     case OBJ_RANDOM_ARTIFACT_MAJOR:
