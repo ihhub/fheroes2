@@ -878,20 +878,22 @@ void Kingdom::openOverviewDialog()
         }
 
         // switch view: heroes/castle
-        if ( buttonHeroes.isReleased() && le.MouseClickLeft( buttonHeroes.area() ) ) {
-            buttonHeroes.drawOnPress();
-            buttonCastle.drawOnRelease();
-            listStats = &listHeroes;
-            ResetModes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
-            redraw = true;
+        if ( Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION ) ) {
+            if ( le.MouseClickLeft( buttonHeroes.area() ) ) {
+                listStats = &listHeroes;
+                ResetModes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
+                redraw = true;
+            }
         }
-        else if ( buttonCastle.isReleased() && le.MouseClickLeft( buttonCastle.area() ) ) {
-            buttonCastle.drawOnPress();
-            buttonHeroes.drawOnRelease();
+        else if ( le.MouseClickLeft( buttonCastle.area() ) ) {
             listStats = &listCastles;
             SetModes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
             redraw = true;
         }
+
+        const bool isCastleSelection = Modes( KINGDOM_OVERVIEW_CASTLE_SELECTION );
+        buttonHeroes.drawOnState( !isCastleSelection || le.isMouseLeftButtonPressedAndHeldInArea( buttonHeroes.area() ) );
+        buttonCastle.drawOnState( isCastleSelection || le.isMouseLeftButtonPressedAndHeldInArea( buttonCastle.area() ) );
 
         redraw |= listStats->QueueEventProcessing();
 
