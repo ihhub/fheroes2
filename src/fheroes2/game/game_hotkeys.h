@@ -119,6 +119,7 @@ namespace Game
         //
         WORLD_SAVE_GAME,
         WORLD_QUICK_SAVE,
+        WORLD_RESTART_GAME,
         WORLD_NEXT_HERO,
         WORLD_QUICK_SELECT_HERO,
         WORLD_MOVE_HERO_PORTRAIT_UP_MODIFIER,
