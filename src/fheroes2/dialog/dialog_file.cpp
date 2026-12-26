@@ -256,7 +256,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
         players[i]->setHandicapStatus( currentPlayers[i].getHandicapStatus() );
     }
 
-    config.GetPlayers().SetStartGame();
+    players.SetStartGame();
 
     // Make sure to remove Save file loaded flag.
     config.SetGameType( config.GameType() & ( ~Game::TYPE_LOADFILE ) );
