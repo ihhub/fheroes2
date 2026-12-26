@@ -8752,7 +8752,7 @@ msgstr ""
 "забрать артефакт?"
 
 msgid "For this noble act you gain %{value} experience."
-msgstr "За этот благородный поступок вы получаете %{value} опыта."
+msgstr "За этот благородный поступок Вы получаете %{value} опыта."
 
 msgid "No spell book is present."
 msgstr "Книга заклинаний отсутствует."
