@@ -244,7 +244,7 @@ bool Dialog::restartGame( fheroes2::GameMode & mode )
     config.setCurrentMapInfo( *iter );
 
     // It is a known limitation at the moment that if a player had a random race at the start, this won't apply.
-    // This is due to a fact that the random race information is not saved anywhere except a static variable inside game_scenarioinfo.cpp file.
+    // This is due to the fact that the random race information is not saved anywhere except as a static variable inside game_scenarioinfo.cpp file.
     //
     // TODO: add random race information (more specifically race chosen at the start of scenario) into save files.
     assert( players.size() == currentPlayers.size() );
