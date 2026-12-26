@@ -909,16 +909,19 @@ namespace Dialog
         assert( !title.empty() );
 
         fheroes2::Display & display = fheroes2::Display::instance();
-        _window = std::make_unique<fheroes2::StandardWindow>( dialogSize.width, dialogSize.height, true, display );
+
+        fheroes2::Text text( std::move( title ), fheroes2::FontType::normalYellow() );
+        const int32_t titleMaxWidth = dialogSize.width - 2 * titleSidePadding;
+        const int32_t titleHeight = text.height( titleMaxWidth );
+        const int32_t dialogAdjustedHeight = std::min<int32_t>( dialogSize.height + titleHeight - text.height(), display.height() );
+
+        _window = std::make_unique<fheroes2::StandardWindow>( dialogSize.width, dialogAdjustedHeight, true, display );
 
         const fheroes2::Rect & area = _window->activeArea();
 
-        fheroes2::Text text( std::move( title ), fheroes2::FontType::normalYellow() );
-        const int32_t titleMaxWidth = area.width - 2 * titleSidePadding;
-
         text.draw( area.x + titleSidePadding, area.y + titleTopPadding, titleMaxWidth, display );
 
-        int32_t listOffsetY = titleTopPadding + text.height( titleMaxWidth ) + titleToContentOffset;
+        int32_t listOffsetY = titleTopPadding + titleHeight + titleToContentOffset;
 
         // The additional text under the title.
         if ( !description.empty() ) {
