@@ -42,6 +42,7 @@
       <description>
         <p>Changes in v1.1.19 (26 December 2026):</p>
         <ul>
+          <li>fall back to plural form of English if translation isn't available</li>
           <li>fix an assertion inside the Virtual Keyboard while using Up and Down keys</li>
           <li>add Snowy variants of Witch Doctor's Hut and Mercenary Camp</li>
           <li>shorten too long German translation for "EVENTS" in the Editor</li>
