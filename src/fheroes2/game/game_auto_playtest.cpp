@@ -158,7 +158,7 @@ namespace
         text.draw( activeArea.x + ( activeArea.width - text.width() ) / 2, activeArea.y + 10, display );
 
         const fheroes2::Sprite & titleBox = Assets::getImage( isEvilInterface ? ICN::METALLIC_BORDERED_TEXTBOX_EVIL : ICN::METALLIC_BORDERED_TEXTBOX_GOOD, 0 );
-        const fheroes2::Rect titleBoxRoi{ activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 10 + 15, titleBox.width(), titleBox.height() };
+        const fheroes2::Rect titleBoxRoi{ activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 25, titleBox.width(), titleBox.height() };
         const fheroes2::Rect titleTextRoi{ titleBoxRoi.x + 6, titleBoxRoi.y + 5, titleBoxRoi.width - 12, titleBoxRoi.height - 11 };
 
         Copy( titleBox, 0, 0, display, titleBoxRoi );
@@ -407,7 +407,7 @@ namespace fheroes2
         text.draw( activeArea.x + ( activeArea.width - text.width() ) / 2, activeArea.y + 10, display );
 
         const Sprite & titleBox = Assets::getImage( isEvilInterface ? ICN::METALLIC_BORDERED_TEXTBOX_EVIL : ICN::METALLIC_BORDERED_TEXTBOX_GOOD, 0 );
-        const Rect titleBoxRoi( activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 10 + 15, titleBox.width(), titleBox.height() );
+        const Rect titleBoxRoi( activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 25, titleBox.width(), titleBox.height() );
         const Rect titleTextRoi( titleBoxRoi.x + 6, titleBoxRoi.y + 5, titleBoxRoi.width - 12, titleBoxRoi.height - 11 );
 
         Copy( titleBox, 0, 0, display, titleBoxRoi );
