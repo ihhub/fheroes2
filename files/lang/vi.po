@@ -2856,9 +2856,10 @@ msgstr "Tổng: "
 msgid "Need: "
 msgstr "Cần: "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Chơi lại"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Đã xảy ra sự cố trong quá trình lưu."
@@ -2874,6 +2875,10 @@ msgstr "Tải Trò chơi"
 
 msgid "Load a previously saved game."
 msgstr "Tải một trò chơi đã lưu trước đó."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Chơi lại"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2898,6 +2903,9 @@ msgstr "Thoát"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Thoát khỏi Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Ngươi có chắc muốn chơi lại kịch bản?"
 
 msgid "Change the language of the game."
 msgstr "Thay đổi ngôn ngữ của trò chơi."
@@ -4368,6 +4376,9 @@ msgstr "với 1 bảo vật."
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
+msgid "Set Abyss Radius:"
+msgstr ""
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
 
@@ -5049,6 +5060,12 @@ msgid "editor|%{count} %{resource}"
 msgstr "Chọn số lượng %{resource}:"
 
 #, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr "người chơi mầu %{color}"
+
+#, fuzzy
 msgid "Random hero"
 msgstr "Ngẫu nhiên Thị trấn"
 
@@ -5706,6 +5723,12 @@ msgstr ""
 "Bậc:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Kịch bản Chiến dịch tải thất bại"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Hãy đảm bảo tệp chiến dịch là đúng và hiện hữu."
+
 msgid "Start the selected scenario."
 msgstr "Bắt đầu kịch bản đã chọn."
 
@@ -5737,15 +5760,6 @@ msgstr ""
 "Ngươi đã thay đổi độ khó thấp hơn cho chiến dịch. Ngươi sẽ không thể hoàn "
 "nguyên điều này sau thời điểm này. Điểm cao sẽ được tính chỉ dựa trên độ khó "
 "mới. Ngươi có muốn tiếp tục?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Ngươi có chắc muốn chơi lại kịch bản?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Kịch bản Chiến dịch tải thất bại"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Hãy đảm bảo tệp chiến dịch là đúng và hiện hữu."
 
 msgid "Days spent"
 msgstr "Ngày đã qua"
@@ -6140,6 +6154,10 @@ msgstr "lưu trò chơi"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "thoát"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "trò chơi tiêu chuẩn"
 
 msgid "hotkey|next hero"
 msgstr "tướng tiếp theo"
@@ -8910,6 +8928,46 @@ msgid ""
 "misfortune lifts your troops' spirits."
 msgstr ""
 
+msgid ""
+"The Abyss yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Không có cuốn sách thần chú nào hiện diện."
 
@@ -10434,6 +10492,10 @@ msgstr "Ngọc trai Đen"
 #, fuzzy
 msgid "Barrel"
 msgstr "Rào chắn"
+
+#, fuzzy
+msgid "Abyss"
+msgstr "Vực thẳm"
 
 msgid "randomRace|level 1 creatures"
 msgstr ""
@@ -12603,6 +12665,23 @@ msgstr ""
 "phát hiện ra đó là chiếc xẻng bị phù phép của Gravediggers, người phàm tưởng "
 "đã thất lạc từ lâu."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"%{name} này cung cấp cho tướng của ngươi khả năng sử dụng phép thuật %"
+"{spell} nếu cho tướng của ngươi có Sách Phép."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "chọn bởi người dùng"
 
@@ -13174,6 +13253,9 @@ msgid ""
 msgstr ""
 "Biến sinh vật bị ảnh hưởng thành đá. Một sinh vật hóa đá nhận một nửa sát "
 "thương từ đòn tấn công trực tiếp."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Ngươi không có Sách Phép, nên ngươi không thể niệm chú một phép."

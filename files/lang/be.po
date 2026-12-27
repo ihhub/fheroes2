@@ -2824,8 +2824,10 @@ msgstr "Ёсць у вас: "
 msgid "Need: "
 msgstr "Не стае: "
 
-msgid "Restart Game"
-msgstr "Перагуляць нанова"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Пры захаванні гульні ўзнікла праблема."
@@ -2841,6 +2843,9 @@ msgstr "Загрузіць гульню"
 
 msgid "Load a previously saved game."
 msgstr "Загрузіць захаваную гульню."
+
+msgid "Restart Game"
+msgstr "Перагуляць нанова"
 
 msgid "Restart the scenario."
 msgstr "Пачаць сцэнар нанова."
@@ -2862,6 +2867,9 @@ msgstr "Выйсці"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Выйсці з гульні \"Героі мяча і магіі II\"."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Сапраўды хочаце пачаць бягучы сцэнар нанова?"
 
 msgid "Change the language of the game."
 msgstr "Змяніць мову інтэрфейсу гульні."
@@ -4248,6 +4256,9 @@ msgstr ""
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
+msgid "Set Abyss Radius:"
+msgstr ""
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
 
@@ -4836,6 +4847,12 @@ msgid ""
 msgstr ""
 
 msgid "editor|%{count} %{resource}"
+msgstr "%{count} рэсурсу \"%{resource}\""
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
 msgstr "%{count} рэсурсу \"%{resource}\""
 
 #, fuzzy
@@ -5508,6 +5525,12 @@ msgstr ""
 "Ацэнка:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Збой загрузкі сцэнара кампаніі"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+
 msgid "Start the selected scenario."
 msgstr "Пачаць гуляць у выбраны сцэнар."
 
@@ -5536,15 +5559,6 @@ msgid ""
 "You have changed the campaign difficulty. The final high score will be "
 "calculated based solely on the lowest difficulty level for a completed "
 "scenario during the campaign. Do you want to proceed?"
-msgstr ""
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Сапраўды хочаце пачаць бягучы сцэнар нанова?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Збой загрузкі сцэнара кампаніі"
-
-msgid "Please make sure that campaign files are correct and present."
 msgstr ""
 
 msgid "Days spent"
@@ -5929,6 +5943,10 @@ msgstr "захаваць гульню"
 
 msgid "hotkey|quick save"
 msgstr "хуткае захаванне"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "звычайная гульня"
 
 msgid "hotkey|next hero"
 msgstr "пераключыцца на наступнага героя"
@@ -8705,6 +8723,46 @@ msgstr ""
 "замілаванні вы цягнецеся пагладзіць яго, але вусаты цапае вашу руку і "
 "кідаецца наўцёкі. Хоць ратнікі і рагочуць з вас, смех падымае ім баявых дух."
 
+msgid ""
+"The Abyss yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "У вас няма чарадзейскай кнігі."
 
@@ -10206,6 +10264,10 @@ msgstr "Чорны кот"
 
 msgid "Barrel"
 msgstr "Бочка"
+
+#, fuzzy
+msgid "Abyss"
+msgstr "Бездань"
 
 msgid "randomRace|level 1 creatures"
 msgstr "істоты 1-га ўзроўню"
@@ -12260,6 +12322,23 @@ msgstr ""
 "выяўляеце, што гэта Рыдлёўка далакопаў. Доўгі час смяротнымі лічылася, што "
 "яна страчаны назаўсёды."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"Дае герою магчымасць герою чараваць \"%{spell}\", калі ў яго ёсць "
+"чарадзейская кніга."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr ", выбрана гульцом"
 
@@ -12904,6 +12983,9 @@ msgstr ""
 "Паражоны атрад ператвараецца ў камень. Скамянелы атрад не можа рухацца, "
 "атакаваць і біць у адказ, але атрымлівае толькі палову пашкоджанняў ад атак "
 "іншых атрадаў."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "У вас няма чарадзейскай кнігі, таму вы не можаце чараваць."

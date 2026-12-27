@@ -2561,7 +2561,9 @@ msgstr ""
 msgid "Need: "
 msgstr ""
 
-msgid "Restart Game"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
 msgstr ""
 
 msgid "There was an issue during saving."
@@ -2577,6 +2579,9 @@ msgid "Load Game"
 msgstr ""
 
 msgid "Load a previously saved game."
+msgstr ""
+
+msgid "Restart Game"
 msgstr ""
 
 msgid "Restart the scenario."
@@ -2598,6 +2603,9 @@ msgid "Quit"
 msgstr ""
 
 msgid "Quit out of Heroes of Might and Magic II."
+msgstr ""
+
+msgid "Are you sure you want to restart this scenario?"
 msgstr ""
 
 msgid "Change the language of the game."
@@ -3903,6 +3911,9 @@ msgstr ""
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
+msgid "Set Abyss Radius:"
+msgstr ""
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
 
@@ -4475,6 +4486,11 @@ msgid ""
 msgstr ""
 
 msgid "editor|%{count} %{resource}"
+msgstr ""
+
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
 msgstr ""
 
 #, fuzzy
@@ -5089,6 +5105,12 @@ msgid ""
 "%{rating}"
 msgstr ""
 
+msgid "Campaign Scenario loading failure"
+msgstr ""
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+
 msgid "Start the selected scenario."
 msgstr ""
 
@@ -5114,15 +5136,6 @@ msgid ""
 "You have changed the campaign difficulty. The final high score will be "
 "calculated based solely on the lowest difficulty level for a completed "
 "scenario during the campaign. Do you want to proceed?"
-msgstr ""
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr ""
-
-msgid "Campaign Scenario loading failure"
-msgstr ""
-
-msgid "Please make sure that campaign files are correct and present."
 msgstr ""
 
 msgid "Days spent"
@@ -5504,6 +5517,9 @@ msgid "hotkey|save game"
 msgstr ""
 
 msgid "hotkey|quick save"
+msgstr ""
+
+msgid "hotkey|restart game"
 msgstr ""
 
 msgid "hotkey|next hero"
@@ -7729,6 +7745,46 @@ msgid ""
 "misfortune lifts your troops' spirits."
 msgstr ""
 
+msgid ""
+"The Abyss yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr ""
 
@@ -9120,6 +9176,9 @@ msgid "Black Cat"
 msgstr ""
 
 msgid "Barrel"
+msgstr ""
+
+msgid "Abyss"
 msgstr ""
 
 msgid "randomRace|level 1 creatures"
@@ -10862,6 +10921,20 @@ msgid ""
 "lost by mortals."
 msgstr ""
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr ""
 
@@ -11367,6 +11440,9 @@ msgstr ""
 msgid ""
 "Turns the affected creature into stone. A petrified creature receives half "
 "damage from a direct attack."
+msgstr ""
+
+msgid "spellCast|%{count} use(s)"
 msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."

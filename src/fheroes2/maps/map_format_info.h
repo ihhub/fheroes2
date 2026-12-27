@@ -32,6 +32,8 @@
 #include "color.h"
 #include "game_language.h"
 #include "map_object_info.h"
+
+// TODO: add separate reading and writing logic for Funds as the map format should be independent from the rest of the game.
 #include "resource.h"
 
 class IStreamBase;
@@ -299,7 +301,7 @@ namespace Maps::Map_Format
         std::vector<int32_t> selected;
     };
 
-    struct ResourceMetadata
+    struct ValueMetadata
     {
         int32_t count{ 0 };
     };
@@ -426,7 +428,7 @@ namespace Maps::Map_Format
 
         std::map<uint32_t, ArtifactMetadata> artifactMetadata;
 
-        std::map<uint32_t, ResourceMetadata> resourceMetadata;
+        std::map<uint32_t, ValueMetadata> valueMetadata;
 
         std::map<fheroes2::SupportedLanguage, TranslationFormat> translationInfo;
     };

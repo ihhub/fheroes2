@@ -2811,8 +2811,10 @@ msgstr "Total: "
 msgid "Need: "
 msgstr "Necessário: "
 
-msgid "Restart Game"
-msgstr "Reiniciar Jogo"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Houve um problema durante o salvamento."
@@ -2828,6 +2830,9 @@ msgstr "Carregar Jogo"
 
 msgid "Load a previously saved game."
 msgstr "Carregar um jogo salvo anteriormente."
+
+msgid "Restart Game"
+msgstr "Reiniciar Jogo"
 
 msgid "Restart the scenario."
 msgstr "Reiniciar o cenário."
@@ -2849,6 +2854,9 @@ msgstr "Sair"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Sair do Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Você tem certeza de que deseja reiniciar este cenário?"
 
 msgid "Change the language of the game."
 msgstr "Altera o idioma do jogo."
@@ -4253,6 +4261,10 @@ msgstr "Esse artefato"
 msgid "The total number of obelisks is %{count}."
 msgstr "O número total de obeliscos é %{count}."
 
+#, fuzzy
+msgid "Set Abyss Radius:"
+msgstr "Definir raio de patrulha em ladrilhos:"
+
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Não há jogadores no mapa, então ninguém pode possuir este objeto."
 
@@ -4873,6 +4885,14 @@ msgstr ""
 
 msgid "editor|%{count} %{resource}"
 msgstr "%{count} %{resource}"
+
+#, fuzzy
+msgid ""
+"editor|%{object}\n"
+"Radius %{radius}"
+msgstr ""
+"%{object}\n"
+"(jogador %{color})"
 
 #, fuzzy
 msgid "Random hero"
@@ -5524,6 +5544,14 @@ msgstr ""
 "Classificação:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Falha ao carregar o Cenário da Campanha"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+"Por favor, certifique-se de que os arquivos de campanha estejam corretos e "
+"presentes."
+
 msgid "Start the selected scenario."
 msgstr "Iniciar o cenário selecionado."
 
@@ -5556,17 +5584,6 @@ msgstr ""
 "Você alterou a dificuldade da campanha. A pontuação final será calculada "
 "combase apenas no nível de dificuldade mais baixo de um cenário concluído "
 "durantea campanha. Deseja prosseguir?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Você tem certeza de que deseja reiniciar este cenário?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Falha ao carregar o Cenário da Campanha"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr ""
-"Por favor, certifique-se de que os arquivos de campanha estejam corretos e "
-"presentes."
 
 msgid "Days spent"
 msgstr "Dias passados"
@@ -5949,6 +5966,10 @@ msgstr "salvar jogo"
 
 msgid "hotkey|quick save"
 msgstr "salvamento rápido"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "jogo padrão"
 
 msgid "hotkey|next hero"
 msgstr "próximo herói"
@@ -8716,6 +8737,46 @@ msgstr ""
 "suaperna. Encantado, você se abaixa para acariciá-lo, mas ele o morde e "
 "foge.Pelo menos, o riso de sua desgraça eleva o moral de suas tropas."
 
+msgid ""
+"The Abyss yawns before you, its dark waters plunging into the unknown "
+"depths. You cannot see what waits below.\n"
+"Do you dare to scout what lies beneath?"
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures or grab the artifact?"
+msgstr ""
+
+msgid ""
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
+"In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
+msgstr ""
+
+msgid ""
+"From the ship's deck, you spot a group of %{monsters} and a %{artifact} "
+"trapped in bubbles, but you only have time for one of them before your ship "
+"resurfaces.\n"
+"Will you rescue the creatures and be rewarded with %{value} experience or "
+"grab the artifact?"
+msgstr ""
+
+msgid "For this noble act you gain %{value} experience."
+msgstr ""
+
 msgid "No spell book is present."
 msgstr "Nenhum grimório está presente."
 
@@ -10217,6 +10278,10 @@ msgstr "Gato Preto"
 
 msgid "Barrel"
 msgstr "Barril"
+
+#, fuzzy
+msgid "Abyss"
+msgstr "O Abismo"
 
 msgid "randomRace|level 1 creatures"
 msgstr "criaturas de nível 1"
@@ -12308,6 +12373,23 @@ msgstr ""
 "investigação, descobriu-se que era a pá encantada dos Coveiros, há muito "
 "tempo perdida pelos mortais."
 
+msgid "Scroll of the Depths"
+msgstr ""
+
+#, fuzzy
+msgid ""
+"The %{name} gives the hero the ability to cast %{spell} %{count} time(s) "
+"with no casting cost."
+msgstr ""
+"Este %{name} dá ao herói a habilidade de lançar o feitiço %{spell} se o "
+"herói tiver um Grimório."
+
+msgid ""
+"You meet an old sea captain who lost his ship to the abyss. Upon hearing "
+"your tale, he gives you a scroll ensconced in a cerulean tube. Brine & steam "
+"drifts out from its seaweed parchment."
+msgstr ""
+
 msgid "spellBonus|selected by user"
 msgstr "selecionado pelo usuário"
 
@@ -12892,6 +12974,9 @@ msgid ""
 msgstr ""
 "Transforma a criatura afetada em pedra. Uma criatura petrificada recebe "
 "metade do dano de um ataque direto."
+
+msgid "spellCast|%{count} use(s)"
+msgstr ""
 
 msgid "You have no Magic Book, so you cannot cast a spell."
 msgstr "Você não tem um Grimório, então não pode lançar um feitiço."
