@@ -1450,7 +1450,7 @@ namespace Interface
                     setRedraw();
                 }
                 else if ( le.isMouseRightButtonPressedInArea( _eraseButtonsRect[i] ) ) {
-                    std::string header = _( "Toggle the erasure of %{type} objects." );
+                    std::string header = _( "Toggle the erasure of %{type}." );
                     StringReplaceWithLowercase( header, "%{type}", _getEraseObjectTypeName( _eraseButtonObjectTypes[i] ) );
 
                     fheroes2::showStandardTextMessage(
