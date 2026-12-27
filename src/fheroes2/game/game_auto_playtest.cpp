@@ -214,7 +214,7 @@ namespace
         StringReplace( playthroughTimeLimitString, "%{date}", Game::getDateDescription( playtest.getMaxDaysInPlaythrough() ) );
 
         std::string playthroughReachedString
-            = _n( "1 playthrough reached the specified time limit", "%{count} playthrough(s) reached the specified time limit", playthroughByTimeLimit );
+            = _n( "1 playthrough reached the specified time limit", "%{count} playthroughs reached the specified time limit", playthroughByTimeLimit );
         if ( playthroughByTimeLimit != 1 ) {
             StringReplace( playthroughReachedString, "%{count}", std::to_string( playthroughByTimeLimit ) );
         }
