@@ -2923,8 +2923,7 @@ namespace
         if ( mapEvent->troop.isValid() && !hero.GetArmy().JoinTroop( mapEvent->troop ) ) {
             assert( troopUI );
 
-            const fheroes2::Text monsterBody( _( "The monsters cannot join your full army. Insulted by this, they run away." ), fheroes2::FontType::normalWhite(),
-                                              Settings::Get().getCurrentMapInfo().getSupportedLanguage() );
+            const fheroes2::Text monsterBody( _( "The monsters cannot join your full army. Insulted by this, they run away." ), fheroes2::FontType::normalWhite() );
 
             fheroes2::showMessage( emptyText, monsterBody, Dialog::OK, elementUI );
         }
