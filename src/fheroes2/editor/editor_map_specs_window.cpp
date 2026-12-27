@@ -2049,7 +2049,8 @@ namespace Editor
         fheroes2::StandardWindow background( fheroes2::Display::DEFAULT_WIDTH, fheroes2::Display::DEFAULT_HEIGHT, !isDefaultScreenSize );
         const fheroes2::Rect activeArea( background.activeArea() );
 
-        const bool isEvilInterface = Settings::Get().isEvilInterfaceEnabled();
+        Settings & conf = Settings::Get();
+        const bool isEvilInterface = conf.isEvilInterfaceEnabled();
 
         if ( isDefaultScreenSize ) {
             const fheroes2::Sprite & backgroundImage = Assets::getImage( isEvilInterface ? ICN::STONEBAK_EVIL : ICN::STONEBAK, 0 );
@@ -2512,6 +2513,10 @@ namespace Editor
         // Retrieve victory and loss conditions.
         victoryConditionUI.getConditionMetadata( mapFormat );
         lossConditionUI.getConditionMetadata( mapFormat );
+
+        // Update the map's language which can be used for auto playthough mode.
+        conf.getCurrentMapInfo().name = mapFormat.name;
+        conf.getCurrentMapInfo().mainLanguage = mapFormat.mainLanguage;
 
         return true;
     }

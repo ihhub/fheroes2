@@ -154,24 +154,21 @@ namespace
         const Settings & conf = Settings::Get();
         const bool isEvilInterface = conf.isEvilInterfaceEnabled();
 
+        fheroes2::Text text( _( "Auto Playtest Results" ), fheroes2::FontType::normalWhite() );
+        text.draw( activeArea.x + ( activeArea.width - text.width() ) / 2, activeArea.y + 10, display );
+
         const fheroes2::Sprite & titleBox = Assets::getImage( isEvilInterface ? ICN::METALLIC_BORDERED_TEXTBOX_EVIL : ICN::METALLIC_BORDERED_TEXTBOX_GOOD, 0 );
-        const fheroes2::Rect titleBoxRoi{ activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 10, titleBox.width(), titleBox.height() };
+        const fheroes2::Rect titleBoxRoi{ activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 10 + 15, titleBox.width(), titleBox.height() };
         const fheroes2::Rect titleTextRoi{ titleBoxRoi.x + 6, titleBoxRoi.y + 5, titleBoxRoi.width - 12, titleBoxRoi.height - 11 };
 
         Copy( titleBox, 0, 0, display, titleBoxRoi );
         addGradientShadow( titleBox, display, titleBoxRoi.getPosition(), { -5, 5 } );
 
-        fheroes2::Text text( _( "Auto Playtest Results" ), fheroes2::FontType::normalWhite() );
+        text.set( conf.getCurrentMapInfo().name, fheroes2::FontType::normalWhite(), conf.getCurrentMapInfo().getSupportedLanguage() );
         text.fitToOneRow( titleTextRoi.width );
         text.drawInRoi( titleTextRoi.x, titleTextRoi.y + 3, titleTextRoi.width, display, titleTextRoi );
 
         int32_t offsetY = titleBoxRoi.y + titleBoxRoi.height + 10;
-
-        text.set( conf.getCurrentMapInfo().name, fheroes2::FontType::normalWhite() );
-        text.fitToOneRow( activeArea.width );
-        text.draw( activeArea.x, offsetY, activeArea.width, display );
-
-        offsetY += 20;
 
         // Render players.
         const int32_t offsetX = activeArea.x + ( activeArea.width - playerCount * playerStepX + 18 ) / 2;
@@ -218,7 +215,7 @@ namespace
 
         std::string playthroughReachedString
             = _n( "1 playthrough reached the specified time limit", "%{count} playthrough(s) reached the specified time limit", playthroughByTimeLimit );
-        if ( playthroughByTimeLimit > 1 ) {
+        if ( playthroughByTimeLimit != 1 ) {
             StringReplace( playthroughReachedString, "%{count}", std::to_string( playthroughByTimeLimit ) );
         }
 
@@ -406,14 +403,17 @@ namespace fheroes2
         Settings & conf = Settings::Get();
         const bool isEvilInterface = conf.isEvilInterfaceEnabled();
 
+        Text text( _( "Auto Playtest" ), FontType::normalWhite() );
+        text.draw( activeArea.x + ( activeArea.width - text.width() ) / 2, activeArea.y + 10, display );
+
         const Sprite & titleBox = Assets::getImage( isEvilInterface ? ICN::METALLIC_BORDERED_TEXTBOX_EVIL : ICN::METALLIC_BORDERED_TEXTBOX_GOOD, 0 );
-        const Rect titleBoxRoi( activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 10, titleBox.width(), titleBox.height() );
+        const Rect titleBoxRoi( activeArea.x + ( activeArea.width - titleBox.width() ) / 2, activeArea.y + 10 + 15, titleBox.width(), titleBox.height() );
         const Rect titleTextRoi( titleBoxRoi.x + 6, titleBoxRoi.y + 5, titleBoxRoi.width - 12, titleBoxRoi.height - 11 );
 
         Copy( titleBox, 0, 0, display, titleBoxRoi );
         addGradientShadow( titleBox, display, titleBoxRoi.getPosition(), { -5, 5 } );
 
-        Text text( _( "Auto Playtest" ), FontType::normalWhite() );
+        text.set( conf.getCurrentMapInfo().name, FontType::normalWhite(), conf.getCurrentMapInfo().getSupportedLanguage() );
         text.fitToOneRow( titleTextRoi.width );
         text.drawInRoi( titleTextRoi.x, titleTextRoi.y + 3, titleTextRoi.width, display, titleTextRoi );
 
