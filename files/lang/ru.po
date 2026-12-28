@@ -4272,8 +4272,8 @@ msgstr "Этот артефакт"
 msgid "The total number of obelisks is %{count}."
 msgstr "Общее количество обелисков на карте: %{count}."
 
-msgid "Set Abyss Radius:"
-msgstr "Введите радиус выхода из Бездны:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "На карте нет игроков, поэтому никто не может владеть этим объектом."
@@ -4510,7 +4510,8 @@ msgstr "Переместить объекты на карте приключен
 msgid "Copy objects on the Adventure Map."
 msgstr "Копировать объекты на карте приключений."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Удаление объектов типа: %{type}."
 
 msgid ""
@@ -13024,3 +13025,6 @@ msgstr "Он сказал ей: Бе бе бе... а потом она сказ�
 
 msgid "An unknown force is being resurrected..."
 msgstr "Возрождается неведомая сила..."
+
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Введите радиус выхода из Бездны:"

@@ -4262,9 +4262,8 @@ msgstr "Ten artefakt"
 msgid "The total number of obelisks is %{count}."
 msgstr "Na mapie znajduje się %{count} obelisków."
 
-#, fuzzy
-msgid "Set Abyss Radius:"
-msgstr "Ustaw promień patrolu w kwadratach:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Na mapie nie ma graczy, więc nikt nie może posiadać tego obiektu."
@@ -4505,7 +4504,8 @@ msgstr "Przenieś obiekty na mapie przygody."
 msgid "Copy objects on the Adventure Map."
 msgstr "Kopiuj obiekty na mapie przygody."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Włącz/wyłącz wymazywanie obiektów - %{type}."
 
 msgid ""
@@ -13063,6 +13063,10 @@ msgstr ""
 
 msgid "An unknown force is being resurrected..."
 msgstr "Nieznana siła jest wskrzeszana…"
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Ustaw promień patrolu w kwadratach:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Warunki:"

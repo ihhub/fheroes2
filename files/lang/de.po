@@ -4313,9 +4313,8 @@ msgstr "Dieses Artefakt"
 msgid "The total number of obelisks is %{count}."
 msgstr "Die Gesamtzahl der Obelisken beträgt %{count}."
 
-#, fuzzy
-msgid "Set Abyss Radius:"
-msgstr "Legt den Radius in Feldern fest, innerhalb dessen der Held angreift."
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
@@ -4569,7 +4568,8 @@ msgstr "Verschiebt Objekte auf der Abenteuerkarte."
 msgid "Copy objects on the Adventure Map."
 msgstr "Kopiert Objekte auf der Abenteuerkarte."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Löschen von %{type}-Objekten ein-/ausschalten."
 
 msgid ""
@@ -13278,6 +13278,11 @@ msgstr "Er sagte ihr: Yada yada yada... und dann sagte sie: Bla, bla, bla..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Eine unbekannte Macht wird wiederbelebt..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr ""
+#~ "Legt den Radius in Feldern fest, innerhalb dessen der Held angreift."
 
 #~ msgid "Conditions:"
 #~ msgstr "Bedingungen:"

@@ -4261,9 +4261,8 @@ msgstr "Esse artefato"
 msgid "The total number of obelisks is %{count}."
 msgstr "O número total de obeliscos é %{count}."
 
-#, fuzzy
-msgid "Set Abyss Radius:"
-msgstr "Definir raio de patrulha em ladrilhos:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Não há jogadores no mapa, então ninguém pode possuir este objeto."
@@ -4503,7 +4502,8 @@ msgstr "Mover objetos no Mapa de Aventura."
 msgid "Copy objects on the Adventure Map."
 msgstr "Copiar objetos no Mapa de Aventura."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Alternar a exclusão de objetos %{type}."
 
 msgid ""
@@ -13089,6 +13089,10 @@ msgstr ""
 
 msgid "An unknown force is being resurrected..."
 msgstr "Uma força misteriosa está ressuscitando..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Definir raio de patrulha em ladrilhos:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Condições:"

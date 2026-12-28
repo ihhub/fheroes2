@@ -4232,9 +4232,8 @@ msgstr "Ez a varázstárgy"
 msgid "The total number of obelisks is %{count}."
 msgstr "Az obeliszkek száma összesen: %{count}."
 
-#, fuzzy
-msgid "Set Abyss Radius:"
-msgstr "Járőrözési sugár beállítása:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "A pályán nincs játékos, ezért ez az objektum senkié sem lehet."
@@ -4474,7 +4473,8 @@ msgstr "Tárgyak mozgatása a kalandtérképen."
 msgid "Copy objects on the Adventure Map."
 msgstr "Tárgyak másolása a kalandtérképen."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "%{type} tárgyak törlésének kapcsolója."
 
 msgid ""
@@ -12945,6 +12945,10 @@ msgstr "A férfi üres fecsegésére a nő így válaszolt: bla-bla-bla..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Egy ismeretlen erő kelt új életre ..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Járőrözési sugár beállítása:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Feltételek:"

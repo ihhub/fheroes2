@@ -4254,7 +4254,7 @@ msgstr "con 1 artefatto."
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
-msgid "Set Abyss Radius:"
+msgid "Set radius for resurfacing of boat:"
 msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
@@ -4500,7 +4500,7 @@ msgstr ""
 msgid "Copy objects on the Adventure Map."
 msgstr ""
 
-msgid "Toggle the erasure of %{type} objects."
+msgid "Toggle the erasure of %{type}."
 msgstr ""
 
 msgid ""
