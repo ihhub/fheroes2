@@ -1172,13 +1172,22 @@ void Army::setFromTile( const Maps::Tile & tile )
         at( 3 )->Set( Monster::EARTH_ELEMENT, 2 );
         break;
 
-    case MP2::OBJ_ABYSS:
-        at( 0 )->Set( Monster::WATER_ELEMENT, 2 );
-        at( 1 )->Set( Monster::WATER_ELEMENT, 4 );
-        at( 2 )->Set( Monster::WATER_ELEMENT, 6 );
-        at( 3 )->Set( Monster::WATER_ELEMENT, 4 );
-        at( 4 )->Set( Monster::WATER_ELEMENT, 2 );
+    case MP2::OBJ_ABYSS: {
+        const uint32_t rewardMonsterCount = tile.metadata()[2];
+        const uint32_t mainMonsterCount = rewardMonsterCount * 3;
+
+        at( 2 )->Set( Monster::WATER_ELEMENT, mainMonsterCount );
+        if ( mainMonsterCount > 4 ) {
+            at( 0 )->Set( Monster::WATER_ELEMENT, mainMonsterCount - 4 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, mainMonsterCount - 4 );
+        }
+        if ( mainMonsterCount > 2 ) {
+            at( 1 )->Set( Monster::WATER_ELEMENT, mainMonsterCount - 2 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, mainMonsterCount - 2 );
+        }
+
         break;
+    }
 
     default:
         if ( isCaptureObject ) {
