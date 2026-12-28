@@ -4205,8 +4205,8 @@ msgstr "Tento artefakt"
 msgid "The total number of obelisks is %{count}."
 msgstr "Celkový počet obelisků je %{count}."
 
-msgid "Set Abyss Radius:"
-msgstr "Nastavit poloměr propasti:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Na mapě nejsou žádní hráči, takže nikdo nemůže vlastnit tento objekt."
@@ -4445,7 +4445,8 @@ msgstr "Přesunout objekty na mapě světa."
 msgid "Copy objects on the Adventure Map."
 msgstr "Zkopírovat objekty na mapě světa."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Přepnout mazání objektů typu %{type}."
 
 msgid ""
@@ -12819,6 +12820,9 @@ msgstr "On jí řekl: Yada yada yada... ona pak řekla: Bla, bla, bla..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Neznámá síla se probouzí..."
+
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Nastavit poloměr propasti:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Podmínky:"

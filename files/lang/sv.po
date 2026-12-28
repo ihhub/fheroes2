@@ -4239,9 +4239,8 @@ msgstr "Denna artefakten"
 msgid "The total number of obelisks is %{count}."
 msgstr "Det totala antalet obelisker är %{count}."
 
-#, fuzzy
-msgid "Set Abyss Radius:"
-msgstr "Ange patrullradie i antal rutor:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr ""
@@ -4482,7 +4481,8 @@ msgstr "Flytta föremål på Äventyrskartan."
 msgid "Copy objects on the Adventure Map."
 msgstr "Kopiera föremål på Äventyrskartan."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Aktivera raderingen av %{type}."
 
 msgid ""
@@ -12980,6 +12980,10 @@ msgstr "Han sa till henne: Jag bah... och hon svarade: Du bah..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "En okänd kraft återuppstår..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Ange patrullradie i antal rutor:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Villkor:"
