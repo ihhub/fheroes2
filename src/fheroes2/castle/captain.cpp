@@ -96,31 +96,31 @@ bool Captain::isValid() const
 
 int Captain::GetAttack() const
 {
-    return attack + GetAttackModificator( nullptr );
+    return attack + GetAttackModifier( nullptr );
 }
 
 int Captain::GetDefense() const
 {
-    return defense + GetDefenseModificator( nullptr );
+    return defense + GetDefenseModifier( nullptr );
 }
 
 int Captain::GetPower() const
 {
-    const int finalPower = power + GetPowerModificator( nullptr );
+    const int finalPower = power + GetPowerModifier( nullptr );
     return finalPower < 1 ? 1 : ( finalPower > 255 ? 255 : finalPower );
 }
 
 int Captain::GetKnowledge() const
 {
-    return knowledge + GetKnowledgeModificator( nullptr );
+    return knowledge + GetKnowledgeModifier( nullptr );
 }
 
 int Captain::GetMorale() const
 {
     int result = Morale::NORMAL;
 
-    // global modificator
-    result += GetMoraleModificator( nullptr );
+    // global modifier
+    result += GetMoraleModifier( nullptr );
 
     // A special artifact ability presence must be the last check.
     const Artifact maxMoraleArtifact = _bagArtifacts.getFirstArtifactWithBonus( fheroes2::ArtifactBonusType::MAXIMUM_MORALE );
@@ -135,8 +135,8 @@ int Captain::GetLuck() const
 {
     int result = Luck::NORMAL;
 
-    // global modificator
-    result += GetLuckModificator( nullptr );
+    // global modifier
+    result += GetLuckModifier( nullptr );
 
     // A special artifact ability presence must be the last check.
     const Artifact maxLuckArtifact = _bagArtifacts.getFirstArtifactWithBonus( fheroes2::ArtifactBonusType::MAXIMUM_LUCK );

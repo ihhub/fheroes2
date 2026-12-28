@@ -1208,18 +1208,18 @@ PlayerColor Army::GetColor() const
 int Army::GetLuck() const
 {
     const HeroBase * currentCommander = GetCommander();
-    return currentCommander != nullptr ? currentCommander->GetLuck() : GetLuckModificator( nullptr );
+    return currentCommander != nullptr ? currentCommander->GetLuck() : GetLuckModifier( nullptr );
 }
 
-int Army::GetLuckModificator( std::string * strs ) const
+int Army::GetLuckModifier( std::string * strs ) const
 {
     int result = Luck::NORMAL;
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetLuckModificator( strs );
+        result += castle->GetLuckModifier( strs );
     }
 
     return result;
@@ -1228,10 +1228,10 @@ int Army::GetLuckModificator( std::string * strs ) const
 int Army::GetMorale() const
 {
     const HeroBase * currentCommander = GetCommander();
-    return currentCommander != nullptr ? currentCommander->GetMorale() : GetMoraleModificator( nullptr );
+    return currentCommander != nullptr ? currentCommander->GetMorale() : GetMoraleModifier( nullptr );
 }
 
-int Army::GetMoraleModificator( std::string * strs ) const
+int Army::GetMoraleModifier( std::string * strs ) const
 {
     // different race penalty
     std::set<int> races;
@@ -1245,11 +1245,11 @@ int Army::GetMoraleModificator( std::string * strs ) const
 
     int result = Morale::NORMAL;
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetMoraleModificator( strs );
+        result += castle->GetMoraleModifier( strs );
     }
 
     // artifact "Arm of the Martyr" adds the undead morale penalty
