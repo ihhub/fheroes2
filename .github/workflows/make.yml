@@ -19,6 +19,7 @@ jobs:
             FHEROES2_STRICT_COMPILATION: ON
             FHEROES2_WITH_TOOLS: ON
             FHEROES2_WITH_IMAGE: ON
+            FHEROES2_WITH_LTO: ${{ github.event_name == 'push' && 'ON' || '' }}
           package_name: fheroes2_ubuntu_x86-64_SDL2.zip
           package_files: >-
             LICENSE
@@ -65,6 +66,7 @@ jobs:
             FHEROES2_STRICT_COMPILATION: ON
             FHEROES2_WITH_TOOLS: ON
             FHEROES2_WITH_IMAGE: ON
+            FHEROES2_WITH_LTO: ${{ github.event_name == 'push' && 'ON' || '' }}
           package_name: fheroes2_ubuntu_arm64_SDL2.zip
           package_files: >-
             LICENSE
@@ -115,6 +117,7 @@ jobs:
             FHEROES2_STRICT_COMPILATION: ON
             FHEROES2_WITH_TOOLS: ON
             FHEROES2_WITH_IMAGE: ON
+            FHEROES2_WITH_LTO: ${{ github.event_name == 'push' && 'ON' || '' }}
           package_name: fheroes2_macos_x86-64_SDL2.zip
           package_files: >-
             LICENSE

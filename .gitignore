@@ -68,6 +68,10 @@ DATA/NETLODR.DAT
 
 # build directory
 build
+cmake-build-*
+
+# JetBrains CLion configuration
+.idea
 
 # fheroes2 related files
 files/save
