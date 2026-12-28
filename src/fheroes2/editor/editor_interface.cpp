@@ -2975,7 +2975,7 @@ namespace Interface
             assert( insertedObject.group == groupType && insertedObject.index == static_cast<uint32_t>( objectType ) );
 
             if ( const auto & objectInfo = Maps::getObjectInfo( groupType, objectType ); objectInfo.objectType == MP2::OBJ_RESOURCE ) {
-                assert( _mapFormat.valueMetadata.find( insertedObject.id ) == _mapFormat.valueMetadata.end() );
+                // We cannot assert existence of metadata as we initially allowed resources without it and now we use it.
 
                 // Zero resource value means the default value for the resource that is generated when starting the map.
                 _mapFormat.valueMetadata[insertedObject.id].count = 0;
