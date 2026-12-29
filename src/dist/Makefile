@@ -1,6 +1,6 @@
 ###########################################################################
 #   fheroes2: https://github.com/ihhub/fheroes2                           #
-#   Copyright (C) 2021 - 2025                                             #
+#   Copyright (C) 2021 - 2026                                             #
 #                                                                         #
 #   This program is free software; you can redistribute it and/or modify  #
 #   it under the terms of the GNU General Public License as published by  #
@@ -45,6 +45,21 @@ ifdef FHEROES2_WITH_DEBUG
 CCFLAGS := $(CCFLAGS) -O0 -g
 else
 CCFLAGS := $(CCFLAGS) -O3
+endif
+
+# Enable Link Time Optimizations.
+ifdef FHEROES2_WITH_LTO
+    CCFLAGS := $(CCFLAGS) -flto
+    LDFLAGS := $(LDFLAGS) -flto
+
+    # Set the LTO needed Archiver and Ranlib depending on compiler: Clang or other (GCC).
+    ifneq (,$(shell $(CXX) --version 2>/dev/null | grep -i clang))
+        AR := llvm-ar
+        RANLIB := llvm-ranlib
+    else
+        AR := gcc-ar
+        RANLIB := gcc-ranlib
+    endif
 endif
 
 ifneq ($(or $(FHEROES2_WITH_ASAN),$(FHEROES2_WITH_TSAN)),)
@@ -156,7 +171,7 @@ endif
 CCFLAGS := $(CCFLAGS) $(SDL_FLAGS)
 LIBS := $(SDL_LIBS) $(LIBS)
 
-export CC CXX AR CCFLAGS CFLAGS CXXFLAGS CPPFLAGS LDFLAGS LIBS TARGET
+export CC CXX AR RANLIB CCFLAGS CFLAGS CXXFLAGS CPPFLAGS LDFLAGS LIBS TARGET
 
 .PHONY: all clean
 

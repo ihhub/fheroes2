@@ -65,6 +65,34 @@ if(ENABLE_IMAGE)
 endif(ENABLE_IMAGE)
 
 #
+# Link Time Optimization for Release builds.
+#
+if (CMAKE_BUILD_TYPE STREQUAL "Release")
+	# GCC compiler mostly needs to set special Archiver and Ranlib to properly perform LTO.
+	if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+		find_program(GCC_AR_EXECUTABLE NAMES gcc-ar)
+		find_program(GCC_RANLIB_EXECUTABLE NAMES gcc-ranlib)
+
+		if(GCC_AR_EXECUTABLE AND GCC_RANLIB_EXECUTABLE)
+			set(CMAKE_AR "${GCC_AR_EXECUTABLE}" CACHE FILEPATH "Archiver for LTO" FORCE)
+			set(CMAKE_RANLIB "${GCC_RANLIB_EXECUTABLE}" CACHE FILEPATH "Ranlib for LTO" FORCE)
+		endif()
+	endif()
+
+	include(CheckIPOSupported)
+	# This policy is set to "NEW" to add IPO flags for the current compiler or produce an error if CMake does not know the flags.
+	cmake_policy(SET CMP0069 NEW)
+	check_ipo_supported(RESULT IPO_SUPPORTED OUTPUT IPO_ERROR LANGUAGES C CXX)
+
+	if (IPO_SUPPORTED)
+		set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON CACHE BOOL "Enable Link Time Optimization (LTO) for Release builds")
+		message(STATUS "LTO: enabled for Release build.")
+	else ()
+		message(STATUS "LTO is not supported: ${IPO_ERROR}")
+	endif ()
+endif ()
+
+#
 # Source files
 #
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
