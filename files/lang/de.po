@@ -7027,62 +7027,52 @@ msgid "The available values range from %{min} to %{max}."
 msgstr "Die verfügbaren Werte reichen von %{min} bis %{max}."
 
 msgid "Uppercase"
-msgstr ""
+msgstr "Großbuchstaben"
 
-#, fuzzy
 msgid "Click to switch to uppercase letters."
-msgstr "Klickt, um die Ereigniseigenschaften zu speichern."
+msgstr "Klickt, um auf Großbuchstaben umzuschalten."
 
 msgid "Keyboard|123"
 msgstr "123"
 
-#, fuzzy
 msgid "Keyboard type"
-msgstr "123"
+msgstr "Tastaturtyp"
 
 msgid "Click to switch between keyboard types."
-msgstr ""
+msgstr "Klickt, um zwischen Tastaturtypen zu wechseln."
 
 msgid "Keyboard|SPACE"
 msgstr "LEERTASTE"
 
-#, fuzzy
 msgid "Keyboard|ENTER"
-msgstr "LEERTASTE"
+msgstr "ENTER"
 
-#, fuzzy
 msgid "Change language"
-msgstr "Kartennamen ändern"
+msgstr "Sprache ändern"
 
-#, fuzzy
 msgid "Click to switch between languages."
-msgstr "Klickt, um die ausgewählte Sprache auszuwählen."
+msgstr "Klickt, um zwischen Sprachen zu wechseln."
 
-#, fuzzy
 msgid "Backspace"
-msgstr "Zurück"
+msgstr "Rücktaste"
 
-#, fuzzy
 msgid "Click to remove characters."
-msgstr "Klickt, um die Kampfergebnisse zu verlassen."
+msgstr "Klickt, um Zeichen zu löschen."
 
-#, fuzzy
 msgid "Lowercase"
-msgstr "Blumen"
+msgstr "Kleinbuchstaben"
 
-#, fuzzy
 msgid "Click to switch to lowercase letters."
-msgstr "Klickt, um die Ereigniseigenschaften zu speichern."
+msgstr "Klickt, um auf Kleinbuchstaben umzuschalten."
 
 msgid "Keyboard|ABC"
 msgstr "ABC"
 
-#, fuzzy
 msgid "Swap sign"
-msgstr "Kartendesigner"
+msgstr "Vorzeichen ändern"
 
 msgid "Click to switch between signed and unsigned numbers."
-msgstr ""
+msgstr "Klickt, um zwischen positiven und negativen Zahlen zu wechseln."
 
 msgid "The entered value is invalid."
 msgstr "Der eingegebene Wert ist ungültig."
