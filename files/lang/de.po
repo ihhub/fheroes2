@@ -4374,7 +4374,7 @@ msgid "Used to place %{object}."
 msgstr "Wird verwendet, um %{object} zu platzieren."
 
 msgid "Select object type"
-msgstr "Objektart auswählen"
+msgstr "Objektart wählen"
 
 msgid ""
 "Click here to\n"
