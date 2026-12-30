@@ -123,6 +123,7 @@ namespace
         const int32_t nameBackgroundOffsetY{ 104 };
         const int32_t nameBackgroundWidth{ 130 };
         const int32_t nameBackgroundHeight{ 14 };
+        constexpr int32_t textMaxWidth{ 118 };
 
         if ( Settings::Get().isEvilInterfaceEnabled() ) {
             fheroes2::ApplyPalette( originalPanel, nameBackgroundOffsetX, nameBackgroundOffsetY, output, pos.x, pos.y, nameBackgroundWidth, nameBackgroundHeight,
@@ -131,8 +132,10 @@ namespace
         else {
             fheroes2::Copy( originalPanel, nameBackgroundOffsetX, nameBackgroundOffsetY, output, pos.x, pos.y, nameBackgroundWidth, nameBackgroundHeight );
         }
-        const fheroes2::Text terrainText( std::move( text ), fheroes2::FontType::smallWhite() );
-        terrainText.draw( pos.x + ( nameBackgroundWidth - terrainText.width() ) / 2, pos.y + 3, output );
+
+        fheroes2::Text instrumentText( std::move( text ), fheroes2::FontType::smallWhite() );
+        instrumentText.fitToOneRow( textMaxWidth );
+        instrumentText.draw( pos.x + ( nameBackgroundWidth - instrumentText.width() ) / 2, pos.y + 3, output );
     }
 
     void drawObjectTypeSelectionRect( fheroes2::Image & output, const fheroes2::Point & pos )
