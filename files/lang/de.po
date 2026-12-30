@@ -757,7 +757,7 @@ msgid "Shadow Cursor"
 msgstr "Zeiger-schatten"
 
 msgid "Movement Area"
-msgstr "Bewegungsreichweite"
+msgstr "Bewegungs-reichweite"
 
 msgid "Hit Points"
 msgstr "Trefferpunkte"
@@ -3316,7 +3316,7 @@ msgid "Random Map Generator"
 msgstr "Zufallskartengenerator"
 
 msgid "rmg|Player count:"
-msgstr "Spieleranzahl"
+msgstr "Spieleranzahl:"
 
 msgid "rmg|Map layout:"
 msgstr "Kartenlayout:"
@@ -5515,42 +5515,36 @@ msgstr ""
 msgid "and more..."
 msgstr "und mehr..."
 
-#, fuzzy
 msgid "campaignDifficulty|Decreased"
-msgstr "Feldzugschwierigkeit"
+msgstr "Verringert"
 
-#, fuzzy
 msgid "campaignDifficulty|Default"
-msgstr "Feldzugschwierigkeit"
+msgstr "Normal"
 
-#, fuzzy
 msgid "campaignDifficulty|Increased"
-msgstr "Feldzugschwierigkeit"
+msgstr "Erhöht"
 
-#, fuzzy
 msgid ""
 "Choose this difficulty to experience the game's story with decreased "
 "challenge. The AI will be weaker than at the default difficulty."
 msgstr ""
 "Wählt diesen Schwierigkeitsgrad, um die Geschichte des Spiels mit weniger "
-"Herausforderungen zu erleben. Die KI ist schwächer als im Schwierigkeitsgrad "
-"Normal."
+"Herausforderungen zu erleben. Die KI ist schwächer als bei normaler "
+"Schwierigkeit."
 
-#, fuzzy
 msgid ""
 "Choose this difficulty to experience the campaign as close to the original "
 "design as possible with the fheroes2 AI."
 msgstr ""
-"Wählt diesen Schwierigkeitsgrad, um den Feldzug so zu erleben, wie er "
-"ursprünglich konzipiert wurde."
+"Wählt diesen Schwierigkeitsgrad, um den Feldzug mit der fheroes2-KI so nah "
+"wie möglich am ursprünglichen Design zu erleben."
 
-#, fuzzy
 msgid ""
 "Choose this difficulty if you want more of a challenge. The AI will be "
 "stronger than at the default difficulty."
 msgstr ""
 "Wählt diesen Schwierigkeitsgrad, wenn Ihr eine größere Herausforderung "
-"sucht. Die KI ist stärker als in der normalen Schwierigkeit."
+"sucht. Die KI ist stärker als bei normaler Schwierigkeit."
 
 msgid "Campaign Difficulty"
 msgstr "Feldzugschwierigkeit"
@@ -5833,9 +5827,8 @@ msgstr "Standard: Hoch"
 msgid "hotkey|default down"
 msgstr "Standard: Runter"
 
-#, fuzzy
 msgid "hotkey|default delete"
-msgstr "Standard: Links"
+msgstr "Standard: Löschen"
 
 msgid "hotkey|toggle fullscreen"
 msgstr "Vollbild ein-/ausschalten"
@@ -6166,13 +6159,11 @@ msgstr "Bau-Bildschirm"
 msgid "hotkey|buy all monsters in well"
 msgstr "Alle Monster im Brunnen kaufen"
 
-#, fuzzy
 msgid "hotkey|merge troops with hero"
-msgstr "Nächster Held"
+msgstr "Truppen mit Helden zusammenlegen"
 
-#, fuzzy
 msgid "hotkey|merge troops with garrison"
-msgstr "Letzte Aktion wiederherstellen"
+msgstr "Truppen mit Garnison zusammenlegen"
 
 msgid "hotkey|split stack by half"
 msgstr "Stapel halbieren"
@@ -7014,9 +7005,8 @@ msgstr ""
 "Standard-\n"
 "wert"
 
-#, fuzzy
 msgid "Set %{skill} Skill:"
-msgstr "%{skill}-Fähigkeit festlegen"
+msgstr "%{skill}-Fähigkeit festlegen:"
 
 msgid "Set %{skill} base value. Right-click to reset all skills to default."
 msgstr ""
@@ -9038,9 +9028,8 @@ msgstr ""
 "Ändert den Zauberpunktewert. Rechtsklick zum Zurücksetzen auf den "
 "Standardwert."
 
-#, fuzzy
 msgid "Set Spell Points value:"
-msgstr "Setzt den Wert der Zauberpunkte"
+msgstr "Zauberpunkte festlegen:"
 
 msgid "View Spell Points Info"
 msgstr "Infos zu Zauberpunkten anzeigen"
@@ -9057,13 +9046,11 @@ msgstr ""
 "Spieler beim Beenden des Zuges nicht mehr an verbleibende Bewegungspunkte "
 "dieses Helden erinnert."
 
-#, fuzzy
 msgid "Set patrol radius in tiles:"
-msgstr "Legt den Radius in Feldern fest, innerhalb dessen der Held angreift."
+msgstr "Angriffsradius in Feldern festlegen:"
 
-#, fuzzy
 msgid "Enter hero's name:"
-msgstr "Gebt den Namen des Helden ein"
+msgstr "Namen des Helden eingeben:"
 
 msgid "Click to change class."
 msgstr "Klickt um die Klasse zu ändern."
@@ -9139,9 +9126,8 @@ msgstr ""
 msgid "Click to enable hero's patrol mode."
 msgstr "Klickt, um den Angriffsradius des Helden zu ändern."
 
-#, fuzzy
 msgid "Do you want to save the changes made?"
-msgstr "Klickt, um die Änderungen zu übernehmen."
+msgstr "Wollt Ihr die vorgenommenen Änderungen speichern?"
 
 msgid "Blood Morale"
 msgstr "Moral: \"BLUT!\""
@@ -12988,7 +12974,6 @@ msgstr ""
 msgid "Summon Boat"
 msgstr "Boot herbeirufen"
 
-#, fuzzy
 msgid ""
 "Summons the nearest unoccupied boat that is either friendly or neutral to an "
 "adjacent shore location. A friendly boat is one which you just built or were "
@@ -12997,7 +12982,8 @@ msgid ""
 msgstr ""
 "Ruft das nächstgelegene unbesetzte, eigene Boot an ein dem Helden "
 "angrenzendes Ufer. Ein eigenes Boot ist eines, das Ihr gerade gebaut oder "
-"das Ihr als letzter Spieler belegt habt."
+"das Ihr als letzter Spieler belegt habt. Ein neutrales Boot ist eines, das "
+"noch kein Spieler belegt hat."
 
 msgid "Allows the caster to magically transport to a nearby location."
 msgstr ""
