@@ -3493,7 +3493,7 @@ msgid "Disable All Items"
 msgstr ""
 
 msgid "There are no secondary skills to select from."
-msgstr ""
+msgstr "Няма дапаможных ўменняў, якія можна выбраць."
 
 msgid "Select Skill:"
 msgstr "Выберыце ўменне:"
@@ -3505,7 +3505,7 @@ msgid "Select Spell:"
 msgstr "Выберыце чары:"
 
 msgid "There are no artifacts to select from."
-msgstr ""
+msgstr "Няма артэфактаў, якія можна выбраць."
 
 msgid "Select Artifact:"
 msgstr "Выберыце артэфакт:"
@@ -3599,7 +3599,7 @@ msgid "%{mineName} appearance:"
 msgstr "%{mineName}, вонкавы выгляд:"
 
 msgid "Click to select the color."
-msgstr ""
+msgstr "Націсніце, каб выбраць колер."
 
 msgid "Click to select %{object} as the resource generator to be placed."
 msgstr ""
@@ -3904,7 +3904,7 @@ msgid "Random Town Name"
 msgstr "Выпадковая назва горада"
 
 msgid "BANNED SPELLS"
-msgstr ""
+msgstr "ЗАБАРОНЕНЫЯ ЧАРЫ"
 
 msgid "Click to accept the changes made."
 msgstr ""
@@ -3916,7 +3916,7 @@ msgid "Click to ban spells from appearing in the Mage Guild."
 msgstr ""
 
 msgid "Banned Spells"
-msgstr ""
+msgstr "Забароненыя чары"
 
 msgid "Select spells that will appear in the Mage Guild."
 msgstr ""
@@ -4023,7 +4023,7 @@ msgid "Set %{resource-type} Count:"
 msgstr "Укажыце колькасць рэсурсу \"%{resource-type}\":"
 
 msgid "Message:"
-msgstr ""
+msgstr "Паведамленне:"
 
 msgid "Click to save the Event properties."
 msgstr ""
@@ -4032,7 +4032,7 @@ msgid "No resources will be given as a reward."
 msgstr ""
 
 msgid "Resources"
-msgstr ""
+msgstr "Рэсурсы"
 
 msgid "Resources will be given as a reward."
 msgstr ""
@@ -4090,7 +4090,7 @@ msgid "No artifact will be given by the event."
 msgstr ""
 
 msgid "Delete Artifact"
-msgstr ""
+msgstr "Выдаліць артэфакт"
 
 msgid "Delete an artifact from the event."
 msgstr ""
@@ -4099,17 +4099,16 @@ msgid "No Secondary Skill will be given by the event."
 msgstr ""
 
 msgid "Secondary Skill"
-msgstr ""
+msgstr "Дапаможнае уменне"
 
 msgid "Delete Secondary Skill"
-msgstr ""
+msgstr "Выдаліць дапаможнае уменне"
 
 msgid "Delete the Secondary Skill from the event."
 msgstr ""
 
-#, fuzzy
 msgid "Delete Monsters"
-msgstr "Выберыце істот:"
+msgstr "Выдаліць істоты"
 
 #, fuzzy
 msgid "Delete the monsters from the event."
@@ -4198,7 +4197,7 @@ msgid ""
 msgstr ""
 
 msgid "Start Map"
-msgstr ""
+msgstr "Згуляць мапу"
 
 msgid ""
 "Do you wish to leave the Editor and start the map? (Any unsaved changes to "
@@ -4251,7 +4250,7 @@ msgid "%{object} has no properties to change."
 msgstr "Аб’ект \"%{object}\" не мае ўласцівасцей, якія можна змяніць."
 
 msgid "This artifact"
-msgstr ""
+msgstr "Гэты артэфакт"
 
 msgid "The total number of obelisks is %{count}."
 msgstr ""
@@ -4305,6 +4304,7 @@ msgstr ""
 msgid "Are you sure you want to overwrite the existing map?"
 msgstr "Сапраўды хочаце перазапісаць існуючую мапу?"
 
+# Show only the map name.
 msgid "Map saved to: "
 msgstr " "
 
@@ -4387,13 +4387,11 @@ msgstr "Героі"
 msgid "Towns"
 msgstr "Гарады"
 
-#, fuzzy
 msgid "editorDetailMode|Edit"
-msgstr "Уласцівасці аб’ектаў"
+msgstr "Паправіць"
 
-#, fuzzy
 msgid "editorDetailMode|Move"
-msgstr "Уласцівасці аб’ектаў"
+msgstr "Перамясціць"
 
 #, fuzzy
 msgid "editorDetailMode|Copy"
@@ -4598,9 +4596,8 @@ msgstr ""
 msgid "View the editor system options, which let you customize the editor."
 msgstr ""
 
-#, fuzzy
 msgid "Supported languages:"
-msgstr "Падтрымайце нас на"
+msgstr "Падтрымлівыя мовы:"
 
 msgid "Language"
 msgstr "Мова"
@@ -4781,7 +4778,7 @@ msgid "LANGUAGE"
 msgstr "МОВА"
 
 msgid "map|ABOUT"
-msgstr ""
+msgstr "АБ"
 
 msgid "Change Map Name:"
 msgstr "Змяніць назву мапы:"
@@ -4790,7 +4787,7 @@ msgid "Change Map Description:"
 msgstr "Змяніць апісанне мапы:"
 
 msgid "map|About"
-msgstr ""
+msgstr "Аб"
 
 msgid "Click to edit custom rumors."
 msgstr "Націсніце, каб паправіць дададзеныя ў сцэнар чуткі."
@@ -4856,9 +4853,8 @@ msgid ""
 "Radius %{radius}"
 msgstr "%{count} рэсурсу \"%{resource}\""
 
-#, fuzzy
 msgid "Random hero"
-msgstr "Выпадковы горад"
+msgstr "Выпадковы герой"
 
 msgid "Animation"
 msgstr "Анімацыя"
@@ -5410,9 +5406,8 @@ msgstr ""
 msgid "autoPlaytest|Animation"
 msgstr "Анімацыя"
 
-#, fuzzy
 msgid "autoPlaytest|Animation speed:"
-msgstr "Анімацыя"
+msgstr "Хуткасць анімацыі"
 
 msgid "Set animation speed during playthrough."
 msgstr ""
@@ -5945,9 +5940,8 @@ msgstr "захаваць гульню"
 msgid "hotkey|quick save"
 msgstr "хуткае захаванне"
 
-#, fuzzy
 msgid "hotkey|restart game"
-msgstr "звычайная гульня"
+msgstr "перагуляць нанова"
 
 msgid "hotkey|next hero"
 msgstr "пераключыцца на наступнага героя"
@@ -7097,7 +7091,7 @@ msgid "Greek"
 msgstr "Грэчаская"
 
 msgid "Esperanto"
-msgstr ""
+msgstr "Эсперанта"
 
 msgid "Slow"
 msgstr "Павольныя"
@@ -9846,16 +9840,16 @@ msgid "resource_density|Abundant"
 msgstr ""
 
 msgid "monster_strength|Weak"
-msgstr ""
+msgstr "Слабая"
 
 msgid "monster_strength|Normal"
 msgstr "Нармальная"
 
 msgid "monster_strength|Strong"
-msgstr ""
+msgstr "Моцная"
 
 msgid "monster_strength|Deadly"
-msgstr ""
+msgstr "Смяротная"
 
 msgid "maps|Small"
 msgstr "Малая"
@@ -9903,7 +9897,7 @@ msgid "This space for rent."
 msgstr "На гэтым месцы магла быць ваша рэклама."
 
 msgid "No object"
-msgstr ""
+msgstr "Няма аб’екта"
 
 msgid "Alchemist Lab"
 msgstr "Алхімічная лабараторыя"
@@ -10266,7 +10260,6 @@ msgstr "Чорны кот"
 msgid "Barrel"
 msgstr "Бочка"
 
-#, fuzzy
 msgid "Abyss"
 msgstr "Бездань"
 
@@ -13103,6 +13096,3 @@ msgstr "А ён ёй... А яна яму... А ён ёй на тое..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Невядомая сіла ўваскрашаецца..."
-
-#~ msgid "Conditions:"
-#~ msgstr "Умовы:"
