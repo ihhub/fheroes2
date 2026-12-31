@@ -4778,7 +4778,7 @@ msgid "LANGUAGE"
 msgstr "МОВА"
 
 msgid "map|ABOUT"
-msgstr "АБ"
+msgstr "АБ МАПЕ"
 
 msgid "Change Map Name:"
 msgstr "Змяніць назву мапы:"
