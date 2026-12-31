@@ -4395,7 +4395,8 @@ msgstr "Перамясціць"
 
 #, fuzzy
 msgid "editorDetailMode|Copy"
-msgstr "Уласцівасці аб’ектаў"
+msgid "editorDetailMode|Copy"
+msgstr "Капіраваць"
 
 msgid "editorErasure|Mountains"
 msgstr "Горы"
