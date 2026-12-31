@@ -4108,7 +4108,7 @@ msgid "Delete the Secondary Skill from the event."
 msgstr ""
 
 msgid "Delete Monsters"
-msgstr "Выдаліць істоты"
+msgstr "Выдаліць істот"
 
 #, fuzzy
 msgid "Delete the monsters from the event."
