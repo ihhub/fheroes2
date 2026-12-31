@@ -4393,8 +4393,6 @@ msgstr "Паправіць"
 msgid "editorDetailMode|Move"
 msgstr "Перамясціць"
 
-#, fuzzy
-msgid "editorDetailMode|Copy"
 msgid "editorDetailMode|Copy"
 msgstr "Капіраваць"
 
