@@ -4787,7 +4787,7 @@ msgid "Change Map Description:"
 msgstr "Змяніць апісанне мапы:"
 
 msgid "map|About"
-msgstr "Аб"
+msgstr "Аб мапе"
 
 msgid "Click to edit custom rumors."
 msgstr "Націсніце, каб паправіць дададзеныя ў сцэнар чуткі."
