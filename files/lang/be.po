@@ -5407,7 +5407,7 @@ msgid "autoPlaytest|Animation"
 msgstr "Анімацыя"
 
 msgid "autoPlaytest|Animation speed:"
-msgstr "Хуткасць анімацыі"
+msgstr "Хуткасць анімацыі:"
 
 msgid "Set animation speed during playthrough."
 msgstr ""
