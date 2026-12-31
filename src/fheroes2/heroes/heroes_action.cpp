@@ -3744,52 +3744,49 @@ namespace
             Dialog::OK, elementUI );
     }
 
-    // This function returns the direction to the object tiles from the given tile index.
-    int getObjectDirection( const int32_t tileIndex, const MP2::MapObjectType objectType )
+    int getBoatDirectionForAbyss( const int32_t tileIndex, const MP2::MapObjectType objectType )
     {
+        assert( objectType == MP2::OBJ_ABYSS );
+
+        const uint32_t objectUID = Maps::getObjectUid( world.getTile( tileIndex ), objectType );
+        assert( objectUID != 0 );
+
         int32_t directions = 0;
 
-        for ( const int32_t direction : Direction::allNeighboringDirections ) {
+        for ( const int32_t direction : { Direction::TOP, Direction::LEFT, Direction::RIGHT, Direction::BOTTOM } ) {
             if ( !Maps::isValidDirection( tileIndex, direction ) ) {
                 continue;
             }
 
             const int32_t index = Maps::GetDirectionIndex( tileIndex, direction );
-
-            if ( world.getTile( index ).getMainObjectType() == objectType ) {
-                directions |= direction;
+            const uint32_t uid = Maps::getObjectUid( world.getTile( index ), objectType );
+            if ( uid != objectUID ) {
+                continue;
             }
+
+            directions |= direction;
         }
 
-        if ( ( directions & Direction::TOP_LEFT ) == Direction::TOP_LEFT && ( directions & Direction::TOP_RIGHT ) == Direction::TOP_RIGHT ) {
-            return Direction::TOP;
-        }
-        if ( ( directions & Direction::BOTTOM_LEFT ) == Direction::BOTTOM_LEFT && ( directions & Direction::BOTTOM_RIGHT ) == Direction::BOTTOM_RIGHT ) {
-            return Direction::BOTTOM;
-        }
-        if ( ( directions & Direction::TOP_LEFT ) == Direction::TOP_LEFT && ( directions & Direction::BOTTOM_LEFT ) == Direction::BOTTOM_LEFT ) {
-            return Direction::LEFT;
-        }
-        if ( ( directions & Direction::TOP_RIGHT ) == Direction::TOP_RIGHT && ( directions & Direction::BOTTOM_RIGHT ) == Direction::BOTTOM_RIGHT ) {
-            return Direction::RIGHT;
-        }
-        if ( ( directions & Direction::TOP_LEFT ) == Direction::TOP_LEFT ) {
+        if ( ( directions & ( Direction::TOP | Direction::LEFT ) ) == ( Direction::TOP | Direction::LEFT ) ) {
             return Direction::TOP_LEFT;
         }
-        if ( ( directions & Direction::TOP_RIGHT ) == Direction::TOP_RIGHT ) {
+
+        if ( ( directions & ( Direction::TOP | Direction::RIGHT ) ) == ( Direction::TOP | Direction::RIGHT ) ) {
             return Direction::TOP_RIGHT;
         }
-        if ( ( directions & Direction::BOTTOM_RIGHT ) == Direction::BOTTOM_RIGHT ) {
+
+        if ( ( directions & ( Direction::BOTTOM | Direction::RIGHT ) ) == ( Direction::BOTTOM | Direction::RIGHT ) ) {
             return Direction::BOTTOM_RIGHT;
         }
-        if ( ( directions & Direction::BOTTOM_LEFT ) == Direction::BOTTOM_LEFT ) {
+
+        if ( ( directions & ( Direction::BOTTOM | Direction::LEFT ) ) == ( Direction::BOTTOM | Direction::LEFT ) ) {
             return Direction::BOTTOM_LEFT;
         }
 
         return Direction::CENTER;
     }
 
-    void actionToAbyss( Heroes & hero, const MP2::MapObjectType objectType, int32_t dstIndex )
+    void actionToAbyss( Heroes & hero, const MP2::MapObjectType objectType, const int32_t dstIndex )
     {
         DEBUG_LOG( DBG_GAME, DBG_INFO, hero.GetName() )
 
@@ -3802,7 +3799,7 @@ namespace
             return;
         }
 
-        const int centerDirection = getObjectDirection( dstIndex, objectType );
+        const int centerDirection = getBoatDirectionForAbyss( dstIndex, objectType );
         hero.setDirection( centerDirection );
 
         // The main tile of the object (the bottom-left active tile) contains the object's metadata.
