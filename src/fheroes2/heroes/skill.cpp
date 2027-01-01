@@ -279,6 +279,26 @@ const char * Skill::Primary::String( const int skillType )
     return "Unknown";
 }
 
+const char * Skill::Primary::DoubleLinedString( const int skillType )
+{
+    switch ( skillType ) {
+    case ATTACK:
+        return _( "doubleLined|Attack Skill" );
+    case DEFENSE:
+        return _( "doubleLined|Defense Skill" );
+    case POWER:
+        return _( "doubleLined|Spell Power" );
+    case KNOWLEDGE:
+        return _( "doubleLined|Knowl-\nedge" );
+    default:
+        // Are you sure that you are passing the correct skill type?
+        assert( 0 );
+        break;
+    }
+
+    return "Unknown";
+}
+
 std::string Skill::Primary::StringDescription( int skill, const Heroes * hero )
 {
     std::string res;

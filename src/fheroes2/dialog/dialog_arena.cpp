@@ -140,17 +140,17 @@ int Dialog::SelectSkillFromArena()
     // info texts
     const int32_t skillTextWidth = 60;
 
-    fheroes2::Text text( Skill::Primary::String( Skill::Primary::ATTACK ), fheroes2::FontType::smallWhite() );
+    fheroes2::Text text( Skill::Primary::DoubleLinedString( Skill::Primary::ATTACK ), fheroes2::FontType::smallWhite() );
     dst_pt.x = rect1.x + ( rect1.width - skillTextWidth ) / 2;
     dst_pt.y = rect1.y + rect1.height + 5;
     text.draw( dst_pt.x, dst_pt.y + 2, skillTextWidth, display );
 
-    text.set( Skill::Primary::String( Skill::Primary::DEFENSE ), fheroes2::FontType::smallWhite() );
+    text.set( Skill::Primary::DoubleLinedString( Skill::Primary::DEFENSE ), fheroes2::FontType::smallWhite() );
     dst_pt.x = rect2.x + ( rect2.width - skillTextWidth ) / 2;
     dst_pt.y = rect2.y + rect2.height + 5;
     text.draw( dst_pt.x, dst_pt.y + 2, skillTextWidth, display );
 
-    text.set( Skill::Primary::String( Skill::Primary::POWER ), fheroes2::FontType::smallWhite() );
+    text.set( Skill::Primary::DoubleLinedString( Skill::Primary::POWER ), fheroes2::FontType::smallWhite() );
     dst_pt.x = rect3.x + ( rect3.width - skillTextWidth ) / 2;
     dst_pt.y = rect3.y + rect3.height + 5;
     text.draw( dst_pt.x, dst_pt.y + 2, skillTextWidth, display );

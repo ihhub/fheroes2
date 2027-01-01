@@ -183,6 +183,7 @@ namespace Skill
         }
 
         static const char * String( const int skillType );
+        static const char * DoubleLinedString( const int skillType );
         static std::string StringDescription( int, const Heroes * );
         static int GetInitialSpell( int race );
         static int getHeroDefaultSkillValue( const int skill, const int race );
