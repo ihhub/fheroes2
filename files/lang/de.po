@@ -727,7 +727,7 @@ msgid "Damage: %{max}"
 msgstr "Schaden: %{max}"
 
 msgid "Damage: %{min} - %{max}"
-msgstr "Schäden: %{min} - %{max}"
+msgstr "Schaden: %{min} - %{max}"
 
 msgid "Perish: %{max}"
 msgstr "Sterben: %{max}"
