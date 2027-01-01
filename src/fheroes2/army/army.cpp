@@ -24,6 +24,7 @@
 #include "army.h"
 
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <map>
@@ -1173,11 +1174,33 @@ void Army::setFromTile( const Maps::Tile & tile )
         break;
 
     case MP2::OBJ_ABYSS:
-        at( 0 )->Set( Monster::WATER_ELEMENT, 2 );
-        at( 1 )->Set( Monster::WATER_ELEMENT, 4 );
-        at( 2 )->Set( Monster::WATER_ELEMENT, 6 );
-        at( 3 )->Set( Monster::WATER_ELEMENT, 4 );
-        at( 4 )->Set( Monster::WATER_ELEMENT, 2 );
+        // Set the Abyss guardians count by the amount of monsters in the reward.
+        switch ( tile.metadata()[2] ) {
+        case 1:
+            at( 0 )->Set( Monster::WATER_ELEMENT, 1 );
+            at( 1 )->Set( Monster::WATER_ELEMENT, 3 );
+            at( 2 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, 3 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, 1 );
+            break;
+        case 2:
+            at( 0 )->Set( Monster::WATER_ELEMENT, 2 );
+            at( 1 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 2 )->Set( Monster::WATER_ELEMENT, 6 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, 2 );
+            break;
+        case 3:
+            at( 0 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 1 )->Set( Monster::WATER_ELEMENT, 7 );
+            at( 2 )->Set( Monster::WATER_ELEMENT, 8 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, 7 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, 4 );
+            break;
+        default:
+            // You have changed the possible amount of monsters in the reward? Update the guardians set logic!
+            assert( 0 );
+        }
         break;
 
     default:
