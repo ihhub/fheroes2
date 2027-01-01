@@ -2000,7 +2000,7 @@ std::string Castle::String() const
     return os.str();
 }
 
-int Castle::GetPowerModificator( std::string * strs ) const
+int Castle::GetPowerModifier( std::string * strs ) const
 {
     int result = 0;
 
@@ -2016,7 +2016,7 @@ int Castle::GetPowerModificator( std::string * strs ) const
     return result;
 }
 
-int Castle::GetMoraleModificator( std::string * strs ) const
+int Castle::GetMoraleModifier( std::string * strs ) const
 {
     int result = Morale::NORMAL;
 
@@ -2045,7 +2045,7 @@ int Castle::GetMoraleModificator( std::string * strs ) const
     return result;
 }
 
-int Castle::GetLuckModificator( std::string * strs ) const
+int Castle::GetLuckModifier( std::string * strs ) const
 {
     int result = Luck::NORMAL;
 

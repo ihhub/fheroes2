@@ -2072,8 +2072,8 @@ void AI::HeroesAction( Heroes & hero, const int32_t dst_index )
         AIToMagellanMaps( hero, dst_index );
         break;
 
-    case MP2::OBJ_MAELSTROM:
-        // TODO: Add a logic for visiting the Maelstrom object.
+    case MP2::OBJ_ABYSS:
+        // TODO: Add a logic for visiting the Abyss object.
         break;
 
     case MP2::OBJ_STONE_LITHS:

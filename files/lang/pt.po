@@ -2811,8 +2811,10 @@ msgstr "Total: "
 msgid "Need: "
 msgstr "Necessário: "
 
-msgid "Restart Game"
-msgstr "Reiniciar Jogo"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Houve um problema durante o salvamento."
@@ -2828,6 +2830,9 @@ msgstr "Carregar Jogo"
 
 msgid "Load a previously saved game."
 msgstr "Carregar um jogo salvo anteriormente."
+
+msgid "Restart Game"
+msgstr "Reiniciar Jogo"
 
 msgid "Restart the scenario."
 msgstr "Reiniciar o cenário."
@@ -2849,6 +2854,9 @@ msgstr "Sair"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Sair do Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Você tem certeza de que deseja reiniciar este cenário?"
 
 msgid "Change the language of the game."
 msgstr "Altera o idioma do jogo."
@@ -4253,9 +4261,8 @@ msgstr "Esse artefato"
 msgid "The total number of obelisks is %{count}."
 msgstr "O número total de obeliscos é %{count}."
 
-#, fuzzy
-msgid "Set Maelstrom Radius:"
-msgstr "Definir raio de patrulha em ladrilhos:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "Não há jogadores no mapa, então ninguém pode possuir este objeto."
@@ -4495,7 +4502,8 @@ msgstr "Mover objetos no Mapa de Aventura."
 msgid "Copy objects on the Adventure Map."
 msgstr "Copiar objetos no Mapa de Aventura."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Alternar a exclusão de objetos %{type}."
 
 msgid ""
@@ -5536,6 +5544,14 @@ msgstr ""
 "Classificação:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Falha ao carregar o Cenário da Campanha"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+"Por favor, certifique-se de que os arquivos de campanha estejam corretos e "
+"presentes."
+
 msgid "Start the selected scenario."
 msgstr "Iniciar o cenário selecionado."
 
@@ -5568,17 +5584,6 @@ msgstr ""
 "Você alterou a dificuldade da campanha. A pontuação final será calculada "
 "combase apenas no nível de dificuldade mais baixo de um cenário concluído "
 "durantea campanha. Deseja prosseguir?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Você tem certeza de que deseja reiniciar este cenário?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Falha ao carregar o Cenário da Campanha"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr ""
-"Por favor, certifique-se de que os arquivos de campanha estejam corretos e "
-"presentes."
 
 msgid "Days spent"
 msgstr "Dias passados"
@@ -5961,6 +5966,10 @@ msgstr "salvar jogo"
 
 msgid "hotkey|quick save"
 msgstr "salvamento rápido"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "jogo padrão"
 
 msgid "hotkey|next hero"
 msgstr "próximo herói"
@@ -8729,7 +8738,7 @@ msgstr ""
 "foge.Pelo menos, o riso de sua desgraça eleva o moral de suas tropas."
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -8742,13 +8751,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
@@ -10264,8 +10279,9 @@ msgstr "Gato Preto"
 msgid "Barrel"
 msgstr "Barril"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "O Abismo"
 
 msgid "randomRace|level 1 creatures"
 msgstr "criaturas de nível 1"
@@ -13073,6 +13089,10 @@ msgstr ""
 
 msgid "An unknown force is being resurrected..."
 msgstr "Uma força misteriosa está ressuscitando..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Definir raio de patrulha em ladrilhos:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Condições:"

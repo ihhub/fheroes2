@@ -2547,13 +2547,13 @@ namespace Interface
 
                     fheroes2::showStandardTextMessage( MP2::StringObject( objectType ), std::move( str ), Dialog::OK );
                 }
-                else if ( objectType == MP2::OBJ_MAELSTROM ) {
+                else if ( objectType == MP2::OBJ_ABYSS ) {
                     assert( _mapFormat.valueMetadata.find( object.id ) != _mapFormat.valueMetadata.end() );
 
                     auto & originalRadius = _mapFormat.valueMetadata[object.id].count;
                     int32_t radius = originalRadius;
 
-                    if ( Dialog::SelectCount( _( "Set Maelstrom Radius:" ), 0, 30, radius, 1 ) && ( radius != originalRadius ) ) {
+                    if ( Dialog::SelectCount( _( "Set radius for resurfacing of boat:" ), 0, 30, radius, 1 ) && ( radius != originalRadius ) ) {
                         fheroes2::ActionCreator action( _historyManager, _mapFormat, fheroes2::ActionCreator::ActionType::VALUE_METADATA );
                         originalRadius = radius;
                         action.commit();
@@ -2975,7 +2975,7 @@ namespace Interface
             assert( insertedObject.group == groupType && insertedObject.index == static_cast<uint32_t>( objectType ) );
 
             if ( const auto & objectInfo = Maps::getObjectInfo( groupType, objectType ); objectInfo.objectType == MP2::OBJ_RESOURCE ) {
-                assert( _mapFormat.valueMetadata.find( insertedObject.id ) == _mapFormat.valueMetadata.end() );
+                // We cannot assert existence of metadata as we initially allowed resources without it and now we use it.
 
                 // Zero resource value means the default value for the resource that is generated when starting the map.
                 _mapFormat.valueMetadata[insertedObject.id].count = 0;

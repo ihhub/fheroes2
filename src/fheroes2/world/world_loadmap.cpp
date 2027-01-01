@@ -1147,7 +1147,7 @@ bool World::loadResurrectionMap( const std::string & filename )
 
                     map_objects.add( std::move( signObject ) );
                 }
-                else if ( waterObjects[object.index].objectType == MP2::OBJ_MAELSTROM ) {
+                else if ( waterObjects[object.index].objectType == MP2::OBJ_ABYSS ) {
 #if defined( WITH_DEBUG )
                     valueMetadataUIDs.emplace( object.id );
 #endif
@@ -1156,7 +1156,7 @@ bool World::loadResurrectionMap( const std::string & filename )
                     tileData[0] = map.valueMetadata[object.id].count;
 
                     // Set random monsters of level 6.
-                    const std::vector<int> monsters{ Monster::GIANT, Monster::PHOENIX, Monster::CYCLOPS };
+                    const std::vector<int> monsters{ Monster::GIANT, Monster::BONE_DRAGON, Monster::CYCLOPS };
                     tileData[1] = static_cast<uint32_t>( Rand::Get( monsters ) );
                     tileData[2] = Rand::Get( 1, 3 );
                 }
@@ -1634,8 +1634,8 @@ bool World::updateTileMetadata( Maps::Tile & tile, const MP2::MapObjectType obje
         break;
     }
 
-    case MP2::OBJ_MAELSTROM:
-        // The Maelstrom metadata is set on map load and used directly in hero actions code. Metadata should not be reset here!
+    case MP2::OBJ_ABYSS:
+        // The Abyss metadata is set on map load and used directly in hero actions code. Metadata should not be reset here!
         break;
 
     default:

@@ -24,6 +24,7 @@
 #include "army.h"
 
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <map>
@@ -1172,12 +1173,34 @@ void Army::setFromTile( const Maps::Tile & tile )
         at( 3 )->Set( Monster::EARTH_ELEMENT, 2 );
         break;
 
-    case MP2::OBJ_MAELSTROM:
-        at( 0 )->Set( Monster::WATER_ELEMENT, 2 );
-        at( 1 )->Set( Monster::WATER_ELEMENT, 4 );
-        at( 2 )->Set( Monster::WATER_ELEMENT, 6 );
-        at( 3 )->Set( Monster::WATER_ELEMENT, 4 );
-        at( 4 )->Set( Monster::WATER_ELEMENT, 2 );
+    case MP2::OBJ_ABYSS:
+        // Set the Abyss guardians count by the amount of monsters in the reward.
+        switch ( tile.metadata()[2] ) {
+        case 1:
+            at( 0 )->Set( Monster::WATER_ELEMENT, 1 );
+            at( 1 )->Set( Monster::WATER_ELEMENT, 3 );
+            at( 2 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, 3 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, 1 );
+            break;
+        case 2:
+            at( 0 )->Set( Monster::WATER_ELEMENT, 2 );
+            at( 1 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 2 )->Set( Monster::WATER_ELEMENT, 6 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, 2 );
+            break;
+        case 3:
+            at( 0 )->Set( Monster::WATER_ELEMENT, 4 );
+            at( 1 )->Set( Monster::WATER_ELEMENT, 7 );
+            at( 2 )->Set( Monster::WATER_ELEMENT, 8 );
+            at( 3 )->Set( Monster::WATER_ELEMENT, 7 );
+            at( 4 )->Set( Monster::WATER_ELEMENT, 4 );
+            break;
+        default:
+            // You have changed the possible amount of monsters in the reward? Update the guardians set logic!
+            assert( 0 );
+        }
         break;
 
     default:
@@ -1208,18 +1231,18 @@ PlayerColor Army::GetColor() const
 int Army::GetLuck() const
 {
     const HeroBase * currentCommander = GetCommander();
-    return currentCommander != nullptr ? currentCommander->GetLuck() : GetLuckModificator( nullptr );
+    return currentCommander != nullptr ? currentCommander->GetLuck() : GetLuckModifier( nullptr );
 }
 
-int Army::GetLuckModificator( std::string * strs ) const
+int Army::GetLuckModifier( std::string * strs ) const
 {
     int result = Luck::NORMAL;
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetLuckModificator( strs );
+        result += castle->GetLuckModifier( strs );
     }
 
     return result;
@@ -1228,10 +1251,10 @@ int Army::GetLuckModificator( std::string * strs ) const
 int Army::GetMorale() const
 {
     const HeroBase * currentCommander = GetCommander();
-    return currentCommander != nullptr ? currentCommander->GetMorale() : GetMoraleModificator( nullptr );
+    return currentCommander != nullptr ? currentCommander->GetMorale() : GetMoraleModifier( nullptr );
 }
 
-int Army::GetMoraleModificator( std::string * strs ) const
+int Army::GetMoraleModifier( std::string * strs ) const
 {
     // different race penalty
     std::set<int> races;
@@ -1245,11 +1268,11 @@ int Army::GetMoraleModificator( std::string * strs ) const
 
     int result = Morale::NORMAL;
 
-    // check castle modificator
+    // check castle modifier
     const Castle * castle = inCastle();
 
     if ( castle ) {
-        result += castle->GetMoraleModificator( strs );
+        result += castle->GetMoraleModifier( strs );
     }
 
     // artifact "Arm of the Martyr" adds the undead morale penalty

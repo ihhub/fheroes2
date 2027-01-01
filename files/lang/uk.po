@@ -2808,8 +2808,10 @@ msgstr "Загалом: "
 msgid "Need: "
 msgstr "Потрібно: "
 
-msgid "Restart Game"
-msgstr "Перезапустити гру"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Під час збереження виникла проблема."
@@ -2825,6 +2827,9 @@ msgstr "Завантажити Гру"
 
 msgid "Load a previously saved game."
 msgstr "Завантажити раніше збережену гру."
+
+msgid "Restart Game"
+msgstr "Перезапустити гру"
 
 msgid "Restart the scenario."
 msgstr "Перезапустити сценарій."
@@ -2846,6 +2851,9 @@ msgstr "Вихід"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Залишити Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Ви впевнені, що хочете перезапустити цей сценарій?"
 
 msgid "Change the language of the game."
 msgstr "Змінити мову гри."
@@ -4232,9 +4240,8 @@ msgstr "Цей артефакт"
 msgid "The total number of obelisks is %{count}."
 msgstr "Загальна кількість обелісків - %{count}."
 
-#, fuzzy
-msgid "Set Maelstrom Radius:"
-msgstr "Встановити радіус патрулювання в стільниках:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "На мапі немає гравців, тому ніхто не може володіти цим об'єктом."
@@ -4469,7 +4476,8 @@ msgstr "Переміщати об’єкти на мапі пригод."
 msgid "Copy objects on the Adventure Map."
 msgstr "Копіювати об’єкти на мапі пригод."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "Видалити %{type}."
 
 msgid ""
@@ -5535,6 +5543,12 @@ msgstr ""
 "Рейтинг:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Помилка завантаження сценарію кампанії"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Будь ласка, переконайтеся, що файли кампанії правильні та присутні."
+
 msgid "Start the selected scenario."
 msgstr "Почати вибраний сценарій."
 
@@ -5567,15 +5581,6 @@ msgstr ""
 "Ви змінили складність кампанії. Рекорд буде розраховано виключно на основі "
 "найнижчого рівня складності для завершеного сценарію під час проходження "
 "кампанії. Бажаєте продовжити?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Ви впевнені, що хочете перезапустити цей сценарій?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Помилка завантаження сценарію кампанії"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Будь ласка, переконайтеся, що файли кампанії правильні та присутні."
 
 msgid "Days spent"
 msgstr "Витрачено днів"
@@ -5959,6 +5964,10 @@ msgstr "зберегти гру"
 
 msgid "hotkey|quick save"
 msgstr "швидке збереження"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "звичайна гра"
 
 msgid "hotkey|next hero"
 msgstr "наступний герой"
@@ -8697,7 +8706,7 @@ msgstr ""
 "над вашою невдачею піднімає дух ваших солдатів."
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -8710,13 +8719,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
@@ -10234,8 +10249,9 @@ msgstr "Чорний Кіт"
 msgid "Barrel"
 msgstr "Бочка"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "Безодня"
 
 msgid "randomRace|level 1 creatures"
 msgstr "істоти 1-го рівня"
@@ -13001,6 +13017,10 @@ msgstr ""
 
 msgid "An unknown force is being resurrected..."
 msgstr "Невідома сила постає знов..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Встановити радіус патрулювання в стільниках:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Умови:"

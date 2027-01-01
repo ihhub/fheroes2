@@ -67,6 +67,7 @@ namespace
         "knight_castle_left_farm.image",
         "lean-to-diff-part1.image",
         "lean-to-diff-part2.image",
+        // TODO: rename maelstrom into abyss.
         "maelstrom_animation_0_x0_y0.image",
         "maelstrom_animation_0_x0_y1.image",
         "maelstrom_animation_0_x1_y0.image",
@@ -198,6 +199,10 @@ namespace
         "market_icon_evil.image",
         "market_icon_good.image",
         "mass-dispel-contour.image",
+        "mercenary_camp_snow_-2.image",
+        "mercenary_camp_snow_-1.image",
+        "mercenary_camp_snow_0.image",
+        "mercenary_camp_snow_+1.image",
         "missing_sphinx_part.image",
         "monocle.image",
         "observation_tower_desert_bottom_part.image",
@@ -213,7 +218,7 @@ namespace
         "sleeping_hero_icon_small_good.image",
         "sleeping_hero_icon_small_evil.image",
         "sorceress_castle_captain_quarter_left_side.image",
-        // TODO: rename steaming scroll.
+        // TODO: rename steaming scroll into scroll of the depth.
         "steaming-scroll-artifact.image",
         "steaming-scroll-artifact-small.image",
         "steaming-scroll-adv-artifact-main.image",
@@ -250,6 +255,8 @@ namespace
         "underwater_battlefield_bubbles_7.image",
         "underwater_battlefield_bubbles_8.image",
         "underwater_battlefield_bubbles_9.image",
+        "witch_doctor_hut_snow_bottom_part.image",
+        "witch_doctor_hut_snow_top_part.image",
         "wizard_bay_diff_to_twnzdock.image",
         "wizard_bay_diff_to_twnzdock_animation_0.image",
         "wizard_bay_diff_to_twnzdock_animation_1.image",

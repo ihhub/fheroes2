@@ -2794,8 +2794,10 @@ msgstr "Összesen: "
 msgid "Need: "
 msgstr "Szükséges: "
 
-msgid "Restart Game"
-msgstr "Újrajátszás"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Valami szösz került a gépezetbe mentés közben."
@@ -2811,6 +2813,9 @@ msgstr "Játék betöltése"
 
 msgid "Load a previously saved game."
 msgstr "Mentett játék betöltése."
+
+msgid "Restart Game"
+msgstr "Újrajátszás"
 
 msgid "Restart the scenario."
 msgstr "Küldetés újraindítása."
@@ -2832,6 +2837,9 @@ msgstr "Kilépés"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Kilépés a Heroes of Might and Magic II-ből."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Biztosan újra akarod indítani a küldetést?"
 
 msgid "Change the language of the game."
 msgstr "A játék nyelvének megváltoztatása."
@@ -4224,9 +4232,8 @@ msgstr "Ez a varázstárgy"
 msgid "The total number of obelisks is %{count}."
 msgstr "Az obeliszkek száma összesen: %{count}."
 
-#, fuzzy
-msgid "Set Maelstrom Radius:"
-msgstr "Járőrözési sugár beállítása:"
+msgid "Set radius for resurfacing of boat:"
+msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
 msgstr "A pályán nincs játékos, ezért ez az objektum senkié sem lehet."
@@ -4466,7 +4473,8 @@ msgstr "Tárgyak mozgatása a kalandtérképen."
 msgid "Copy objects on the Adventure Map."
 msgstr "Tárgyak másolása a kalandtérképen."
 
-msgid "Toggle the erasure of %{type} objects."
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
 msgstr "%{type} tárgyak törlésének kapcsolója."
 
 msgid ""
@@ -5504,6 +5512,12 @@ msgstr ""
 "Besorolás:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "A hadjárat küldetésének betöltése sikertelen"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Bizonyosodj meg róla, hogy a hadjárat fájljai épek és mind megvannak."
+
 msgid "Start the selected scenario."
 msgstr "A kiválasztott küldetés indítása."
 
@@ -5536,15 +5550,6 @@ msgstr ""
 "Alacsonyabb nehézségi szintre állítottad a hadjáratot. Számolnod kell azzal, "
 "hogy a végső pontszámítás csak a gyengébb fokozatnak megfelelő pontok "
 "alapján történik majd. Így is végre akarod hajtani?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Biztosan újra akarod indítani a küldetést?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "A hadjárat küldetésének betöltése sikertelen"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Bizonyosodj meg róla, hogy a hadjárat fájljai épek és mind megvannak."
 
 msgid "Days spent"
 msgstr "Nap eltelt"
@@ -5928,6 +5933,10 @@ msgstr "játék mentése"
 
 msgid "hotkey|quick save"
 msgstr "gyors mentés"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "normál játék"
 
 msgid "hotkey|next hero"
 msgstr "következő hős"
@@ -8638,7 +8647,7 @@ msgstr ""
 "jót nevetnek a balszerencsétlenkedéseden, ami felvidítja őket."
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -8651,13 +8660,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
@@ -10163,8 +10178,9 @@ msgstr "Fekete macska"
 msgid "Barrel"
 msgstr "Hordó"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "A szakadék"
 
 msgid "randomRace|level 1 creatures"
 msgstr "1. szintű lények"
@@ -12929,6 +12945,10 @@ msgstr "A férfi üres fecsegésére a nő így válaszolt: bla-bla-bla..."
 
 msgid "An unknown force is being resurrected..."
 msgstr "Egy ismeretlen erő kelt új életre ..."
+
+#, fuzzy
+#~ msgid "Set Abyss Radius:"
+#~ msgstr "Járőrözési sugár beállítása:"
 
 #~ msgid "Conditions:"
 #~ msgstr "Feltételek:"

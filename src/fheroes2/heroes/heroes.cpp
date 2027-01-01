@@ -906,7 +906,7 @@ int Heroes::GetAttack() const
 
 int Heroes::GetAttack( std::string * text ) const
 {
-    const int result = attack + GetAttackModificator( text );
+    const int result = attack + GetAttackModifier( text );
     return std::clamp( result, 0, 255 );
 }
 
@@ -917,7 +917,7 @@ int Heroes::GetDefense() const
 
 int Heroes::GetDefense( std::string * text ) const
 {
-    const int result = defense + GetDefenseModificator( text );
+    const int result = defense + GetDefenseModifier( text );
     return std::clamp( result, 0, 255 );
 }
 
@@ -928,7 +928,7 @@ int Heroes::GetPower() const
 
 int Heroes::GetPower( std::string * text ) const
 {
-    const int result = power + GetPowerModificator( text );
+    const int result = power + GetPowerModifier( text );
     return std::clamp( result, 1, 255 );
 }
 
@@ -939,7 +939,7 @@ int Heroes::GetKnowledge() const
 
 int Heroes::GetKnowledge( std::string * text ) const
 {
-    const int result = knowledge + GetKnowledgeModificator( text );
+    const int result = knowledge + GetKnowledgeModifier( text );
     return std::clamp( result, 0, 255 );
 }
 
@@ -1044,7 +1044,7 @@ int Heroes::getMoraleWithModifiers( std::string * text ) const
     result += getObjectMoraleModifiers( getAllVisitedObjectTypes(), text );
 
     // bonus artifact
-    result += GetMoraleModificator( text );
+    result += GetMoraleModifier( text );
 
     // A special artifact ability presence must be the last check.
     const Artifact maxMoraleArtifact = _bagArtifacts.getFirstArtifactWithBonus( fheroes2::ArtifactBonusType::MAXIMUM_MORALE );
@@ -1081,7 +1081,7 @@ int Heroes::getLuckWithModifiers( std::string * text ) const
     result += getObjectLuckModifiers( getAllVisitedObjectTypes(), text );
 
     // bonus artifact
-    result += GetLuckModificator( text );
+    result += GetLuckModifier( text );
 
     const Artifact maxLuckArtifact = _bagArtifacts.getFirstArtifactWithBonus( fheroes2::ArtifactBonusType::MAXIMUM_LUCK );
     if ( maxLuckArtifact.isValid() ) {

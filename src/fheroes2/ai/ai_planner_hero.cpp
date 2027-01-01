@@ -755,8 +755,8 @@ namespace
             return kingdom.AllowPayment( payment );
         }
 
-        // TODO: Add AI logic for visiting Maelstrom object.
-        case MP2::OBJ_MAELSTROM:
+        // TODO: Add AI logic for visiting Abyss object.
+        case MP2::OBJ_ABYSS:
         // TODO: AI has no brains to handle Sirens object.
         case MP2::OBJ_SIRENS:
         // TODO: AI doesn't know how it use Sphinx object properly.
@@ -1605,8 +1605,8 @@ double AI::Planner::getGeneralObjectValue( const Heroes & hero, const int32_t in
         // Very valuable object.
         return 5000;
     }
-    case MP2::OBJ_MAELSTROM: {
-        // TODO: Add the logic for visiting Maelstrom object and corresponding object value.
+    case MP2::OBJ_ABYSS: {
+        // TODO: Add the logic for visiting Abyss object and corresponding object value.
         return -dangerousTaskPenalty;
     }
     case MP2::OBJ_BOAT:

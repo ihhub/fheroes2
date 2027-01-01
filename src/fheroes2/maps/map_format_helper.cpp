@@ -1181,7 +1181,7 @@ namespace Maps
                 (void)isMetadataEmplaced;
 #endif
             }
-            else if ( objectType == MP2::OBJ_MAELSTROM ) {
+            else if ( objectType == MP2::OBJ_ABYSS ) {
                 const auto [dummy, isMetadataEmplaced] = map.valueMetadata.try_emplace( uid );
                 assert( isMetadataEmplaced );
 

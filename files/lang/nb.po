@@ -2920,9 +2920,10 @@ msgstr "Totalt: "
 msgid "Need: "
 msgstr "Trenger: "
 
-#, fuzzy
-msgid "Restart Game"
-msgstr "Start på nytt"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
+msgstr ""
 
 msgid "There was an issue during saving."
 msgstr "Det oppstod et problem under lagringen."
@@ -2938,6 +2939,10 @@ msgstr "Last inn et parti"
 
 msgid "Load a previously saved game."
 msgstr "Last inn et tidligere lagret parti."
+
+#, fuzzy
+msgid "Restart Game"
+msgstr "Start på nytt"
 
 #, fuzzy
 msgid "Restart the scenario."
@@ -2962,6 +2967,9 @@ msgstr "Avslutt"
 
 msgid "Quit out of Heroes of Might and Magic II."
 msgstr "Forlat Heroes of Might and Magic II."
+
+msgid "Are you sure you want to restart this scenario?"
+msgstr "Er du sikker på at du vil begynne dette kartet på nytt?"
 
 msgid "Change the language of the game."
 msgstr "Endre språket til spillet."
@@ -4451,7 +4459,7 @@ msgstr "med 1 skatt."
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
-msgid "Set Maelstrom Radius:"
+msgid "Set radius for resurfacing of boat:"
 msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
@@ -4706,8 +4714,9 @@ msgstr ""
 msgid "Copy objects on the Adventure Map."
 msgstr ""
 
-msgid "Toggle the erasure of %{type} objects."
-msgstr ""
+#, fuzzy
+msgid "Toggle the erasure of %{type}."
+msgstr "Mist helten kalt %{name}."
 
 msgid ""
 "Objects of this type will be deleted with the Erase tool. Left-click here to "
@@ -5794,6 +5803,12 @@ msgstr ""
 "Grad:\n"
 "%{rating}"
 
+msgid "Campaign Scenario loading failure"
+msgstr "Lasting av felttogskart mislyktes"
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr "Vennligst forsikre deg om at kampanjefilene er riktige og til stede."
+
 msgid "Start the selected scenario."
 msgstr "Begynn det kartet du har valgt."
 
@@ -5825,15 +5840,6 @@ msgstr ""
 "Du har endret til en lavere vanskelighetsgrad for felttoget. Du vil ikke "
 "kunne omgjøre dette. Din endelige poengsum vil bli beregnet kun ut ifra den "
 "nye vanskelighetsgraden. Ønsker du å gå videre med valget?"
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr "Er du sikker på at du vil begynne dette kartet på nytt?"
-
-msgid "Campaign Scenario loading failure"
-msgstr "Lasting av felttogskart mislyktes"
-
-msgid "Please make sure that campaign files are correct and present."
-msgstr "Vennligst forsikre deg om at kampanjefilene er riktige og til stede."
 
 msgid "Days spent"
 msgstr "Dager brukt"
@@ -6232,6 +6238,10 @@ msgstr "Lagre parti"
 #, fuzzy
 msgid "hotkey|quick save"
 msgstr "Avslutt"
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Enkelt parti"
 
 msgid "hotkey|next hero"
 msgstr "Neste helt"
@@ -9041,7 +9051,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -9054,13 +9064,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
@@ -10639,8 +10655,9 @@ msgstr "Den sorte perlen"
 msgid "Barrel"
 msgstr "Sperre"
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "Avgrunnen"
 
 msgid "randomRace|level 1 creatures"
 msgstr ""

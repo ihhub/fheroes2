@@ -2816,7 +2816,9 @@ msgstr ""
 msgid "Need: "
 msgstr ""
 
-msgid "Restart Game"
+msgid ""
+"The map '%{map-name}' with the filename '%{file-name}' is corrupted or does "
+"not exist."
 msgstr ""
 
 msgid "There was an issue during saving."
@@ -2832,6 +2834,9 @@ msgid "Load Game"
 msgstr ""
 
 msgid "Load a previously saved game."
+msgstr ""
+
+msgid "Restart Game"
 msgstr ""
 
 #, fuzzy
@@ -2855,6 +2860,9 @@ msgid "Quit"
 msgstr ""
 
 msgid "Quit out of Heroes of Might and Magic II."
+msgstr ""
+
+msgid "Are you sure you want to restart this scenario?"
 msgstr ""
 
 msgid "Change the language of the game."
@@ -4216,7 +4224,7 @@ msgstr ""
 msgid "The total number of obelisks is %{count}."
 msgstr ""
 
-msgid "Set Maelstrom Radius:"
+msgid "Set radius for resurfacing of boat:"
 msgstr ""
 
 msgid "There are no players on the map, so no one can own this object."
@@ -4448,7 +4456,7 @@ msgstr ""
 msgid "Copy objects on the Adventure Map."
 msgstr ""
 
-msgid "Toggle the erasure of %{type} objects."
+msgid "Toggle the erasure of %{type}."
 msgstr ""
 
 msgid ""
@@ -5421,6 +5429,12 @@ msgid ""
 "%{rating}"
 msgstr ""
 
+msgid "Campaign Scenario loading failure"
+msgstr ""
+
+msgid "Please make sure that campaign files are correct and present."
+msgstr ""
+
 msgid "Start the selected scenario."
 msgstr ""
 
@@ -5446,15 +5460,6 @@ msgid ""
 "You have changed the campaign difficulty. The final high score will be "
 "calculated based solely on the lowest difficulty level for a completed "
 "scenario during the campaign. Do you want to proceed?"
-msgstr ""
-
-msgid "Are you sure you want to restart this scenario?"
-msgstr ""
-
-msgid "Campaign Scenario loading failure"
-msgstr ""
-
-msgid "Please make sure that campaign files are correct and present."
 msgstr ""
 
 msgid "Days spent"
@@ -5845,6 +5850,10 @@ msgstr ""
 
 msgid "hotkey|quick save"
 msgstr ""
+
+#, fuzzy
+msgid "hotkey|restart game"
+msgstr "Systeem instellingen aanpassen"
 
 msgid "hotkey|next hero"
 msgstr ""
@@ -8094,7 +8103,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"The Maelstrom yawns before you, its dark waters plunging into the unknown "
+"The Abyss yawns before you, its dark waters plunging into the unknown "
 "depths. You cannot see what waits below.\n"
 "Do you dare to scout what lies beneath?"
 msgstr ""
@@ -8107,13 +8116,19 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You may make the creatures join your army as repayment for saving them, or "
-"grant them freedom in exchange for experience."
+"Grateful for being saved, the creatures wish to join your army. You may "
+"accept their offer or release them from any sense of obligation, earning "
+"experience for your kindness."
 msgstr ""
 
 msgid ""
 "From the ship's deck, you spot a group of %{monsters} trapped in a bubble. "
 "In the nick of time, you rescue the creatures."
+msgstr ""
+
+msgid ""
+"You may make the creatures join your army as repayment for saving them, or "
+"grant them freedom in exchange for experience."
 msgstr ""
 
 msgid ""
@@ -9536,8 +9551,9 @@ msgstr ""
 msgid "Barrel"
 msgstr ""
 
-msgid "Maelstrom"
-msgstr ""
+#, fuzzy
+msgid "Abyss"
+msgstr "De Afgrond"
 
 msgid "randomRace|level 1 creatures"
 msgstr ""
