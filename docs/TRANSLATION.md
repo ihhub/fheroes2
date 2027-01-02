@@ -121,8 +121,8 @@ your work, I.E. "Update the Slovak translation".
 
 ### Pull request restrictions - Please read
 
-The fheroes2 team has set a maximum of 400 total modified lines for any pull request for translations. For contributors wanting to
-add translated lines to a new language this has a maximum of 30 total modified lines for that first pull request.
+The fheroes2 team has set a maximum of 400 total modified lines for any pull request for translations. For new contributors wanting to
+add translated lines to a language this has a maximum of 30 total modified lines for that first pull request.
 
 These limitations have been set because every pull request needs to be reviewed by our team, and so changing too many lines at once will only slow this
 process down. In addition, GitHub becomes increasingly difficult to navigate once too many changes, comments and so on are present within the
