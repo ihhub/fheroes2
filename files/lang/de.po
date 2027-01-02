@@ -5436,7 +5436,7 @@ msgid " playthrough(s) reached the specified time limit"
 msgstr ""
 
 msgid "Click to close the dialog."
-msgstr "Klickt, um das Dialogfenster zu schließen."
+msgstr "Klickt, um den Dialog zu schließen."
 
 msgid "%{color} player"
 msgstr "Spieler %{color}"
