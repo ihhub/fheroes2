@@ -351,7 +351,17 @@ namespace Battle
     private:
         // Returns the count of killed troops.
         uint32_t _applyDamage( const uint32_t dmg );
-        uint32_t _resurrect( const uint32_t points, const bool allowToExceedMaxCount, const bool isTemporary );
+
+        // Temporarily resurrects the given number of hit points to this unit, regardless of its maximum.
+        uint32_t _resurrectUncapped( const uint32_t points );
+        // Temporarily resurrects the given number of hit points to this unit, up to its maximum.
+        uint32_t _resurrect( const uint32_t points );
+        // Permanently resurrects the given number of hit points to this unit, up to its maximum.
+        uint32_t _resurrectTrue( const uint32_t points );
+        // Permanently resurrects the given number of hit points to this unit, up to its maximum and disallowing partial resurrection.
+        uint32_t _hpDrain( const uint32_t points );
+        // Permanently resurrects the given number of hit points to this unit, regardless of its maximum.
+        uint32_t _soulEater( const uint32_t points );
 
         // Applies a damage-causing spell to this unit.
         void _spellApplyDamage( const Spell & spell, const uint32_t spellPower, const HeroBase * applyingHero, TargetInfo & target );
