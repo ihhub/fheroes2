@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2025 - 2026                                             *
+ *   Copyright (C) 2025 - 2027                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -592,7 +592,7 @@ namespace Maps::Random_Generator
         assert( pickCount > 0 );
 
         const size_t candidatesCount = candidates.size();
-        const size_t targetCount = ( pickCount > candidatesCount ) ? candidatesCount : pickCount;
+        const size_t targetCount = std::min( candidatesCount, pickCount );
 
         std::vector<int32_t> result;
         result.reserve( targetCount );

@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2019 - 2026                                             *
+ *   Copyright (C) 2019 - 2027                                             *
  *                                                                         *
  *   Free Heroes2 Engine: http://sourceforge.net/projects/fheroes2         *
  *   Copyright (C) 2009 by Andrey Afletdinov <fheroes2@gmail.com>          *
@@ -23,6 +23,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 
 #include "monster_info.h"
@@ -300,7 +301,7 @@ public:
 
     uint32_t GetSpriteIndex() const
     {
-        return UNKNOWN < id ? id - 1 : 0;
+        return std::max( id - 1, 0 );
     }
 
     Funds GetCost() const

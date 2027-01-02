@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2019 - 2026                                             *
+ *   Copyright (C) 2019 - 2027                                             *
  *                                                                         *
  *   Free Heroes2 Engine: http://sourceforge.net/projects/fheroes2         *
  *   Copyright (C) 2009 by Andrey Afletdinov <fheroes2@gmail.com>          *
@@ -23,6 +23,7 @@
 
 #include "interface_status.h"
 
+#include <algorithm>
 #include <cassert>
 #include <string>
 #include <utility>
@@ -154,7 +155,7 @@ void Interface::StatusPanel::_redraw() const
         }
     }
     else {
-        const int32_t offsetY = pos.height > stonHeight ? ( pos.height - stonHeight ) / 2 : 0;
+        const int32_t offsetY = std::max( ( pos.height - stonHeight ) / 2, 0 );
 
         switch ( _state ) {
         case StatusType::STATUS_DAY:

@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2020 - 2026                                             *
+ *   Copyright (C) 2020 - 2027                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -1278,8 +1278,8 @@ std::list<Route::Step> AIWorldPathfinder::buildDimensionDoorPath( const int targ
 
         fheroes2::Point another = current;
 
-        another.x += ( difference.x > 0 ) ? std::min( difference.x, distanceLimit ) : std::max( difference.x, -distanceLimit );
-        another.y += ( difference.y > 0 ) ? std::min( difference.y, distanceLimit ) : std::max( difference.y, -distanceLimit );
+        another.x += std::clamp( difference.x, -distanceLimit, distanceLimit );
+        another.y += std::clamp( difference.y, -distanceLimit, distanceLimit );
 
         const int32_t anotherNodeIdx = Maps::GetIndexFromAbsPoint( another );
 

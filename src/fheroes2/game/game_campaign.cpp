@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2020 - 2026                                             *
+ *   Copyright (C) 2020 - 2027                                             *
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
  *   it under the terms of the GNU General Public License as published by  *
@@ -442,7 +442,7 @@ namespace
         // if there are more than 3 awards, we need to reduce the offset between text so that it doesn't overflow out of the text box
         const std::vector<Campaign::CampaignAwardData> obtainedAwards = campaignSaveData.getObtainedCampaignAwards();
         const size_t awardCount = obtainedAwards.size();
-        const size_t indexEnd = awardCount <= 4 ? awardCount : 4;
+        const size_t indexEnd = std::min<size_t>( awardCount, 4 );
         const int yOffset = awardCount > 3 ? 16 : 22;
         const int initialOffsetY = 102;
 
@@ -482,7 +482,7 @@ namespace
         }
 
         const size_t awardCount = obtainedAwards.size();
-        const size_t indexEnd = awardCount <= 4 ? awardCount : 4;
+        const size_t indexEnd = std::min<size_t>( awardCount, 4 );
         const int yOffset = awardCount > 3 ? 16 : 22;
 
         const LocalEvent & le = LocalEvent::Get();

@@ -1,6 +1,6 @@
 /***************************************************************************
  *   fheroes2: https://github.com/ihhub/fheroes2                           *
- *   Copyright (C) 2019 - 2026                                             *
+ *   Copyright (C) 2019 - 2027                                             *
  *                                                                         *
  *   Free Heroes2 Engine: http://sourceforge.net/projects/fheroes2         *
  *   Copyright (C) 2009 by Andrey Afletdinov <fheroes2@gmail.com>          *
@@ -23,6 +23,7 @@
 
 #include "captain.h"
 
+#include <algorithm>
 #include <cassert>
 
 #include "artifact.h"
@@ -107,7 +108,7 @@ int Captain::GetDefense() const
 int Captain::GetPower() const
 {
     const int finalPower = power + GetPowerModifier( nullptr );
-    return finalPower < 1 ? 1 : ( finalPower > 255 ? 255 : finalPower );
+    return std::clamp( finalPower, 1, 255 );
 }
 
 int Captain::GetKnowledge() const
